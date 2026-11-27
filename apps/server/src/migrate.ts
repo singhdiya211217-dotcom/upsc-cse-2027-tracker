@@ -15,7 +15,8 @@ export function readMigrations(dir: string): Migration[] {
     .filter((d) => /^\d{4}_[a-z0-9_]+$/.test(d))
     .sort()
     .map((name) => {
-      const sql = readFileSync(join(dir, name, 'migration.sql'), 'utf8');
+      // Normalise line endings so a Git checkout (CRLF/LF) never changes the checksum.
+      const sql = readFileSync(join(dir, name, 'migration.sql'), 'utf8').replace(/\r\n/g, '\n');
       return { name, sql, checksum: createHash('sha256').update(sql).digest('hex') };
     });
 }
