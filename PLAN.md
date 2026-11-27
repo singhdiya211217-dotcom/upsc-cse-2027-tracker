@@ -40,9 +40,10 @@ PDFs ──► 1. Extract (position-aware) ──► 2. Parse to proposed tree �
                                          6. Review screen (you) ──► 7. Finalise ──► SyllabusNode
 ```
 
+0. **Intake (D-031, D-032).** `npm run syllabus:extract` reads the PDFs from Downloads and writes `syllabus-source/*.import.json`, which is committed. The app loads these files. The PDFs are copied to `%APPDATA%\UPSC-CSE-2027\sources` for the page viewer.
 1. **Extract.** Re-extract both PDFs with character positions (pdf.js in Node), so a line break inside a word ("Nat ive", "Ur ban") is rejoined using glyph spacing rather than guessed. The decoded ligatures (ti, tt, ft, tti, tf) are kept. Every line keeps its source file, page and line number.
 2. **Parse.**
-   - **Source A:** section footer → subject, bullet heading → topic, item → subtopic. Pages 1 and 65 are excluded (D-023), and footer labels and page numbers are stripped.
+   - **Source A:** section footer → subject (single-section subjects skip the repeated level, D-033), bullet heading → topic, item → subtopic. Comma lists stay as one item (D-035). Pages 1 and 65 are excluded (D-023), and footer labels and page numbers are stripped.
    - **Source B:** Paper → numbered unit → subtopic. Phrases are split at semicolons (D-014), and bullets ending in ":" become group headers.
 3. **Auto-checks.** Each item is flagged, never silently fixed:
 
@@ -57,10 +58,7 @@ PDFs ──► 1. Extract (position-aware) ──► 2. Parse to proposed tree �
    | Possible duplicate | "Land Reforms" in two sections | Keep both; link them in 2B |
    | Page-break item | a topic that continues onto the next page | Confirm parent |
 
-4. **Official layer (D-013, D-017).** Download the UPSC CSE notification once from upsc.gov.in and extract the syllabus text for Prelims GS-I, CSAT, Essay, GS-I to IV and History Optional. It is stored as its own source:
-   - **CSAT, Essay and GS-IV case studies** get topics from it, tagged *Official – pending verification*.
-   - **History Optional** gets a side-by-side diff against the NEXT IAS copy, so the typos and the "(1935-1947)" line can be checked.
-   - **Mapping** compilation topics onto official lines happens in 2B.
+4. **Official layer (D-034).** Download the **CSE 2026** notification once from upsc.gov.in and take **only the CSAT, Essay and GS-IV case-study** syllabus text. These become reviewable items tagged *Official (CSE 2026) – re-verify against 2027*. The full official layer, including the History Optional cross-check, waits for the CSE 2027 notification (expected Feb 2027).
 5. **Staging (migration 0002).**
    - New `ImportBatch`, `ImportItem` and `OfficialSyllabusEntry` tables.
    - Each item stores: raw text, source and page, proposed title/level/parent, flags, decision (pending, approved, edited, merged, split, rejected, flagged) and who changed it when.

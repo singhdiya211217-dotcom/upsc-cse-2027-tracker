@@ -33,4 +33,10 @@ Approved decisions are not re-asked. To change one, add a new entry that superse
 | D-027 | 2026-11-28 | PostgreSQL is stopped gracefully with `pg_ctl stop -m fast`; a stale `postmaster.pid` or orphaned server is recovered at startup | `embedded-postgres` force-kills on Windows. |
 | D-028 | 2026-11-28 | Sidecar API = tRPC over loopback HTTP with a per-launch token and an origin allow-list | Gives the UI end-to-end types. |
 | D-029 | 2026-11-28 | Theme tokens live in `apps/desktop/src/theme/tokens.css` (not a separate `packages/ui`) | Only one consumer; can be split out later. |
+| D-031 | 2026-11-28 | **PDF intake via committed import files**: a repo script converts the PDFs into import JSON (versioned in Git), and the app loads those into staging | No PDF parsing at app runtime. |
+| D-032 | 2026-11-28 | Both PDFs copied to `%APPDATA%\UPSC-CSE-2027\sources` so the review screen can render the real page beside each item | Local only. |
+| D-033 | 2026-11-28 | Single-section subjects skip the repeated level (Polity → Fundamental Rights → items) | Multi-section subjects (History, Geography, Economy, S&T, Governance & SJ) keep sections as chapters. |
+| D-034 | 2026-11-28 | **Official layer waits for the CSE 2027 notification (expected Feb 2027)**, except for **CSAT, Essay and GS-IV case studies**, which use the CSE 2026 notification now, labelled "re-verify against 2027" | Supersedes part of D-017. The History Optional official cross-check is deferred until 2027. |
+| D-035 | 2026-11-28 | Comma lists imported as one item, with a one-click Split action | |
+| D-036 | 2026-11-28 | Review: unflagged items can be bulk-approved per section; flagged items must be decided individually | |
 | D-030 | 2026-11-28 | Fonts bundled offline: Mukta and Baloo 2 (Ek Type), Poppins (Indian Type Foundry), Yatra One | Indian type foundries suit the requested direction. |
