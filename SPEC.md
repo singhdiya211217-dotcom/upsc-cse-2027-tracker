@@ -13,7 +13,7 @@ The full product requirements are in the master prompt (`UPSC_CSE_2027_Desktop_A
 │      │  tRPC over HTTP, 127.0.0.1:<random port>, per-launch secret token                │
 │      ▼                                                                                  │
 │  Node sidecar (bundled single executable)                                               │
-│      ├─ API layer: Fastify + tRPC, Zod validation on every input                        │
+│      ├─ API layer: tRPC (standalone HTTP), Zod validation on every input               │
 │      ├─ Services: syllabus, progress, resources, sessions, planner, revision, tests…    │
 │      ├─ @upsc/core: pure calculation functions (no DB, no UI) — unit tested             │
 │      ├─ Prisma Client ──► embedded PostgreSQL (127.0.0.1:<random port>)                 │
@@ -31,8 +31,9 @@ Backups: Documents\UPSC-Backups (configurable)
 - Tauri was chosen as the shell. Prisma cannot run inside Tauri's Rust process, so a **Node sidecar** hosts the TypeScript backend. That keeps the spec's Prisma + TypeScript backend intact.
 - The sidecar listens only on loopback and rejects requests without the per-launch token. That stops other local programs or web pages from reading the API.
 - PostgreSQL binaries are bundled (via the `embedded-postgres` platform packages). The user never runs a database server by hand.
-- **Startup sequence:** acquire single-instance lock → start sidecar → sidecar checks for a stale `postmaster.pid` and recovers → start Postgres → automatic pre-migration backup if migrations are pending → `prisma migrate deploy` → health OK → UI loads.
-- **Shutdown:** the window close event tells the sidecar to stop Postgres gracefully. A watchdog kills orphaned processes on next launch.
+- **Startup sequence:** acquire single-instance lock → start sidecar → sidecar checks for a stale `postmaster.pid` and recovers → start Postgres → automatic pre-migration backup if migrations are pending → apply SQL migrations from `packages/db/migrations` (D-025) → idempotent structural seed → `UPSC_READY` handshake → UI loads.
+- **Shutdown:** on app exit the shell closes the sidecar's stdin. The sidecar then stops Postgres with `pg_ctl stop -m fast` (D-027). If it hasn't exited after 20 s, it is killed, and the next launch recovers the stale lock.
+- **Development vs packaged:** in Phase 1 the shell runs the sidecar from TypeScript sources with `node --import tsx`. Bundling Node and the server into the installer is Phase 11 work.
 
 ### Repository layout (created in Phase 1)
 
@@ -42,7 +43,6 @@ upsc-cse-2027/
   apps/server/           Node sidecar: API, services, Postgres lifecycle
   packages/core/         Pure TS calculation engine + tests (Vitest)
   packages/db/           Prisma schema, migrations, seed scripts
-  packages/ui/           Theme tokens + shared components (theme-ready)
   syllabus-source/       Raw PDF extractions + extraction report
   tools/                 Extraction and maintenance scripts
   docs/                  User guide, backup/restore guide (later phases)
@@ -87,6 +87,8 @@ All primary keys are UUIDs, and every table has `createdAt`/`updatedAt`. Soft-de
 
 ### Later-phase entities (designed in Phase 1 so foreign keys exist; tables added per phase)
 
+(Phase 1 schema has: Profile, AppSetting, ExamCycle, ExamStage, Paper, Subject, SyllabusNode, TopicStageLink, NodeEquivalence, WeightConfig, ChecklistTemplate, ChecklistTemplateItem, TopicChecklistItem, TopicProgress, AuditLog. BackupRecord was dropped: backups are listed from the backup folder, so restoring can't erase the backup history.)
+
 Resource, ResourceUnit (unitType: CHAPTER/SECTION/PAGE/VIDEO, one denominator per type), ResourceTopicLink · WeeklyPlan, DailyPlan, StudyTask (originalPlannedDate, carriedFromTaskId) · StudySession (startedAt, endedAt, pausedIntervals, activeSeconds, source TIMER/MANUAL, editedFromSessionId) · ActivityLog · Revision (seq, scheduledFor, completedAt, durationSec, performance, status MISSED/DONE/RESCHEDULED) · RetentionAssessment, RetentionResult · Question, QuestionAttempt, Test, TestAttempt, MarkingScheme · MainsAnswer, AnswerEvaluation (9 dimensions) · DafEntry, InterviewMock, InterviewEvaluation · SavedView, ViewColumn, ViewFilter, DashboardLayout · Alert · AuditLog · AppSetting · BackupRecord.
 
 ---
@@ -114,8 +116,8 @@ Resource, ResourceUnit (unitType: CHAPTER/SECTION/PAGE/VIDEO, one denominator pe
 - No telemetry. The only network use is the one-time official syllabus download in Phase 2A (D-017).
 - API restricted to loopback with a token. Tauri CSP blocks remote content.
 - Logs never contain note text, answers or personal DAF data.
-- Backups are plain `pg_dump` archives plus attachments, with a manifest and checksum. Restore always takes a safety backup first.
+- Backups are app-level logical snapshots (D-026): all tables as JSON, the migration list and a SHA-256 checksum, gzip-compressed. Restore always takes a safety backup first and runs in one transaction. Attachments are added to backups when attachments exist (Phase 7).
 
 ## 5. Design system (D-021)
 
-Direction: **Indian-centric, beautiful, cute illustrations, vibrant yet minimal.** All colour, type, radius, spacing and illustration choices live in `packages/ui/tokens`. Components never hardcode visual values. Phase 1 shows 2–3 concrete theme previews (palette, type pairing, sample illustration style, one dashboard card) for approval before anything is applied app-wide.
+Direction: **Indian-centric, beautiful, cute illustrations, vibrant yet minimal.** All colour, type, radius and shadow choices live in `apps/desktop/src/theme/tokens.css` (D-029). Components use only token-backed Tailwind classes. Illustrations (`src/components/illustrations.tsx`) are recoloured by `--c-illus-*` tokens. Three directions (Rangoli, Madhubani, Monsoon Peacock) can be previewed in Settings → Appearance. "Plain" stays active until the user picks one.

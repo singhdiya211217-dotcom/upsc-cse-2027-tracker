@@ -1,0 +1,47 @@
+/**
+ * Sidecar entry point. Started by the Tauri shell (or `npm run dev:server`).
+ *
+ * Handshake: once ready, prints exactly one line to stdout:
+ *   UPSC_READY {"port":12345}
+ * Shutdown: SIGINT/SIGTERM, or stdin closing (the shell exited) → graceful stop.
+ */
+import { bootApp, shutdownApp } from './app.js';
+import { parseArgs, resolvePaths } from './config.js';
+import { startHttp } from './http.js';
+import { initLog, log } from './log.js';
+
+async function main() {
+  const args = parseArgs(process.argv.slice(2));
+  const paths = resolvePaths(args.dataDir);
+  initLog(paths.logsDir);
+  log('info', 'Starting sidecar', { pid: process.pid });
+
+  const app = await bootApp(paths);
+  const { server, port } = await startHttp(app, { port: args.port, token: args.token });
+
+  let stopping = false;
+  const stop = async (why: string) => {
+    if (stopping) return;
+    stopping = true;
+    log('info', 'Shutting down', { why });
+    server.close();
+    await shutdownApp(app);
+    process.exit(0);
+  };
+  process.on('SIGINT', () => void stop('SIGINT'));
+  process.on('SIGTERM', () => void stop('SIGTERM'));
+  if (process.env.UPSC_WATCH_STDIN === '1') {
+    process.stdin.on('end', () => void stop('parent closed stdin'));
+    process.stdin.on('close', () => void stop('parent closed stdin'));
+    process.stdin.resume();
+  }
+
+  process.stdout.write(`UPSC_READY ${JSON.stringify({ port })}\n`);
+  log('info', 'Sidecar ready', { port });
+}
+
+main().catch((err) => {
+  log('error', 'Fatal startup error', { error: (err as Error).message });
+  process.stdout.write(`UPSC_FAILED ${JSON.stringify({ message: (err as Error).message })}\n`);
+  process.exit(1);
+});

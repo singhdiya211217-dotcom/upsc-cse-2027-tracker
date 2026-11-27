@@ -1,0 +1,289 @@
+// UPSC CSE 2027 Tracker — schema v1 (Phase 1 foundation)
+// Later phases add their tables through new migrations (see scripts/new-migration.ts).
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated"
+  moduleFormat = "esm"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ───────────────────────── Profile & settings ─────────────────────────
+
+model Profile {
+  id                          String   @id @default(uuid()) @db.Uuid
+  displayName                 String?
+  timezone                    String   @default("Asia/Kolkata")
+  dailyTargetMinutes          Int      @default(480)
+  /// null = derived from daily target × study days
+  weeklyTargetMinutesOverride Int?
+  /// ISO weekdays (1=Mon … 7=Sun) that are fixed rest days; empty = none
+  fixedRestDays               Int[]    @default([])
+  backupDirectory             String?
+  activeThemeId               String?
+  createdAt                   DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt                   DateTime @updatedAt @db.Timestamptz(3)
+}
+
+/// Generic key/value settings for things that do not deserve a column yet.
+model AppSetting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+}
+
+// ───────────────────────── Exam structure ─────────────────────────
+
+model ExamCycle {
+  id        String      @id @default(uuid()) @db.Uuid
+  name      String      @unique
+  isActive  Boolean     @default(false)
+  notes     String?
+  stages    ExamStage[]
+  createdAt DateTime    @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime    @updatedAt @db.Timestamptz(3)
+}
+
+enum StageKind {
+  PRELIMS
+  MAINS
+  INTERVIEW
+}
+
+model ExamStage {
+  id        String    @id @default(uuid()) @db.Uuid
+  cycleId   String    @db.Uuid
+  cycle     ExamCycle @relation(fields: [cycleId], references: [id], onDelete: Cascade)
+  kind      StageKind
+  /// Calendar dates only (no time-of-day), interpreted in the profile timezone.
+  startDate DateTime? @db.Date
+  endDate   DateTime? @db.Date
+  papers    Paper[]
+  createdAt DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime  @updatedAt @db.Timestamptz(3)
+
+  @@unique([cycleId, kind])
+}
+
+model Paper {
+  id          String           @id @default(uuid()) @db.Uuid
+  stageId     String           @db.Uuid
+  stage       ExamStage        @relation(fields: [stageId], references: [id], onDelete: Cascade)
+  /// Stable code, e.g. PRE_GS1, PRE_CSAT, MAINS_ESSAY, MAINS_GS1 … MAINS_OPT2
+  code        String
+  name        String
+  maxMarks    Int?
+  isQualifying Boolean         @default(false)
+  sortOrder   Int              @default(0)
+  isSystem    Boolean          @default(false)
+  stageLinks  TopicStageLink[]
+  createdAt   DateTime         @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime         @updatedAt @db.Timestamptz(3)
+
+  @@unique([stageId, code])
+}
+
+// ───────────────────────── Syllabus ─────────────────────────
+
+model Subject {
+  id          String         @id @default(uuid()) @db.Uuid
+  /// Stable key used by seeds and imports, e.g. "history", "history-optional"
+  key         String         @unique
+  name        String
+  isOptional  Boolean        @default(false)
+  sortOrder   Int            @default(0)
+  isSystem    Boolean        @default(false)
+  deletedAt   DateTime?      @db.Timestamptz(3)
+  nodes       SyllabusNode[]
+  createdAt   DateTime       @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime       @updatedAt @db.Timestamptz(3)
+}
+
+enum NodeKind {
+  CHAPTER
+  TOPIC
+  SUBTOPIC
+  GROUP
+}
+
+enum SourceKind {
+  COMPILATION
+  HISTORY_OPTIONAL
+  OFFICIAL
+  USER
+}
+
+enum ReviewStatus {
+  PENDING
+  APPROVED
+  FLAGGED
+}
+
+enum Priority {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+model SyllabusNode {
+  id             String               @id @default(uuid()) @db.Uuid
+  subjectId      String               @db.Uuid
+  subject        Subject              @relation(fields: [subjectId], references: [id], onDelete: Restrict)
+  parentId       String?              @db.Uuid
+  parent         SyllabusNode?        @relation("NodeTree", fields: [parentId], references: [id], onDelete: Restrict)
+  children       SyllabusNode[]       @relation("NodeTree")
+  kind           NodeKind
+  title          String
+  /// Wording exactly as printed in the source (kept when the title is corrected)
+  originalTitle  String?
+  description    String?
+  notes          String?
+  priority       Priority?
+  /// 1 (easy) … 5 (hard)
+  difficulty     Int?
+  sortOrder      Int                  @default(0)
+  sourceKind     SourceKind
+  sourceFile     String?
+  sourcePage     Int?
+  /// e.g. "Paper II · Unit 9 · original line"
+  sourceRef      String?
+  reviewStatus   ReviewStatus         @default(APPROVED)
+  deletedAt      DateTime?            @db.Timestamptz(3)
+  stageLinks     TopicStageLink[]
+  checklistItems TopicChecklistItem[]
+  progress       TopicProgress?
+  equivalences   NodeEquivalence[]
+  createdAt      DateTime             @default(now()) @db.Timestamptz(3)
+  updatedAt      DateTime             @updatedAt @db.Timestamptz(3)
+
+  @@index([subjectId, parentId, sortOrder])
+  @@index([parentId])
+}
+
+/// One topic, many papers: progress lives on the node, never duplicated per stage.
+model TopicStageLink {
+  id             String               @id @default(uuid()) @db.Uuid
+  nodeId         String               @db.Uuid
+  node           SyllabusNode         @relation(fields: [nodeId], references: [id], onDelete: Cascade)
+  paperId        String               @db.Uuid
+  paper          Paper                @relation(fields: [paperId], references: [id], onDelete: Restrict)
+  weight         Decimal?             @db.Decimal(9, 4)
+  notes          String?
+  checklistItems TopicChecklistItem[]
+  createdAt      DateTime             @default(now()) @db.Timestamptz(3)
+  updatedAt      DateTime             @updatedAt @db.Timestamptz(3)
+
+  @@unique([nodeId, paperId])
+  @@index([paperId])
+}
+
+/// User-made links between equivalent topics (e.g. GS History ↔ History Optional).
+/// All nodes sharing a groupId count once in overall coverage.
+model NodeEquivalence {
+  id        String       @id @default(uuid()) @db.Uuid
+  groupId   String       @db.Uuid
+  nodeId    String       @unique @db.Uuid
+  node      SyllabusNode @relation(fields: [nodeId], references: [id], onDelete: Cascade)
+  createdAt DateTime     @default(now()) @db.Timestamptz(3)
+
+  @@index([groupId])
+}
+
+enum WeightScope {
+  SUBJECT
+  NODE
+  READINESS_COMPONENT
+}
+
+model WeightConfig {
+  id        String      @id @default(uuid()) @db.Uuid
+  scope     WeightScope
+  /// Subject id, node id, or a readiness component key
+  targetKey String
+  weight    Decimal     @db.Decimal(9, 4)
+  isDefault Boolean     @default(false)
+  createdAt DateTime    @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime    @updatedAt @db.Timestamptz(3)
+
+  @@unique([scope, targetKey])
+}
+
+model ChecklistTemplate {
+  id        String                  @id @default(uuid()) @db.Uuid
+  name      String                  @unique
+  isDefault Boolean                 @default(false)
+  isSystem  Boolean                 @default(false)
+  items     ChecklistTemplateItem[]
+  createdAt DateTime                @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime                @updatedAt @db.Timestamptz(3)
+}
+
+model ChecklistTemplateItem {
+  id         String            @id @default(uuid()) @db.Uuid
+  templateId String            @db.Uuid
+  template   ChecklistTemplate @relation(fields: [templateId], references: [id], onDelete: Cascade)
+  label      String
+  mandatory  Boolean           @default(false)
+  sortOrder  Int               @default(0)
+
+  @@unique([templateId, label])
+}
+
+model TopicChecklistItem {
+  id          String          @id @default(uuid()) @db.Uuid
+  nodeId      String          @db.Uuid
+  node        SyllabusNode    @relation(fields: [nodeId], references: [id], onDelete: Cascade)
+  /// null = applies to the topic in every stage
+  stageLinkId String?         @db.Uuid
+  stageLink   TopicStageLink? @relation(fields: [stageLinkId], references: [id], onDelete: Cascade)
+  label       String
+  mandatory   Boolean         @default(false)
+  sortOrder   Int             @default(0)
+  doneAt      DateTime?       @db.Timestamptz(3)
+  createdAt   DateTime        @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime        @updatedAt @db.Timestamptz(3)
+
+  @@index([nodeId])
+}
+
+enum TopicStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  COMPLETED
+  NEEDS_REVISION
+  WEAK
+  ON_HOLD
+}
+
+model TopicProgress {
+  id               String       @id @default(uuid()) @db.Uuid
+  nodeId           String       @unique @db.Uuid
+  node             SyllabusNode @relation(fields: [nodeId], references: [id], onDelete: Cascade)
+  status           TopicStatus  @default(NOT_STARTED)
+  /// When set, overrides checklist-derived completion. Every change is audited.
+  manualComplete   Boolean?
+  overrideReason   String?
+  firstStudiedAt   DateTime?    @db.Timestamptz(3)
+  createdAt        DateTime     @default(now()) @db.Timestamptz(3)
+  updatedAt        DateTime     @updatedAt @db.Timestamptz(3)
+}
+
+// ───────────────────────── Audit ─────────────────────────
+
+model AuditLog {
+  id         String   @id @default(uuid()) @db.Uuid
+  at         DateTime @default(now()) @db.Timestamptz(3)
+  entityType String
+  entityId   String
+  action     String
+  /// Field-level before/after values. Never contains note or answer text.
+  changes    Json?
+  reason     String?
+
+  @@index([entityType, entityId])
+  @@index([at])
+}

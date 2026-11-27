@@ -1,0 +1,27 @@
+{
+  "name": "upsc-cse-2027",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "packages/core",
+    "packages/db",
+    "apps/server",
+    "apps/desktop"
+  ],
+  "scripts": {
+    "dev": "npm -w @upsc/desktop run tauri -- dev",
+    "dev:server": "npm -w @upsc/server run dev",
+    "dev:web": "npm -w @upsc/desktop run dev",
+    "db:generate": "npm -w @upsc/db run generate",
+    "db:new-migration": "npm -w @upsc/db run new-migration",
+    "test": "vitest run",
+    "typecheck": "npm -w @upsc/core run typecheck && npm -w @upsc/db run typecheck && npm -w @upsc/server run typecheck && npm -w @upsc/desktop run typecheck"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2",
+    "vitest": "5.1.2",
+    "tsx": "4.23.15",
+    "@types/node": "^26.0.0"
+  }
+}

@@ -1,0 +1,110 @@
+/*
+ * Design tokens. Components only ever use these variables (via Tailwind theme
+ * mappings in index.css), so a theme is swapped by changing data-theme on <html>.
+ *
+ * "plain"     neutral placeholder used until a theme is approved (D-021)
+ * "rangoli"   preview A — festive marigold, magenta, peacock teal on warm cream
+ * "madhubani" preview B — ink-line folk art: indigo, vermilion, turmeric on ivory
+ * "monsoon"   preview C — fresh peacock blue, mango green, lotus pink on soft mint
+ */
+
+:root,
+[data-theme='plain'] {
+  --c-bg: #f7f7f8;
+  --c-surface: #ffffff;
+  --c-surface-2: #f1f1f3;
+  --c-ink: #1c1c22;
+  --c-ink-muted: #63636e;
+  --c-border: #e3e3e8;
+  --c-primary: #3f3f46;
+  --c-primary-ink: #ffffff;
+  --c-accent: #71717a;
+  --c-accent-2: #a1a1aa;
+  --c-accent-3: #d4d4d8;
+  --c-success: #2f7d4f;
+  --c-warning: #a16207;
+  --c-danger: #b42318;
+  --c-illus-1: #a1a1aa;
+  --c-illus-2: #d4d4d8;
+  --c-illus-3: #71717a;
+  --c-illus-line: #3f3f46;
+  --radius: 10px;
+  --font-body: 'Mukta', system-ui, 'Segoe UI', sans-serif;
+  --font-display: 'Mukta', system-ui, 'Segoe UI', sans-serif;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.05);
+}
+
+[data-theme='rangoli'] {
+  --c-bg: #fff8ee;
+  --c-surface: #ffffff;
+  --c-surface-2: #fff1dc;
+  --c-ink: #2b1a12;
+  --c-ink-muted: #7a5a48;
+  --c-border: #f3dcc0;
+  --c-primary: #c2185b;
+  --c-primary-ink: #ffffff;
+  --c-accent: #f59e0b;
+  --c-accent-2: #0e9488;
+  --c-accent-3: #7c3aed;
+  --c-success: #15803d;
+  --c-warning: #c2410c;
+  --c-danger: #be123c;
+  --c-illus-1: #f59e0b;
+  --c-illus-2: #ec4899;
+  --c-illus-3: #0e9488;
+  --c-illus-line: #2b1a12;
+  --radius: 18px;
+  --font-body: 'Mukta', system-ui, sans-serif;
+  --font-display: 'Baloo 2 Variable', 'Mukta', system-ui, sans-serif;
+  --shadow-card: 0 2px 0 #f3dcc0;
+}
+
+[data-theme='madhubani'] {
+  --c-bg: #fbf6ea;
+  --c-surface: #fffdf7;
+  --c-surface-2: #f5ecd6;
+  --c-ink: #1f1d3a;
+  --c-ink-muted: #5d5a7a;
+  --c-border: #1f1d3a33;
+  --c-primary: #d6361f;
+  --c-primary-ink: #fffdf7;
+  --c-accent: #e8a317;
+  --c-accent-2: #2d3a8c;
+  --c-accent-3: #1f7a4d;
+  --c-success: #1f7a4d;
+  --c-warning: #b45309;
+  --c-danger: #b91c1c;
+  --c-illus-1: #e8a317;
+  --c-illus-2: #d6361f;
+  --c-illus-3: #2d3a8c;
+  --c-illus-line: #1f1d3a;
+  --radius: 6px;
+  --font-body: 'Mukta', system-ui, sans-serif;
+  --font-display: 'Yatra One', 'Mukta', serif;
+  --shadow-card: 3px 3px 0 #1f1d3a1f;
+}
+
+[data-theme='monsoon'] {
+  --c-bg: #f2fbf8;
+  --c-surface: #ffffff;
+  --c-surface-2: #e3f6f0;
+  --c-ink: #0f2a2e;
+  --c-ink-muted: #4b6b6f;
+  --c-border: #cdebe3;
+  --c-primary: #0b6e99;
+  --c-primary-ink: #ffffff;
+  --c-accent: #84cc16;
+  --c-accent-2: #f472b6;
+  --c-accent-3: #14b8a6;
+  --c-success: #15803d;
+  --c-warning: #ca8a04;
+  --c-danger: #e11d48;
+  --c-illus-1: #14b8a6;
+  --c-illus-2: #f472b6;
+  --c-illus-3: #84cc16;
+  --c-illus-line: #0f2a2e;
+  --radius: 14px;
+  --font-body: 'Poppins', system-ui, sans-serif;
+  --font-display: 'Poppins', system-ui, sans-serif;
+  --shadow-card: 0 4px 14px rgb(11 110 153 / 0.08);
+}

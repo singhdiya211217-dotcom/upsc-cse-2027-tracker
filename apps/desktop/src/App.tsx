@@ -1,0 +1,112 @@
+import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { Diya } from './components/illustrations';
+import { Layout } from './components/Layout';
+import { Card, Notice } from './components/ui';
+import { getBackendStatus, type BackendStatus } from './lib/backend';
+import { makeTrpcClient, TRPCProvider, useTRPC } from './lib/trpc';
+import { MODULES } from './modules';
+import { ComingSoon } from './pages/ComingSoon';
+import { Dashboard } from './pages/Dashboard';
+import { ActivitySettings, AppearanceSettings, BackupSettings, ExamCycleSettings, RegionSettings, TargetsSettings } from './pages/settings';
+import { SyllabusSubjects } from './pages/Syllabus';
+
+/** Pages built so far, keyed by "module/slug". Everything else is an honest placeholder. */
+const BUILT: Record<string, ReactNode> = {
+  'dashboard/': <Dashboard />,
+  'syllabus/': <SyllabusSubjects />,
+  'settings/': <ExamCycleSettings />,
+  'settings/targets': <TargetsSettings />,
+  'settings/region': <RegionSettings />,
+  'settings/backup': <BackupSettings />,
+  'settings/appearance': <AppearanceSettings />,
+  'settings/activity': <ActivitySettings />,
+};
+
+function ThemeSync() {
+  const trpc = useTRPC();
+  const q = useQuery(trpc.settings.get.queryOptions());
+  const theme = q.data?.activeThemeId ?? 'plain';
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
+  return null;
+}
+
+function Splash({ status }: { status: BackendStatus }) {
+  return (
+    <div className="flex h-full items-center justify-center bg-bg p-8">
+      <Card className="flex w-full max-w-md flex-col items-center gap-4 py-10 text-center">
+        <Diya size={96} className={status.state === 'starting' ? 'animate-pulse' : ''} />
+        {status.state === 'failed' ? (
+          <>
+            <h1 className="font-display text-xl font-bold">The local database could not start</h1>
+            <Notice tone="error">{status.message}</Notice>
+            <p className="text-sm text-ink-muted">Your data has not been changed. Details are in the log folder: %APPDATA%\UPSC-CSE-2027\logs</p>
+          </>
+        ) : (
+          <>
+            <h1 className="font-display text-xl font-bold">Lighting the diya…</h1>
+            <p className="text-sm text-ink-muted">Starting your local database. The very first start takes about half a minute.</p>
+          </>
+        )}
+      </Card>
+    </div>
+  );
+}
+
+function useBackend(): BackendStatus {
+  const [status, setStatus] = useState<BackendStatus>({ state: 'starting' });
+  useEffect(() => {
+    let alive = true;
+    const tick = async () => {
+      try {
+        const s = await getBackendStatus();
+        if (!alive) return;
+        setStatus(s);
+        if (s.state === 'starting') setTimeout(tick, 400);
+      } catch (err) {
+        if (alive) setStatus({ state: 'failed', message: String(err) });
+      }
+    };
+    void tick();
+    return () => {
+      alive = false;
+    };
+  }, []);
+  return status;
+}
+
+export function App() {
+  const status = useBackend();
+  const queryClient = useMemo(() => new QueryClient({ defaultOptions: { queries: { retry: 1, refetchOnWindowFocus: false } } }), []);
+  const trpcClient = useMemo(() => (status.state === 'ready' ? makeTrpcClient(status.info) : null), [status]);
+
+  if (status.state !== 'ready' || !trpcClient) return <Splash status={status} />;
+
+  return (
+    <QueryClientProvider client={queryClient}>
+      <TRPCProvider trpcClient={trpcClient} queryClient={queryClient}>
+        <ThemeSync />
+        <HashRouter>
+          <Routes>
+            <Route element={<Layout />}>
+              <Route index element={<Navigate to="/dashboard" replace />} />
+              {MODULES.flatMap((m) =>
+                m.sidebar.map((item) => (
+                  <Route
+                    key={`${m.key}/${item.slug}`}
+                    path={item.slug ? `${m.path}/${item.slug}` : m.path}
+                    element={BUILT[`${m.key}/${item.slug}`] ?? <ComingSoon module={m} item={item} />}
+                  />
+                )),
+              )}
+              <Route path="*" element={<Navigate to="/dashboard" replace />} />
+            </Route>
+          </Routes>
+        </HashRouter>
+      </TRPCProvider>
+    </QueryClientProvider>
+  );
+}
