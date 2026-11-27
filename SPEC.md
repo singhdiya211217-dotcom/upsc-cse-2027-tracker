@@ -1,0 +1,121 @@
+# SPEC — UPSC CSE 2027 Tracker
+
+The full product requirements are in the master prompt (`UPSC_CSE_2027_Desktop_App_Master_Prompt.md`, sections 2–24), which is the source of truth for features. This document records **how** they will be met: architecture, data model, calculation rules and the decisions that refine the prompt. Decisions are referenced by ID from `DECISIONS.md`.
+
+---
+
+## 1. Architecture
+
+```
+┌──────────────────────── Tauri v2 app (UPSC CSE 2027 Tracker.exe) ───────────────────────┐
+│                                                                                         │
+│  WebView2 window ── React SPA (Vite, TS)                                                │
+│      │  tRPC over HTTP, 127.0.0.1:<random port>, per-launch secret token                │
+│      ▼                                                                                  │
+│  Node sidecar (bundled single executable)                                               │
+│      ├─ API layer: Fastify + tRPC, Zod validation on every input                        │
+│      ├─ Services: syllabus, progress, resources, sessions, planner, revision, tests…    │
+│      ├─ @upsc/core: pure calculation functions (no DB, no UI) — unit tested             │
+│      ├─ Prisma Client ──► embedded PostgreSQL (127.0.0.1:<random port>)                 │
+│      └─ Postgres lifecycle: init, start, health-check, migrate, stop, crash recovery    │
+│                                                                                         │
+│  Rust (src-tauri): window/menus, single-instance lock, spawn + supervise sidecar,      │
+│  pass port/token to the webview, native file dialogs (backup/restore/export paths)     │
+└─────────────────────────────────────────────────────────────────────────────────────────┘
+Data:    %APPDATA%\UPSC-CSE-2027\pgdata, \logs, \attachments
+Backups: Documents\UPSC-Backups (configurable)
+```
+
+### Why this shape (D-001…D-004)
+
+- Tauri was chosen as the shell. Prisma cannot run inside Tauri's Rust process, so a **Node sidecar** hosts the TypeScript backend. That keeps the spec's Prisma + TypeScript backend intact.
+- The sidecar listens only on loopback and rejects requests without the per-launch token. That stops other local programs or web pages from reading the API.
+- PostgreSQL binaries are bundled (via the `embedded-postgres` platform packages). The user never runs a database server by hand.
+- **Startup sequence:** acquire single-instance lock → start sidecar → sidecar checks for a stale `postmaster.pid` and recovers → start Postgres → automatic pre-migration backup if migrations are pending → `prisma migrate deploy` → health OK → UI loads.
+- **Shutdown:** the window close event tells the sidecar to stop Postgres gracefully. A watchdog kills orphaned processes on next launch.
+
+### Repository layout (created in Phase 1)
+
+```
+upsc-cse-2027/
+  apps/desktop/          Vite React app + src-tauri/ (Rust shell)
+  apps/server/           Node sidecar: API, services, Postgres lifecycle
+  packages/core/         Pure TS calculation engine + tests (Vitest)
+  packages/db/           Prisma schema, migrations, seed scripts
+  packages/ui/           Theme tokens + shared components (theme-ready)
+  syllabus-source/       Raw PDF extractions + extraction report
+  tools/                 Extraction and maintenance scripts
+  docs/                  User guide, backup/restore guide (later phases)
+```
+
+npm workspaces; strict TypeScript everywhere; ESLint + Prettier.
+
+### Testing stack
+
+- **Vitest:** unit tests (core formulas) and service tests against a throwaway embedded Postgres instance.
+- **Playwright:** end-to-end tests against the web build, from Phase 2 onward.
+- **cargo test:** minimal, for the Rust shell.
+
+---
+
+## 2. Data model (draft — finalised in Phase 1, extended per phase)
+
+All primary keys are UUIDs, and every table has `createdAt`/`updatedAt`. Soft-delete (`deletedAt`) is used where history matters. Every user-facing mutation of tracked data writes an `AuditLog` row.
+
+### Exam structure
+
+| Entity | Key fields | Notes |
+|---|---|---|
+| Profile | name, timezone (Asia/Kolkata), dailyTargetMinutes (480), weekStart (Mon), restDayPolicy | Single row |
+| ExamCycle | name ("CSE 2027"), isActive | Configurable; not hardcoded |
+| ExamStage | cycleId, kind (PRELIMS/MAINS/INTERVIEW), startDate, endDate | Prelims 2027-05-23, Mains 2027-08-20 (D-018) |
+| Paper | stageId, code (GS1, CSAT, ESSAY, GS1–GS4, OPT1, OPT2), name, maxMarks, order | Customisable |
+
+### Syllabus (D-010)
+
+| Entity | Key fields | Notes |
+|---|---|---|
+| Subject | name, order, isOptional | Top level (History, Polity, …, History Optional) |
+| SyllabusNode | subjectId, parentId, kind (CHAPTER/TOPIC/SUBTOPIC/GROUP), title, originalTitle, description, notes, priority, difficulty, sortOrder, sourceKind (COMPILATION/HIST_OPT/OFFICIAL/USER), sourceFile, sourcePage, sourceRef, reviewStatus (PENDING/APPROVED/FLAGGED), deletedAt | Adjacency list + `path` materialised for fast subtree queries. Renames and moves keep the same id, so history survives. |
+| TopicStageLink | nodeId, paperId, weight, notes | One topic, many papers. Progress is **not** duplicated. |
+| NodeEquivalence | groupId, nodeId | Manual GS History ↔ History Optional links (D-016). Coverage counts each group once. |
+| WeightConfig | scope (SUBJECT/NODE/READINESS), targetId, weight, isDefault | Normalised within each parent at calculation time |
+| ChecklistTemplate / ChecklistTemplateItem | name, items (label, mandatory, order) | Default template from master spec §5 |
+| TopicChecklistItem | nodeId, stageLinkId?, label, mandatory, done, doneAt | `stageLinkId` null = applies to all stages |
+| TopicProgress | nodeId (unique), status, manualOverride, overrideReason, firstStudiedAt | One row per topic. The override is audited. |
+| ImportBatch / ImportItem | source, page, rawText, proposedTitle, proposedParent, issues[], decision | Feeds the review screen (Phase 2A) |
+
+### Later-phase entities (designed in Phase 1 so foreign keys exist; tables added per phase)
+
+Resource, ResourceUnit (unitType: CHAPTER/SECTION/PAGE/VIDEO, one denominator per type), ResourceTopicLink · WeeklyPlan, DailyPlan, StudyTask (originalPlannedDate, carriedFromTaskId) · StudySession (startedAt, endedAt, pausedIntervals, activeSeconds, source TIMER/MANUAL, editedFromSessionId) · ActivityLog · Revision (seq, scheduledFor, completedAt, durationSec, performance, status MISSED/DONE/RESCHEDULED) · RetentionAssessment, RetentionResult · Question, QuestionAttempt, Test, TestAttempt, MarkingScheme · MainsAnswer, AnswerEvaluation (9 dimensions) · DafEntry, InterviewMock, InterviewEvaluation · SavedView, ViewColumn, ViewFilter, DashboardLayout · Alert · AuditLog · AppSetting · BackupRecord.
+
+---
+
+## 3. Calculation rules (`packages/core`, all unit-tested)
+
+| Metric | Formula | Edge-case rules |
+|---|---|---|
+| Checklist completion | done items / total items × 100 | No items → "No checklist" (not 0 %). Binary complete = all **mandatory** items done (or an audited manual override). |
+| Syllabus completion (primary) | Σ(w × binaryComplete) / Σw × 100 over leaf topics | Weights normalised within each parent; missing weight = equal share. Equivalence groups counted once. Deleted nodes excluded. Study time never completes a topic. |
+| Syllabus partial progress | Same formula with checklist fraction instead of binary | Shown separately from the primary metric |
+| Stage coverage | Same formula restricted to topics linked to that paper/stage | A shared topic counts once per stage and once overall |
+| Resource completion | completed units / total units × 100, **per unit type** | Pages, sections and chapters are never mixed |
+| Weekly time achievement | actual active seconds / planned seconds × 100 | Display capped at 100 %; overachievement shown separately; planned = 0 → "No plan" |
+| Weekly task completion | completed planned tasks / total planned tasks × 100 | A carried task counts in its **original** week only |
+| MCQ accuracy | correct / (correct + incorrect) × 100 | Skipped excluded; 0 attempts → "Insufficient data" |
+| Net test score | Σ per marking scheme (correct, negative, unanswered) | Scheme stored per test |
+| Mains % | marks / max marks × 100 | Averages use normalised % |
+| Readiness (×3) | Σ(componentWeight × componentScore) over components with sufficient data | Each component has a minimum-evidence threshold. Below it, the component shows "Insufficient data" and the overall score shows "Provisional" (or "Insufficient data" if too few components qualify). |
+
+---
+
+## 4. Security & privacy
+
+- No telemetry. The only network use is the one-time official syllabus download in Phase 2A (D-017).
+- API restricted to loopback with a token. Tauri CSP blocks remote content.
+- Logs never contain note text, answers or personal DAF data.
+- Backups are plain `pg_dump` archives plus attachments, with a manifest and checksum. Restore always takes a safety backup first.
+
+## 5. Design system (D-021)
+
+Direction: **Indian-centric, beautiful, cute illustrations, vibrant yet minimal.** All colour, type, radius, spacing and illustration choices live in `packages/ui/tokens`. Components never hardcode visual values. Phase 1 shows 2–3 concrete theme previews (palette, type pairing, sample illustration style, one dashboard card) for approval before anything is applied app-wide.
