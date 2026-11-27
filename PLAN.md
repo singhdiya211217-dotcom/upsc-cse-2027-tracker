@@ -22,7 +22,88 @@ Every phase follows this cycle: **inspect → plan → ask → recommend → sho
 
 ---
 
-## Phase 1 — Foundation and desktop shell (proposed; awaiting approval)
+## Phase 2A — Syllabus ingestion & import review (proposed; awaiting approval)
+
+### Objective
+
+Turn both PDFs (plus the official UPSC wording for CSAT, Essay and GS-IV) into a **staged, fully traceable draft syllabus** that you review item by item, or in safe bulk, inside the app. Approved items then become real syllabus nodes. No entry is silently dropped or invented.
+
+### Pipeline
+
+```
+PDFs ──► 1. Extract (position-aware) ──► 2. Parse to proposed tree ──► 3. Auto-checks (flags)
+                                                                              │
+         official UPSC text ──► 4. Official layer ───────────────────────────┤
+                                                                              ▼
+                                         5. Staging tables (ImportBatch / ImportItem)
+                                                                              │
+                                         6. Review screen (you) ──► 7. Finalise ──► SyllabusNode
+```
+
+1. **Extract.** Re-extract both PDFs with character positions (pdf.js in Node), so a line break inside a word ("Nat ive", "Ur ban") is rejoined using glyph spacing rather than guessed. The decoded ligatures (ti, tt, ft, tti, tf) are kept. Every line keeps its source file, page and line number.
+2. **Parse.**
+   - **Source A:** section footer → subject, bullet heading → topic, item → subtopic. Pages 1 and 65 are excluded (D-023), and footer labels and page numbers are stripped.
+   - **Source B:** Paper → numbered unit → subtopic. Phrases are split at semicolons (D-014), and bullets ending in ":" become group headers.
+3. **Auto-checks.** Each item is flagged, never silently fixed:
+
+   | Flag | Example | Proposed action |
+   |---|---|---|
+   | Split word left | "Pa llavas" | Rejoin (shows the before/after diff) |
+   | Continued item | "Arrival of Indo-Greeks, Shakas," + "Parthians & Kushana" | Merge with next |
+   | Pseudo-heading | "Erosional Landforms:" under Geography | Make it a group / change level |
+   | Empty heading | "Preamble" with no children | Keep as a leaf topic |
+   | Truncated in source | p10 "…Capitalism in the" | Keep + flag; you complete it |
+   | Typo corrected | "Skankaracharya" → "Shankaracharya" | Accept (original kept, D-015) |
+   | Possible duplicate | "Land Reforms" in two sections | Keep both; link them in 2B |
+   | Page-break item | a topic that continues onto the next page | Confirm parent |
+
+4. **Official layer (D-013, D-017).** Download the UPSC CSE notification once from upsc.gov.in and extract the syllabus text for Prelims GS-I, CSAT, Essay, GS-I to IV and History Optional. It is stored as its own source:
+   - **CSAT, Essay and GS-IV case studies** get topics from it, tagged *Official – pending verification*.
+   - **History Optional** gets a side-by-side diff against the NEXT IAS copy, so the typos and the "(1935-1947)" line can be checked.
+   - **Mapping** compilation topics onto official lines happens in 2B.
+5. **Staging (migration 0002).**
+   - New `ImportBatch`, `ImportItem` and `OfficialSyllabusEntry` tables.
+   - Each item stores: raw text, source and page, proposed title/level/parent, flags, decision (pending, approved, edited, merged, split, rejected, flagged) and who changed it when.
+   - Re-running the parser never overwrites your decisions.
+6. **Review screen** (Syllabus → Import review):
+   - **Left:** sources → sections/units, with pending and flagged counts and overall progress.
+   - **Centre:** the proposed tree for that section. Each row can be renamed inline, indented or outdented (change level), merged with the next row or split, approved, rejected with a reason, or flagged for later.
+   - **Right:** the source panel shows the extracted lines with this row highlighted, and the **actual PDF page** rendered next to them, so every entry can be checked against the original.
+   - **Filters** by flag type. **"Approve all unflagged in this section"** handles the clean bulk, so you only look closely at flagged rows.
+   - **Keyboard shortcuts** (A = approve, F = flag, E = edit, ↑↓ = move), because there are about 3,100 rows.
+7. **Finalise** (per source, transactional, audited, backup first):
+   - Approved and edited items become `SyllabusNode`s, with `sourceKind`, `sourceFile`, `sourcePage`, `originalTitle` and `sourceRef`.
+   - Flagged items are imported marked FLAGGED, so they stay visible.
+   - Rejected items stay in staging with their reason; nothing is deleted.
+8. **History Optional module:** the Paper I and Paper II pages (currently placeholders) show the finalised unit/subtopic tree, read-only until the 2B editor.
+
+### Explicitly not in 2A (→ 2B)
+
+Tree editing after finalisation, drag-and-drop, stage mapping (the D-012 default rule is applied in 2B), equivalence links, weights, checklists, completion and coverage numbers.
+
+### Expected sizes (from Phase 0 extraction)
+
+| Source | Raw rows | Notes |
+|---|---|---|
+| Compilation | ~425 headings + ~2,650 topics | 44 repeated titles. Most are legitimate repeats under different parents (e.g. "Production pattern" under each crop). |
+| History Optional | 51 units, roughly 400–450 subtopics after semicolon splitting | Exact count reported after parsing |
+| Official layer | to be measured | Depends on the notification PDF |
+
+### Tests
+
+- Extractor regression on known lines (ligatures, split words, page footers).
+- Parser structure: unit counts 24 + 27, Source A section → subject mapping, no lost rows (raw count = staged count).
+- Decision actions: merge, split, level change, reject, undo.
+- Finalise is atomic and idempotent, and items reach the tree with full source traceability.
+- Re-parse keeps decisions.
+
+### Exit criterion
+
+Every extracted entry from both PDFs is approved, edited, merged, split, rejected with a reason, or flagged. The finalised tree shows source and page on every node. History Optional Paper I and II are complete in the app.
+
+---
+
+## Phase 1 — Foundation and desktop shell (✅ delivered 2026-11-28)
 
 ### Objective
 
