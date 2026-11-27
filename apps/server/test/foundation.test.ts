@@ -4,7 +4,7 @@
  * round trip, damaged-backup rejection, restart persistence, and the HTTP
  * token gate.
  */
-import { mkdtempSync, rmSync, writeFileSync, readFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, rmSync, writeFileSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { gunzipSync, gzipSync } from 'node:zlib';
@@ -134,6 +134,8 @@ describe('persistence across restart', () => {
   it('keeps data after a full stop and start', async () => {
     await caller().settings.updateTargets({ dailyTargetMinutes: 555, weeklyTargetMinutesOverride: null, fixedRestDays: [] });
     await shutdownApp(app);
+    // A graceful stop removes the lock file; a forced kill would leave it behind.
+    expect(existsSync(join(paths.pgDataDir, 'postmaster.pid'))).toBe(false);
     app = await bootApp(paths);
     expect((await caller().settings.get()).targets.dailyTargetMinutes).toBe(555);
     expect(await app.prisma.subject.count()).toBe(16);
