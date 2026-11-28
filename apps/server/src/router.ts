@@ -15,6 +15,7 @@ import * as st from './studyTime.js';
 import * as pl from './planner.js';
 import * as rv from './revision.js';
 import * as pr from './practice.js';
+import * as mn from './mains.js';
 import { loadSnapshot, pathOf } from './syllabusData.js';
 
 export interface TrpcContext {
@@ -961,6 +962,92 @@ const practiceRouter = t.router({
   byDay: procedure.input(z.object({ from: day, to: day })).query(({ ctx, input }) => prCall(() => pr.byDay(ctx.app.prisma, input.from, input.to))),
 });
 
+// ───────────────────────── Mains answer writing (Phase 7) ─────────────────────────
+
+async function mnCall<T>(fn: () => Promise<T>): Promise<T> {
+  try {
+    return await fn();
+  } catch (err) {
+    if (err instanceof mn.MainsError || err instanceof st.TimeError || err instanceof pl.PlanError) throw new TRPCError({ code: 'BAD_REQUEST', message: err.message });
+    throw err;
+  }
+}
+const evaluator = z.enum(['SELF', 'COACHING', 'MENTOR', 'PEER']);
+const mainsFilter = z.object({ from: day.nullable().optional(), to: day.nullable().optional(), paperId: id.nullable().optional(), subjectId: id.nullable().optional(), evaluator: evaluator.nullable().optional(), source: source.nullable().optional(), search: z.string().max(100).nullable().optional() });
+const answerInput = z.object({
+  mainsPaperId: id.nullable().optional(),
+  date: day,
+  paperId: id.nullable().optional(),
+  subjectId: id.nullable().optional(),
+  nodeId: id.nullable().optional(),
+  question: z.string().max(5000),
+  directive: z.string().max(100).nullable().optional(),
+  wordLimit: z.number().int().min(1).max(5000).nullable().optional(),
+  wordsWritten: z.number().int().min(0).max(20000).nullable().optional(),
+  maxMarks: z.number().min(0).max(1000),
+  marks: z.number().min(0).max(1000).nullable().optional(),
+  evaluator: evaluator.nullable().optional(),
+  minutes: z.number().int().min(1).max(16 * 60).nullable().optional(),
+  alreadyTimed: z.boolean().optional(),
+  source: source.optional(),
+  sourceDetail: z.string().max(200).nullable().optional(),
+  pyqYear: z.number().int().nullable().optional(),
+  answerText: z.string().max(100000).nullable().optional(),
+  attachmentPath: z.string().max(2000).nullable().optional(),
+  feedback: z.string().max(10000).nullable().optional(),
+  essaySection: z.enum(['A', 'B']).nullable().optional(),
+  evaluations: z.array(z.object({ dimension: z.string().max(40), rating: z.number().int().nullable(), comment: z.string().max(2000).nullable().optional() })).max(9).optional(),
+  actions: z.array(z.object({ id: id.nullable().optional(), text: z.string().max(1000), done: z.boolean() })).max(50).optional(),
+});
+const paperInput = z.object({
+  kind: z.enum(['SECTIONAL', 'FULL', 'ESSAY']),
+  name: z.string().max(200),
+  date: day,
+  paperId: id.nullable().optional(),
+  status: z.enum(['SCHEDULED', 'DONE']),
+  byAnswer: z.boolean(),
+  questionsTotal: z.number().int().min(1).max(100).nullable().optional(),
+  questionsAttempted: z.number().int().min(0).max(100).nullable().optional(),
+  minutesAllowed: z.number().int().min(1).max(16 * 60).nullable().optional(),
+  minutesTaken: z.number().int().min(1).max(16 * 60).nullable().optional(),
+  alreadyTimed: z.boolean().optional(),
+  totalMarks: z.number().min(0).max(10000).nullable().optional(),
+  maxMarks: z.number().min(0).max(10000).nullable().optional(),
+  evaluator: evaluator.nullable().optional(),
+  source: source.optional(),
+  sourceDetail: z.string().max(200).nullable().optional(),
+  notes: z.string().max(5000).nullable().optional(),
+});
+const mainsDim = z.enum(['all', 'paper', 'subject', 'topic', 'directive', 'evaluator', 'week', 'source']);
+
+const mainsRouter = t.router({
+  directives: procedure.query(({ ctx }) => mn.directives(ctx.app.prisma)),
+  addDirective: procedure.input(z.object({ name: z.string().max(100) })).mutation(({ ctx, input }) => mnCall(() => mn.addDirective(ctx.app.prisma, input.name))),
+  papers: procedure.input(z.object({ status: z.enum(['SCHEDULED', 'DONE']).nullable().optional() })).query(({ ctx, input }) => mnCall(() => mn.listPapers(ctx.app.prisma, input))),
+  paper: procedure.input(z.object({ id })).query(({ ctx, input }) => mnCall(() => mn.getPaper(ctx.app.prisma, input.id))),
+  savePaper: procedure.input(paperInput.extend({ id: id.nullable().optional() })).mutation(({ ctx, input }) => {
+    const { id: pid, ...rest } = input;
+    return mnCall(() => mn.savePaper(ctx.app.prisma, pid ?? null, rest));
+  }),
+  deletePaper: procedure.input(z.object({ id })).mutation(({ ctx, input }) => mnCall(() => mn.deletePaper(ctx.app.prisma, input.id))),
+  answers: procedure.input(mainsFilter).query(({ ctx, input }) => mnCall(() => mn.listAnswers(ctx.app.prisma, input))),
+  answer: procedure.input(z.object({ id })).query(({ ctx, input }) => mnCall(() => mn.getAnswer(ctx.app.prisma, input.id))),
+  saveAnswer: procedure.input(answerInput.extend({ id: id.nullable().optional() })).mutation(({ ctx, input }) => {
+    const { id: aid, ...rest } = input;
+    return mnCall(() => mn.saveAnswer(ctx.app.prisma, aid ?? null, rest));
+  }),
+  deleteAnswer: procedure.input(z.object({ id })).mutation(({ ctx, input }) => mnCall(() => mn.deleteAnswer(ctx.app.prisma, input.id))),
+  actions: procedure.query(({ ctx }) => mn.openActions(ctx.app.prisma)),
+  setActionDone: procedure.input(z.object({ id, done: z.boolean() })).mutation(({ ctx, input }) => mnCall(() => mn.setActionDone(ctx.app.prisma, input.id, input.done))),
+  sendActionToToday: procedure.input(z.object({ id })).mutation(({ ctx, input }) => mnCall(() => mn.sendActionToToday(ctx.app.prisma, input.id))),
+  analytics: procedure.input(mainsFilter).query(({ ctx, input }) => mnCall(() => mn.analytics(ctx.app.prisma, input))),
+  drill: procedure.input(z.object({ filter: mainsFilter, dim: mainsDim, key: z.string().max(100) })).query(({ ctx, input }) => mnCall(() => mn.drill(ctx.app.prisma, input.filter, input.dim, input.key))),
+  optionalUnits: procedure.input(z.object({ paper: z.enum(['I', 'II']) })).query(({ ctx, input }) => mnCall(() => mn.optionalUnits(ctx.app.prisma, input.paper))),
+  subjectSummary: procedure.input(z.object({ subjectId: id })).query(({ ctx, input }) => mnCall(() => mn.subjectSummary(ctx.app.prisma, input.subjectId))),
+  glance: procedure.query(({ ctx }) => mnCall(() => mn.glance(ctx.app.prisma))),
+  byDay: procedure.input(z.object({ from: day, to: day })).query(({ ctx, input }) => mnCall(() => mn.byDay(ctx.app.prisma, input.from, input.to))),
+});
+
 const auditRouter = t.router({
   recent: procedure.input(z.object({ limit: z.number().int().min(1).max(200).default(50) })).query(({ ctx, input }) =>
     ctx.app.prisma.auditLog.findMany({ orderBy: { at: 'desc' }, take: input.limit }),
@@ -990,6 +1077,7 @@ export const appRouter = t.router({
   planner: plannerRouter,
   revision: revisionRouter,
   practice: practiceRouter,
+  mains: mainsRouter,
 });
 
 export type AppRouter = typeof appRouter;

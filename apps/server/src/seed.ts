@@ -1,4 +1,4 @@
-import { QUESTION_TYPE_PRESETS, UPSC_CSAT, UPSC_GS1 } from '@upsc/core';
+import { DIRECTIVE_PRESETS, QUESTION_TYPE_PRESETS, UPSC_CSAT, UPSC_GS1 } from '@upsc/core';
 import type { PrismaClient } from '@upsc/db';
 
 /**
@@ -201,6 +201,9 @@ export async function seedStructure(prisma: PrismaClient): Promise<void> {
     }
     if ((await tx.questionType.count()) === 0) {
       await tx.questionType.createMany({ data: QUESTION_TYPE_PRESETS.map((name, i) => ({ name, isSystem: true, sortOrder: i })) });
+    }
+    if ((await tx.directive.count()) === 0) {
+      await tx.directive.createMany({ data: DIRECTIVE_PRESETS.map((name, i) => ({ name, isSystem: true, sortOrder: i })) });
     }
   });
   await runSeedSteps(prisma);

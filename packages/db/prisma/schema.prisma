@@ -101,6 +101,8 @@ model Paper {
   weeklyTargets WeeklyTarget[]
   practiceSets PracticeSet[]
   questions    Question[]
+  mainsPapers  MainsPaper[]
+  mainsAnswers MainsAnswer[]
   createdAt   DateTime         @default(now()) @db.Timestamptz(3)
   updatedAt   DateTime         @updatedAt @db.Timestamptz(3)
 
@@ -128,6 +130,7 @@ model Subject {
   weeklyTargets WeeklyTarget[]
   practiceTallies PracticeTally[]
   questions       Question[]
+  mainsAnswers    MainsAnswer[]
   /// Revision interval set for this subject; null = the default set
   intervalSetId String?        @db.Uuid
   intervalSet   IntervalSet?   @relation(fields: [intervalSetId], references: [id], onDelete: SetNull)
@@ -197,6 +200,7 @@ model SyllabusNode {
   retentionChecks RetentionCheck[]
   practiceTallies PracticeTally[]
   questions       Question[]
+  mainsAnswers    MainsAnswer[]
   reviewStatus   ReviewStatus         @default(APPROVED)
   deletedAt      DateTime?            @db.Timestamptz(3)
   stageLinks     TopicStageLink[]
@@ -609,6 +613,8 @@ model StudySession {
   revision        Revision?      @relation(fields: [revisionId], references: [id], onDelete: SetNull)
   /// The practice set this session was created for (D-079)
   practiceSet     PracticeSet?
+  mainsPaper      MainsPaper?
+  mainsAnswer     MainsAnswer?
   description     String?
   notes           String?
   segments        StudySegment[]
@@ -701,6 +707,7 @@ model StudyTask {
   notes        String?
   sortOrder    Int            @default(0)
   sessions     StudySession[]
+  improvementActions ImprovementAction[]
   createdAt    DateTime       @default(now()) @db.Timestamptz(3)
   updatedAt    DateTime       @updatedAt @db.Timestamptz(3)
 
@@ -1004,6 +1011,129 @@ model QuestionAttempt {
   @@index([questionId])
   @@index([setId])
   @@index([attemptedOn])
+}
+
+// ───────────────────────── Mains answer writing (Phase 7) ─────────────────────────
+
+enum MainsPaperKind {
+  SECTIONAL
+  FULL
+  ESSAY
+}
+
+/// Who gave the marks (D-084). Self-evaluation is always yours.
+enum Evaluator {
+  SELF
+  COACHING
+  MENTOR
+  PEER
+}
+
+/// A Mains test sitting (sectional, full-length or essay paper).
+model MainsPaper {
+  id                 String         @id @default(uuid()) @db.Uuid
+  kind               MainsPaperKind
+  name               String
+  date               DateTime       @db.Date
+  paperId            String?        @db.Uuid
+  paper              Paper?         @relation(fields: [paperId], references: [id], onDelete: SetNull)
+  status             SetStatus      @default(DONE)
+  /// true = marks are the sum of its answers; false = a total you entered (D-089)
+  byAnswer           Boolean        @default(true)
+  questionsTotal     Int?
+  questionsAttempted Int?
+  minutesAllowed     Int?
+  minutesTaken       Int?
+  totalMarks         Float?
+  maxMarks           Float?
+  evaluator          Evaluator?
+  source             PracticeSource @default(COACHING)
+  sourceDetail       String?
+  /// Study session for this paper's time (D-087)
+  sessionId          String?        @unique @db.Uuid
+  session            StudySession?  @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+  notes              String?
+  answers            MainsAnswer[]
+  createdAt          DateTime       @default(now()) @db.Timestamptz(3)
+  updatedAt          DateTime       @updatedAt @db.Timestamptz(3)
+
+  @@index([date])
+}
+
+/// One answer or essay you wrote.
+model MainsAnswer {
+  id             String              @id @default(uuid()) @db.Uuid
+  mainsPaperId   String?             @db.Uuid
+  mainsPaper     MainsPaper?         @relation(fields: [mainsPaperId], references: [id], onDelete: Cascade)
+  date           DateTime            @db.Date
+  paperId        String?             @db.Uuid
+  paper          Paper?              @relation(fields: [paperId], references: [id], onDelete: SetNull)
+  subjectId      String?             @db.Uuid
+  subject        Subject?            @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  nodeId         String?             @db.Uuid
+  node           SyllabusNode?       @relation(fields: [nodeId], references: [id], onDelete: SetNull)
+  question       String
+  directive      String?
+  wordLimit      Int?
+  wordsWritten   Int?
+  maxMarks       Float
+  marks          Float?
+  evaluator      Evaluator?
+  minutes        Int?
+  source         PracticeSource      @default(OTHER)
+  sourceDetail   String?
+  pyqYear        Int?
+  answerText     String?
+  /// Scan, photo or PDF linked on disk (D-085)
+  attachmentPath String?
+  feedback       String?
+  /// Essay papers: "A" or "B"
+  essaySection   String?
+  sessionId      String?             @unique @db.Uuid
+  session        StudySession?       @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+  sortOrder      Int                 @default(0)
+  evaluations    AnswerEvaluation[]
+  actions        ImprovementAction[]
+  createdAt      DateTime            @default(now()) @db.Timestamptz(3)
+  updatedAt      DateTime            @updatedAt @db.Timestamptz(3)
+
+  @@index([date])
+  @@index([nodeId])
+  @@index([mainsPaperId])
+}
+
+/// One of the nine dimensions for an answer; rating null = not applicable (D-083).
+model AnswerEvaluation {
+  id        String      @id @default(uuid()) @db.Uuid
+  answerId  String      @db.Uuid
+  answer    MainsAnswer @relation(fields: [answerId], references: [id], onDelete: Cascade)
+  dimension String
+  rating    Int?
+  comment   String?
+
+  @@unique([answerId, dimension])
+}
+
+/// A to-do from an answer's review (D-086).
+model ImprovementAction {
+  id        String      @id @default(uuid()) @db.Uuid
+  answerId  String      @db.Uuid
+  answer    MainsAnswer @relation(fields: [answerId], references: [id], onDelete: Cascade)
+  text      String
+  doneAt    DateTime?   @db.Timestamptz(3)
+  taskId    String?     @db.Uuid
+  task      StudyTask?  @relation(fields: [taskId], references: [id], onDelete: SetNull)
+  sortOrder Int         @default(0)
+  createdAt DateTime    @default(now()) @db.Timestamptz(3)
+
+  @@index([answerId])
+}
+
+model Directive {
+  id        String  @id @default(uuid()) @db.Uuid
+  name      String  @unique
+  isSystem  Boolean @default(false)
+  sortOrder Int     @default(0)
 }
 
 // ───────────────────────── Audit ─────────────────────────
