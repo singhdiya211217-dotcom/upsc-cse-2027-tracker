@@ -14,8 +14,8 @@ _Last updated: 2026-11-28_
 | 6 — Prelims practice & tests | ✅ Approved 2026-11-28 |
 | 7 — Mains & History Optional | ✅ Approved 2026-11-28 |
 | 8 — Interview preparation | ✅ Approved 2026-11-28 |
-| 9 — Analytics, readiness & recommendations | **Delivered — awaiting your review and approval** |
-| 10 — Customisation, alerts & exports | Next (plan to be presented) |
+| 9 — Analytics, readiness & recommendations | ✅ Approved 2026-11-28 |
+| 10 — Customisation, alerts & exports | Planned (D-110…D-117) — awaiting go-ahead |
 | 11 | Not started |
 
 ## Phase 9 checklist

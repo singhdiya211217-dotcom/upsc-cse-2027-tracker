@@ -22,7 +22,63 @@ Every phase follows this cycle: **inspect → plan → ask → recommend → sho
 
 ---
 
-## Phase 9 — Analytics, readiness and recommendations (✅ delivered 2026-11-28 — awaiting your review; decisions D-101…D-109)
+## Phase 10 — Customisation, alerts and exports (decisions D-110…D-117; awaiting go-ahead)
+
+### Objective
+
+Make the app yours to shape and impossible to lose. You get saved views over a powerful topic table with filters and bulk actions, global search, a dashboard you can rearrange, an alert centre that stays quiet unless something matters, and exports to Excel, CSV and PDF. Backups and restore round it off. Everything stays on this computer.
+
+### Scope
+
+1. **Topic explorer and saved views:** a view controls the topic explorer and a dashboard layout. Other lists keep their own simple filters (D-110).
+   - One table over every topic. Columns: subject, paper, chapter, topic, status, completion, difficulty, priority, revision status, retention, resources, MCQ accuracy, Mains average, hours, last studied, weak flag.
+   - Show or hide columns, drag them into order, resize, sort, group (by subject / chapter / status / paper) and filter.
+   - Filters: subject, paper, chapter, topic search, completion status, difficulty, priority, revision status, resource type, date range, exam stage, weak topics and test performance.
+   - **Views** save the columns, order, widths, sort, grouping, filters and a dashboard layout. You can have as many as you like.
+   - Six ready-made views: Essential, Detailed analysis, Prelims focus, Mains focus, Revision focus and Weekly performance. You can edit them or restore them to their defaults.
+2. **Bulk actions** on selected rows: set the manual status (needs revision / weak / on hold / clear), set priority or difficulty, start or reschedule revision tracks, link a resource, and add them to a planner day as tasks ("topic assignment"). Every bulk change is audited and shows how many rows it touched.
+3. **Global search:** press Ctrl+K, or use the search icon in the top bar, from anywhere (D-117). across subjects, papers, chapters, topics, subtopics, resources, activities, tasks, tests, revisions, questions, answers and notes. Private DAF entries stay out of the results unless you've revealed them.
+4. **Dashboard layout:** rearrange cards by dragging, hide or show them, choose wide or normal size, save layouts with views, and restore the default.
+5. **Alerts** (Alerts centre)
+   - Types: overdue revisions, revisions coming up, unfinished tasks, an incomplete weekly target, too few study hours, weak subjects or topics, upcoming mock tests or papers, and approaching exam dates.
+   - Each type has its own on / off switch and thresholds (e.g. "hours below 60% of target by Thursday", "exam in 30 / 7 days").
+   - The centre has active, snoozed / dismissed and history tabs. Each alert links to its task, topic or test.
+   - Alerts appear in a top-bar bell with a count. Windows notifications are optional, at most once a day, sent locally by the app with nothing going online, and can be switched off (D-111).
+   - Each issue is **one alert** until it's resolved. It updates rather than duplicating. You can snooze it for 1 / 3 / 7 days or dismiss it, and it resolves automatically when the evidence disappears (D-112).
+6. **Exports:** PDF is a printable report saved through Windows' "Microsoft Print to PDF" (D-113). Excel files are real .xlsx made with exceljs: one sheet per table, typed values and a frozen header (D-114). Each export opens a Save dialog that starts in Documents\UPSC-Exports and remembers the last folder (D-115).
+   - Syllabus and subject progress, study log, weekly performance, revision history, MCQ results, mock tests, Mains evaluations, readiness report and interview prep.
+   - Each export can be CSV, Excel (.xlsx) or PDF and follows the current filters. Private DAF entries are left out (D-094).
+   - **Everything export:** one zip of CSVs (plus the JSON backup), so your records never depend on this app.
+7. **Backup and restore:** automatic **daily** backups when the app opens, keeping the latest **14** automatic ones. Manual and pre-migration backups are never deleted automatically (D-116).
+   - The existing backup and restore (Phase 1), plus automatic backups, a check that a backup reads back correctly, and restore with a preview of what it contains.
+   - Backups stay plain gzipped JSON files on this computer. They are not encrypted, and the app says so.
+
+### Data model (migration 0011)
+
+- **SavedView:** name, columns / order / widths, sort, grouping, filters JSON, dashboard layout JSON, system flag, default flag.
+- **Alert:** type, target key, title, detail, link, first seen, last seen, status (active / snoozed / dismissed / resolved), snoozed until, resolved at. One row per type + target, so nothing repeats (D-112).
+- **AlertRule:** type, enabled, thresholds JSON.
+- Backup settings live with the profile (frequency, how many to keep).
+
+### Rules (`packages/core`, tested)
+
+- Alert rules are pure functions over the same records as Phase 9. Each returns its key, evidence and link.
+- An alert is resolved automatically when its evidence disappears, and it stays in history.
+- Filter and grouping logic for the explorer is shared by the table and the exports, so an export always matches what you see.
+- Exports escape CSV safely, including formula-injection protection for cells starting with =, +, − or @.
+
+### Tests
+
+- Core: each alert rule with and without evidence, thresholds, de-duplication and auto-resolve; explorer filters and grouping; CSV escaping.
+- Integration: saving, applying and restoring views; bulk actions audited with exact row counts; search across types with the private DAF rule; alert lifecycle (active → snoozed → returns → resolved); each export's rows matching the screen; automatic backup and keep-N; a backup verifying and restoring.
+
+### Exit criterion
+
+Views, filters, alerts, exports and recovery work.
+
+---
+
+## Phase 9 — Analytics, readiness and recommendations (✅ approved 2026-11-28; decisions D-101…D-109)
 
 ### Objective
 

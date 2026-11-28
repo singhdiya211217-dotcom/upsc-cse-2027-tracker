@@ -112,4 +112,12 @@ Approved decisions are not re-asked. To change one, add a new entry that superse
 | D-107 | 2026-11-28 | A readiness number is shown only when **≥ 50% of the weight** has enough evidence (Provisional until all components do); below that, "Insufficient data" |  |
 | D-108 | 2026-11-28 | Charts and heatmaps live in **Analytics → Charts**; the Dashboard adds the three readiness KPIs and weak subjects |  |
 | D-109 | 2026-11-28 | Readiness weights and evidence minimums are stored as app settings (JSON), not separate tables; only snapshots and recommendation state got tables. Mains "low" = average below 40% (≥ 3 marked); weakest-dimension rule fires below 3/5 | Simpler than the planned tables; same behaviour, audited on change. |
+| D-110 | 2026-11-28 | Saved views control the **topic explorer** (columns, order, widths, sort, grouping, filters) and a **dashboard layout**; six default views; other lists keep simple filters |  |
+| D-111 | 2026-11-28 | Alerts: **in-app centre** (bell + count) plus optional **Windows notifications**, at most daily, generated locally | Nothing goes online. |
+| D-112 | 2026-11-28 | **One alert per issue** (type + target), updated not duplicated; snooze 1/3/7 days or dismiss; auto-resolves when evidence disappears; kept in history | Avoids noisy repetition. |
+| D-113 | 2026-11-28 | PDF exports = **printable report** saved via Windows "Microsoft Print to PDF" | No PDF library. |
+| D-114 | 2026-11-28 | Excel exports are real **.xlsx** via **exceljs** (offline library): sheet per table, typed values, frozen header | One new dependency. |
+| D-115 | 2026-11-28 | Exports **ask where to save** each time, starting in Documents\UPSC-Exports and remembering the last folder |  |
+| D-116 | 2026-11-28 | Automatic backup **daily** on app open (if none that day), **keep the latest 14** automatic; manual and pre-migration backups never auto-deleted | Backups remain plain gzipped JSON, not encrypted. |
+| D-117 | 2026-11-28 | Global search opens with **Ctrl+K** (or a top-bar icon) from anywhere; private DAF entries excluded unless revealed |  |
 | D-030 | 2026-11-28 | Fonts bundled offline: Mukta and Baloo 2 (Ek Type), Poppins (Indian Type Foundry), Yatra One | Indian type foundries suit the requested direction. |
