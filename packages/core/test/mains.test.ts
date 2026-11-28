@@ -38,8 +38,14 @@ describe('dimensions (D-083)', () => {
   });
   it('ranks strongest and weakest', () => {
     const r = rankDimensions({ CONTENT: 4, STRUCTURE: 2, EXAMPLES: 3.5, DIAGRAMS: null, TIME: 1 });
-    expect(r.strongest.map((x) => x.key)).toEqual(['CONTENT', 'EXAMPLES', 'STRUCTURE']);
-    expect(r.weakest.map((x) => x.key)).toEqual(['TIME', 'STRUCTURE', 'EXAMPLES']);
+    expect(r.strongest.map((x) => x.key)).toEqual(['CONTENT', 'EXAMPLES']);
+    expect(r.weakest.map((x) => x.key)).toEqual(['TIME', 'STRUCTURE']);
+  });
+  it('never lists a dimension as both strongest and weakest', () => {
+    const r = rankDimensions({ CONTENT: 3, STRUCTURE: 2, EXAMPLES: 2 });
+    expect(r.strongest.map((x) => x.key)).toEqual(['CONTENT', 'STRUCTURE']);
+    expect(r.weakest.map((x) => x.key)).toEqual(['EXAMPLES']);
+    expect(rankDimensions({ CONTENT: 4 })).toEqual({ strongest: [expect.objectContaining({ key: 'CONTENT' })], weakest: [] });
   });
 });
 

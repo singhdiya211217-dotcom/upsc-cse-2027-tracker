@@ -22,7 +22,7 @@ Every phase follows this cycle: **inspect → plan → ask → recommend → sho
 
 ---
 
-## Phase 7 — Mains answer writing and History Optional (decisions D-083…D-091; awaiting go-ahead)
+## Phase 7 — Mains answer writing and History Optional (✅ delivered 2026-11-28 — awaiting your review; decisions D-083…D-092)
 
 ### Objective
 

@@ -12,8 +12,32 @@ _Last updated: 2026-11-28_
 | 4 — Timer, activity log, planner, calendar | ✅ Approved 2026-11-28 |
 | 5 — Revision & retention | ✅ Approved 2026-11-28 |
 | 6 — Prelims practice & tests | ✅ Approved 2026-11-28 |
-| 7 — Mains & History Optional | Planned (D-083…D-091) — awaiting go-ahead |
-| 8–11 | Not started |
+| 7 — Mains & History Optional | **Delivered — awaiting your review and approval** |
+| 8 — Interview preparation | Next (plan to be presented) |
+| 9–11 | Not started |
+
+## Phase 7 checklist
+
+- [x] Core: normalised %, average over marked answers, paper totals (sum or total; % of answered and % of paper), dimension averages excluding N/A, non-overlapping strongest / weakest, coverage counting linked topics once, time per mark
+- [x] Migration 0008: MainsPaper (sectional / full / essay, scheduled / done, by answer or total, evaluator, linked session), MainsAnswer (directive, word limit, marks + evaluator, text and/or linked copy, feedback, essay section, linked session), AnswerEvaluation (9 dimensions, 1–5 or N/A, comment), ImprovementAction (done, linked task), Directive (10 presets)
+- [x] Answer editor: paper, topic, source / PYQ year, question, directive (add your own), word limit, words written, max marks presets, marks + who marked, minutes, answer text, linked scan / photo / PDF (opened in its default app), nine-dimension self-evaluation with comments, feedback, improvement actions
+- [x] One-click offer to tick "Write a Mains answer" when it applies (D-091); actions sent to Today as planner tasks (D-086)
+- [x] Test papers: record or schedule; marks as the sum of answers or a total; answers added inside a paper take its date and paper; % of paper and % of answered
+- [x] Improvement actions page (open to-dos, tick off, send to Today)
+- [x] Mains analytics: average %, time per mark, strongest / weakest, dimension table with recent weeks, by paper / week / directive / subject / topic / marker, coverage by paper, test papers; filters by range and marker; every row opens its answers
+- [x] History Optional Paper I / II: per-unit dashboard (topics done, resources, revision tracks and due, answers, average %, test papers)
+- [x] Time counted once as Answer writing (D-087); a stand-alone answer's session carries its topic and paper
+- [x] Subject card shows Mains alongside MCQs; Dashboard "Mains answers" card; Calendar ✍ papers and answers; Today shows papers due
+- [x] Fixed during testing and the demo: omitted fields were cleared on update (D-092); strongest and weakest could list the same dimensions; answer sessions had no subject; the 24-unit table pushed the syllabus tree off-screen
+- [x] Tests: 209 passing (9 new core, 11 new integration)
+- [x] Checked in the sandbox: GS-II answer on Basic features (9/15 by coaching = 60%, self 3.0 with N/A excluded) → tick offer → ticked → action sent to Today (on the Dashboard's Today list) → GS-II sectional of two answers (5/10, 9/15 → 14 / 62.5 = 22.4% of paper, 56% of answered) → hours: Mains answer writing 52 min (40 + 12, nothing doubled) → analytics 56.7%, 1.21 min/mark, "Critically examine" drill-down → Optional Paper I unit table (24 units) → Dashboard Mains card
+
+### Phase 7 known limitations
+
+- Essays are recorded as answers with section A / B. There is no separate essay-topic bank or theme tagging.
+- Linked copies must stay where they are on disk (as with resources). A moved file must be linked again.
+- Coverage counts any answer on a topic, whatever paper it was written for.
+- Coaching marks are typed in by you. The app does not import evaluated copies.
 
 ## Phase 6 checklist
 

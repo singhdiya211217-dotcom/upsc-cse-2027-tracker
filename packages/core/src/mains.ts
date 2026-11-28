@@ -81,5 +81,8 @@ export function answerCoverage(paperLeaves: string[], answered: Set<string>, gro
 export function rankDimensions(avg: Partial<Record<DimensionKey, number | null>>) {
   const rows = DIMENSIONS.map((d) => ({ key: d.key, label: d.label, average: avg[d.key] ?? null })).filter((r) => r.average !== null) as { key: DimensionKey; label: string; average: number }[];
   rows.sort((a, b) => b.average - a.average);
-  return { strongest: rows.slice(0, 3), weakest: rows.slice(-3).reverse() };
+  // Never list a dimension as both: with few ratings, split them top half / bottom half.
+  const top = Math.min(3, Math.ceil(rows.length / 2));
+  const bottom = Math.min(3, rows.length - top);
+  return { strongest: rows.slice(0, top), weakest: bottom ? rows.slice(-bottom).reverse() : [] };
 }

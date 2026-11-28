@@ -94,4 +94,5 @@ Approved decisions are not re-asked. To change one, add a new entry that superse
 | D-089 | 2026-11-28 | Test-paper marks are entered **per answer** (total = sum) **or as a total** | Like D-074. |
 | D-090 | 2026-11-28 | Questions carry a **directive word** (presets: Discuss, Critically examine, Analyse, Comment, Elucidate, Evaluate, Examine, Explain, Illustrate, Justify; extendable) and a **word limit** (150 / 250 / custom) |  |
 | D-091 | 2026-11-28 | Recording an answer on a topic **offers** to tick "Write a Mains answer"; nothing is ticked automatically | Same rule as D-053. |
+| D-092 | 2026-11-28 | Saving an answer replaces only the fields you send; a field left out keeps its value (evaluations and actions too) | Found in testing: omitted fields were being cleared. |
 | D-030 | 2026-11-28 | Fonts bundled offline: Mukta and Baloo 2 (Ek Type), Poppins (Indian Type Foundry), Yatra One | Indian type foundries suit the requested direction. |

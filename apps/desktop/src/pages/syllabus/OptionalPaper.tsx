@@ -23,8 +23,9 @@ function UnitDashboard({ paper }: { paper: 'I' | 'II' }) {
         <span className="text-xs text-ink-muted">Test papers for Optional {paper}: {tests && tests.count ? <>{tests.count} recorded · average {tests.averagePercent === null ? '—' : `${Math.round(tests.averagePercent * 10) / 10}%`} of paper{tests.last ? <> · last <Link to={`/mains/paper/${tests.last.id}`} className="underline">{tests.last.name}</Link></> : null}</> : 'none recorded yet'}</span>
         <Link to="/mains/answer/new" className="ml-auto text-xs font-semibold text-primary underline">Record an answer</Link>
       </div>
-      <table className="mt-2 w-full text-sm">
-        <thead className="text-left text-xs uppercase tracking-wide text-ink-muted"><tr><th className="py-1">Unit</th><th>Topics done</th><th>Resources</th><th>Revision</th><th>Answers</th><th>Avg %</th></tr></thead>
+      <div className="mt-2 max-h-72 overflow-y-auto">
+      <table className="w-full text-sm">
+        <thead className="sticky top-0 bg-surface text-left text-xs uppercase tracking-wide text-ink-muted"><tr><th className="py-1">Unit</th><th>Topics done</th><th>Resources</th><th>Revision</th><th>Answers</th><th>Avg %</th></tr></thead>
         <tbody>{units.map((u) => (
           <tr key={u.id} className="border-t border-line/60 tabular-nums">
             <td className="py-1.5 font-semibold">{u.title}</td>
@@ -36,6 +37,7 @@ function UnitDashboard({ paper }: { paper: 'I' | 'II' }) {
           </tr>
         ))}</tbody>
       </table>
+      </div>
     </Card>
   );
 }

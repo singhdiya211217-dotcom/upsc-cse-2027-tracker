@@ -123,6 +123,16 @@ Resource, ResourceUnit (unitType: CHAPTER/SECTION/PAGE/VIDEO, one denominator pe
 - **Linked topics** (D-047, D-050): within a scope, one representative per group is kept (the GS topic before History Optional), complete if any member is.
 - **Papers** (D-043): subject defaults, then each node's adds and excludes applied down the tree.
 
+**Mains answer writing as implemented in Phase 7** (`packages/core/src/mains.ts`):
+
+- **Normalised %** = marks ÷ max × 100. Every average uses normalised %, never raw marks. Unmarked answers are left out ("Not marked").
+- **Paper total:** the sum of answer marks (% of answered = Σ marks ÷ Σ answer max; % of paper = Σ marks ÷ paper max), or the total you entered (% of paper only).
+- **Dimensions:** the nine from §12, rated 1–5 or "not applicable". Average = mean of the ratings given; none → "Insufficient data". Strongest and weakest never overlap (top half / bottom half, at most 3 each).
+- **Coverage per paper:** leaf topics with at least one answer ÷ leaf topics mapped to the paper. An answer on a chapter covers its topics, and linked topics count once.
+- **Time per mark** = minutes ÷ max marks, averaged over answers with time recorded.
+- **Hours:** a stand-alone answer's minutes or a paper's minutes become one Answer writing session (linked to the answer's topic and paper). Answers inside a paper never add their own.
+- **Marks** always carry who gave them (self / coaching / mentor / peer). The self-evaluation is always yours.
+
 **Prelims practice as implemented in Phase 6** (`packages/core/src/practice.ts`):
 
 - **Records:** a set is entered either as counts (tallies per subject or topic) or as question attempts, never both. Analytics read the tallies or the attempts behind every number, and so does the drill-down.

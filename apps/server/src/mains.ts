@@ -41,13 +41,13 @@ async function audit(t: Tx, entityType: string, entityId: string, action: string
 }
 
 /** One session per paper or stand-alone answer (D-087). */
-async function syncSession(t: Tx, current: { id: string; activeSeconds: number; startedAt: Date } | null, want: { minutes: number; date: string; description: string } | null, tz: string, now: Date) {
+async function syncSession(t: Tx, current: { id: string; activeSeconds: number; startedAt: Date } | null, want: { minutes: number; date: string; description: string; nodeId?: string | null; paperId?: string | null } | null, tz: string, now: Date) {
   const same = current && want && current.activeSeconds === want.minutes * 60 && localDateString(current.startedAt, tz) === want.date;
   if (same) return current!.id;
   if (current) await t.studySession.delete({ where: { id: current.id } });
   if (!want) return null;
   try {
-    return (await addManualTx(t, { date: want.date, durationMin: want.minutes, activityType: 'ANSWER_WRITING', description: want.description }, now)).id;
+    return (await addManualTx(t, { date: want.date, durationMin: want.minutes, activityType: 'ANSWER_WRITING', description: want.description, nodeId: want.nodeId ?? null, paperId: want.paperId ?? null }, now)).id;
   } catch (e) {
     if (e instanceof TimeError) throw new MainsError(e.message);
     throw e;
@@ -292,7 +292,7 @@ export async function saveAnswer(prisma: PrismaClient, id: string | null, sent: 
       } else await t.improvementAction.create({ data: { answerId: a.id, text, sortOrder: i, doneAt: x.done ? now : null } });
     }
     // Hours (D-087): answers inside a paper count through the paper.
-    const want = !sitting && !input.alreadyTimed && input.minutes ? { minutes: input.minutes, date, description: question.slice(0, 80) } : null;
+    const want = !sitting && !input.alreadyTimed && input.minutes ? { minutes: input.minutes, date, description: question.slice(0, 80), nodeId: input.nodeId ?? null, paperId } : null;
     if (before?.session) await t.mainsAnswer.update({ where: { id: a.id }, data: { sessionId: null } });
     const sid = await syncSession(t, before?.session ?? null, want, p.timezone, now);
     await t.mainsAnswer.update({ where: { id: a.id }, data: { sessionId: sid } });

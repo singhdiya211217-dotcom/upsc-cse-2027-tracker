@@ -143,7 +143,8 @@ describe('actions, analytics and Optional', () => {
     expect(d.answers.map((x) => x.question).sort()).toEqual(['Q1', 'Q2']);
     expect(a.dimensions.find((x) => x.key === 'CONTENT')).toMatchObject({ average: 3, ratings: 2 }); // (4 + 2) / 2
     expect(a.dimensions.find((x) => x.key === 'DIAGRAMS')).toMatchObject({ average: null, ratings: 0 }); // only N/A
-    expect(a.ranked.weakest.slice(0, 2).map((x) => [x.key, x.average]).sort()).toEqual([['EXAMPLES', 2], ['STRUCTURE', 2]]); // tie: (3 + 1) / 2 and 2
+    expect(a.ranked.strongest[0]!.key).toBe('CONTENT'); // 3
+    expect(a.ranked.weakest.map((x) => x.average)).toEqual([2]); // STRUCTURE or EXAMPLES, never also in strongest
     expect(a.byDirective).toEqual([expect.objectContaining({ key: 'Discuss', answers: 1 })]);
     const gs2cov = a.coverage.find((c) => c.code === 'MAINS_GS2')!;
     expect(gs2cov.covered).toBe(1);
