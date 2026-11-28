@@ -22,7 +22,7 @@ Every phase follows this cycle: **inspect → plan → ask → recommend → sho
 
 ---
 
-## Phase 2B — Syllabus editor, mapping, weights, checklists, completion (decisions D-043…D-047; awaiting go-ahead)
+## Phase 2B — Syllabus editor, mapping, weights, checklists, completion (✅ delivered 2026-11-28 — awaiting your review)
 
 ### Objective
 
@@ -97,7 +97,7 @@ The syllabus is editable, mapping and weights work, checklists drive completion,
 
 ---
 
-## Phase 2A — Syllabus ingestion & import review (✅ delivered 2026-11-28 — awaiting your review)
+## Phase 2A — Syllabus ingestion & import review (✅ approved 2026-11-28)
 
 ### Objective
 

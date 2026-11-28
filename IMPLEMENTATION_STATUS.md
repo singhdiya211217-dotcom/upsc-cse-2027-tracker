@@ -6,9 +6,31 @@ _Last updated: 2026-11-28_
 |---|---|
 | 0 — Discovery & planning | ✅ Approved 2026-11-27 |
 | 1 — Foundation & desktop shell | ✅ Approved 2026-11-28 |
-| 2A — Syllabus ingestion & import review | **Delivered — awaiting your review and approval** |
-| 2B — Syllabus editor, mapping, weights, checklists, completion | Next (plan to be presented) |
-| 3–11 | Not started |
+| 2A — Syllabus ingestion & import review | ✅ Approved 2026-11-28 |
+| 2B — Syllabus editor, mapping, weights, checklists, completion | **Delivered — awaiting your review and approval** |
+| 3 — Resources | Next (plan to be presented) |
+| 4–11 | Not started |
+
+## Phase 2B checklist
+
+- [x] Completion engine in packages/core: leaf completion from applicable mandatory items or an audited override; partial progress separate; manual status on top; empty scopes = no data
+- [x] Weighted coverage: hierarchical weights normalised within each parent, default = every topic equal (D-046); scopes for subject, chapter (root), paper and stage; linked topics counted once, complete when either is (D-047)
+- [x] Inherited stage mapping with add/exclude overrides at any level (D-043); subject defaults per D-012; History Optional Paper I/II → Optional I/II
+- [x] Migration 0003 + one-time seed steps: checklist mandatory/stage rules (D-044, D-045) and subject paper defaults, applied to existing databases without overwriting later edits
+- [x] Syllabus tree editor: drag-and-drop reorder/nest, add, rename, delete to Trash and restore (progress kept), filter, “flagged on import” filter; ids never change; every edit audited
+- [x] Topic panel: checklist ticks, per-topic items and hiding, manual status, completion override with required reason, paper overrides with origin shown, linking, weight, priority, difficulty, description, notes, source
+- [x] Stage mapping matrix, Weights page (shares shown), Checklists template editor (mandatory, stage scope, order, retire)
+- [x] Subjects page (overall/Prelims/Mains + per subject), subject detail with status counts, chapter accordions and sortable TanStack Table, “How is this calculated?” drill-down everywhere, dashboard coverage card, History Optional pages with progress
+- [x] Start-up recovery for orphaned database workers after a hard crash (D-048) — found and fixed during testing
+- [x] Tests: 86 passing (29 core incl. 13 new coverage/completion, 15 new editor integration, plus 2A and foundation)
+- [x] Checked on real data in the sandbox: 2,995 topics; overview 0.12 s, subject tree 0.06 s, full drill-down 0.6 s
+
+### Phase 2B known limitations
+
+- Hours, MCQ accuracy and Mains columns on subject pages say which phase fills them (4, 6, 7) — no numbers yet.
+- Tree drag-and-drop works within a subject; moving to another subject is in the API but not yet a button.
+- Weights for chapters/topics are set in the topic panel (subjects on the Weights page).
+- Your real syllabus is still unreviewed in Import review; coverage shows real numbers only for finalised subjects.
 
 ## Phase 2A checklist
 

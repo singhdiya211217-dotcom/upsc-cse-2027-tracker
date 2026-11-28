@@ -1,7 +1,11 @@
 import { formatMinutes } from '@upsc/core';
 import { useQuery } from '@tanstack/react-query';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { CoverageExplain, type Scope } from '../components/CoverageExplain';
 import { Illustration, type IllustrationName } from '../components/illustrations';
+import { ProgressBar } from '../components/Progress';
+import { metricText, metricValue, type Metric } from '../lib/format';
 import { Badge, Card, CardTitle, Notice, PageHeader, Spinner } from '../components/ui';
 import { errorMessage } from '../lib/cn';
 import { useTRPC } from '../lib/trpc';
@@ -23,6 +27,41 @@ const WAITING: { title: string; phase: string; illus: IllustrationName; text: st
   { title: 'Weak subjects', phase: '9', illus: 'BookStack', text: 'Needs practice and revision records.' },
   { title: 'Upcoming mock tests', phase: '6', illus: 'Kite', text: 'No tests recorded yet.' },
 ];
+
+/** Real overall / Prelims / Mains coverage with drill-down (Phase 2B). */
+function SyllabusCoverageCard() {
+  const trpc = useTRPC();
+  const q = useQuery(trpc.editor.overview.queryOptions());
+  const [explain, setExplain] = useState<{ scope: Scope; title: string } | null>(null);
+  if (q.isPending) return <Spinner />;
+  if (q.isError) return <Notice tone="error">{errorMessage(q.error)}</Notice>;
+  const o = q.data;
+  const row = (label: string, m: Metric, p: Metric, scope: Scope) => (
+    <button className="block w-full text-left" onClick={() => setExplain({ scope, title: label })}>
+      <div className="flex justify-between text-xs"><span className="text-ink-muted">{label}</span><span className="font-semibold">{metricText(m)}</span></div>
+      <ProgressBar value={metricValue(m)} partial={metricValue(p)} label={label} />
+    </button>
+  );
+  return (
+    <>
+      <div className="flex items-baseline justify-between">
+        <CardTitle>Syllabus coverage</CardTitle>
+        <Link to="/syllabus" className="text-xs font-semibold text-primary underline">Subjects</Link>
+      </div>
+      {o.overall.leafCount === 0 ? (
+        <p className="mt-3 text-sm text-ink-muted">No topics yet. <Link to="/syllabus/import" className="font-semibold text-primary underline">Review the import</Link> to add them.</p>
+      ) : (
+        <div className="mt-3 space-y-2">
+          {row('Overall', o.overall.completion, o.overall.partial, {})}
+          {row('Prelims', o.stages.PRELIMS.completion, o.stages.PRELIMS.partial, { stage: 'PRELIMS' })}
+          {row('Mains', o.stages.MAINS.completion, o.stages.MAINS.partial, { stage: 'MAINS' })}
+          <p className="text-xs text-ink-muted">{o.overall.completeCount} of {o.overall.leafCount} topics complete · click a bar to see how</p>
+        </div>
+      )}
+      {explain && <CoverageExplain scope={explain.scope} title={`${explain.title} coverage`} onClose={() => setExplain(null)} />}
+    </>
+  );
+}
 
 export function Dashboard() {
   const trpc = useTRPC();
@@ -70,11 +109,7 @@ export function Dashboard() {
           <p className="mt-3 text-xs text-ink-muted">Actual vs planned hours appear once study tracking arrives (Phase 4).</p>
         </Card>
         <Card>
-          <CardTitle>Syllabus</CardTitle>
-          <p className="mt-3 text-sm"><span className="font-semibold">{d.syllabus.subjects}</span> subjects set up · <span className="font-semibold">{d.syllabus.nodes}</span> topics</p>
-          <p className="mt-3 text-xs text-ink-muted">
-            Coverage needs topics. The PDF import and review screen arrives in Phase 2A.
-          </p>
+          <SyllabusCoverageCard />
         </Card>
         <Card>
           <CardTitle>Last backup</CardTitle>

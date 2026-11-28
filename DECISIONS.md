@@ -50,4 +50,7 @@ Approved decisions are not re-asked. To change one, add a new entry that superse
 | D-045 | 2026-11-28 | Stage-specific items: MCQ practice → Prelims only; Mains answer → Mains only | |
 | D-046 | 2026-11-28 | **Default weights: every leaf topic counts equally** (a node's default weight = number of leaves under it); you can override any weight | No invented UPSC importance. |
 | D-047 | 2026-11-28 | **Linked GS ↔ History Optional topics keep separate progress**; overall coverage counts the pair once, complete when **either** is complete | Supersedes the "shared progress" option. |
+| D-048 | 2026-11-28 | Start-up recovery also ends **orphaned PostgreSQL worker processes** (this app's postgres.exe whose parent has died) that hold shared memory after a hard crash | Found while testing; a live server's workers are never touched. |
+| D-049 | 2026-11-28 | Per-topic checklist rows are created lazily (only when you tick, hide or add); template edits apply to every topic at once | Avoids ~25k pre-created rows. |
+| D-050 | 2026-11-28 | A linked pair is represented by its GS topic in overall coverage (History Optional member folded in) | D-047 detail. |
 | D-030 | 2026-11-28 | Fonts bundled offline: Mukta and Baloo 2 (Ek Type), Poppins (Indian Type Foundry), Yatra One | Indian type foundries suit the requested direction. |

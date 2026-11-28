@@ -10,7 +10,11 @@ import { MODULES } from './modules';
 import { ComingSoon } from './pages/ComingSoon';
 import { Dashboard } from './pages/Dashboard';
 import { ActivitySettings, AppearanceSettings, BackupSettings, ExamCycleSettings, RegionSettings, TargetsSettings } from './pages/settings';
-import { SyllabusSubjects } from './pages/Syllabus';
+import { SubjectDetail, SyllabusSubjects } from './pages/Syllabus';
+import { TreeEditor } from './pages/syllabus/TreeEditor';
+import { StageMapping } from './pages/syllabus/StageMapping';
+import { Weights } from './pages/syllabus/Weights';
+import { Checklists } from './pages/syllabus/Checklists';
 import { ImportReview } from './pages/syllabus/ImportReview';
 import { OptionalPaper } from './pages/syllabus/OptionalPaper';
 import { BackendContext } from './lib/backendContext';
@@ -20,6 +24,10 @@ const BUILT: Record<string, ReactNode> = {
   'dashboard/': <Dashboard />,
   'syllabus/': <SyllabusSubjects />,
   'syllabus/import': <ImportReview />,
+  'syllabus/tree': <TreeEditor />,
+  'syllabus/mapping': <StageMapping />,
+  'syllabus/weights': <Weights />,
+  'syllabus/checklists': <Checklists />,
   'optional/': <OptionalPaper paper="I" />,
   'optional/paper-2': <OptionalPaper paper="II" />,
   'settings/': <ExamCycleSettings />,
@@ -109,6 +117,7 @@ export function App() {
                   />
                 )),
               )}
+              <Route path="/syllabus/subject/:key" element={<SubjectDetail />} />
               <Route path="*" element={<Navigate to="/dashboard" replace />} />
             </Route>
           </Routes>

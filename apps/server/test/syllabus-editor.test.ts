@@ -26,7 +26,7 @@ afterAll(async () => {
   rmSync(root, { recursive: true, force: true });
 });
 
-const ids: Record<string, string> = {};
+const ids = {} as Record<'fr' | 'dpsp' | 'art14' | 'art19' | 'dp1' | 'opt', string>;
 const tickAll = async (nodeId: string, labels: string[]) => {
   const t = await api().topic({ id: nodeId });
   for (const l of labels) {

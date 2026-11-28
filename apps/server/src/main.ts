@@ -41,7 +41,8 @@ async function main() {
 }
 
 main().catch((err) => {
-  log('error', 'Fatal startup error', { error: (err as Error).message });
-  process.stdout.write(`UPSC_FAILED ${JSON.stringify({ message: (err as Error).message })}\n`);
+  const message = err instanceof Error ? err.message : String(err ?? 'Unknown start-up error');
+  log('error', 'Fatal startup error', { error: message });
+  process.stdout.write(`UPSC_FAILED ${JSON.stringify({ message })}\n`);
   process.exit(1);
 });

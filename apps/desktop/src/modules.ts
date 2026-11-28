@@ -32,10 +32,10 @@ export const MODULES: ModuleDef[] = [
     sidebar: [
       { slug: '', label: 'Subjects' },
       { slug: 'import', label: 'Import review' },
-      { slug: 'tree', label: 'Syllabus tree', phase: '2B', description: 'Add, rename, move and reorder chapters, topics and subtopics with drag-and-drop, without losing history.' },
-      { slug: 'mapping', label: 'Stage mapping', phase: '2B', description: 'Link each topic to Prelims and Mains papers without duplicating progress.' },
-      { slug: 'weights', label: 'Weights', phase: '2B', description: 'Set subject, chapter and topic weights used in coverage calculations.' },
-      { slug: 'checklists', label: 'Checklists', phase: '2B', description: 'Edit checklist templates and choose which items are mandatory for completion.' },
+      { slug: 'tree', label: 'Syllabus tree' },
+      { slug: 'mapping', label: 'Stage mapping' },
+      { slug: 'weights', label: 'Weights' },
+      { slug: 'checklists', label: 'Checklists' },
     ],
   },
   {

@@ -109,6 +109,20 @@ Resource, ResourceUnit (unitType: CHAPTER/SECTION/PAGE/VIDEO, one denominator pe
 | Mains % | marks / max marks × 100 | Averages use normalised % |
 | Readiness (×3) | Σ(componentWeight × componentScore) over components with sufficient data | Each component has a minimum-evidence threshold. Below it, the component shows "Insufficient data" and the overall score shows "Provisional" (or "Insufficient data" if too few components qualify). |
 
+**Syllabus completion as implemented in Phase 2B** (`packages/core/src/completion.ts`, `packages/core/src/coverage.ts`):
+
+- **Completion unit:** a leaf topic, meaning a live node with no live children.
+- **Leaf complete:** every applicable mandatory item is ticked, or a manual override is set (with a required reason, audited).
+  - Items scoped to Prelims or Mains apply only if the leaf maps to that stage (D-044, D-045).
+  - A checklist with no applicable mandatory items cannot complete a topic on its own.
+- **Effective leaf share:** subject weight ÷ Σ subject weights, multiplied by node weight ÷ Σ sibling weights at each level down the path.
+  - A missing weight defaults to the number of in-scope leaves under the node, so with no custom weights every leaf counts equally (D-046).
+  - Shares sum to 1.
+- **Coverage:** Σ(share × complete) ÷ Σ share × 100. Partial progress uses the checklist fraction instead (a complete topic counts 1).
+- **Scopes:** subject, subtree (rootId), paper and stage, re-normalised within the scope. An empty scope returns "no data".
+- **Linked topics** (D-047, D-050): within a scope, one representative per group is kept (the GS topic before History Optional), complete if any member is.
+- **Papers** (D-043): subject defaults, then each node's adds and excludes applied down the tree.
+
 ---
 
 ## 4. Security & privacy

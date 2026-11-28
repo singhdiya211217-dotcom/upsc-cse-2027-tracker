@@ -56,7 +56,7 @@ export function Layout() {
           </ul>
         </aside>
         <main className="min-w-0 flex-1 overflow-y-auto px-8 py-7">
-          <div className={cn('mx-auto', pathname.startsWith('/syllabus/import') ? 'max-w-[1800px]' : 'max-w-6xl')}>
+          <div className={cn('mx-auto', /^\/(syllabus\/(import|tree|subject)|optional)/.test(pathname) ? 'max-w-[1800px]' : 'max-w-6xl')}>
             <Outlet />
           </div>
         </main>
