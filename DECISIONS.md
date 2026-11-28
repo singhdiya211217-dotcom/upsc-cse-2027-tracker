@@ -61,4 +61,8 @@ Approved decisions are not re-asked. To change one, add a new entry that superse
 | D-056 | 2026-11-28 | Ticking a chapter/section with known pages also logs those pages as read (removed again when unticked); manual page ranges are separate | Keeps page progress consistent without mixing denominators. |
 | D-057 | 2026-11-28 | Resource status changes automatically only between Not started, In progress and Completed; Paused and Dropped are set by you and never changed | |
 | D-058 | 2026-11-28 | A resource or chapter linked to a syllabus node covers every topic under that node | Used for “topics with a resource”. |
+| D-059 | 2026-11-28 | The timer **keeps running** across app closes and sleep; a session longer than 3 hours, or one that stayed open while the app was closed, must be confirmed or trimmed before it is saved | Elapsed time comes from stored timestamps. |
+| D-060 | 2026-11-28 | **Planned time = the week's hour target** (defaults from daily target × study days, editable per week, locked when the week ends) | Used for weekly time achievement. |
+| D-061 | 2026-11-28 | A **study day = at least 60 minutes** of active study (editable in Settings); rest days neither break nor extend a streak | Streaks and consistency. |
+| D-062 | 2026-11-28 | Carry-forward is **manual**: a "Carry to tomorrow" button on each task, plus a next-day review listing yesterday's unfinished tasks (carry or drop) | Nothing moves automatically. |
 | D-030 | 2026-11-28 | Fonts bundled offline: Mukta and Baloo 2 (Ek Type), Poppins (Indian Type Foundry), Yatra One | Indian type foundries suit the requested direction. |
