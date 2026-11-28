@@ -58,4 +58,7 @@ Approved decisions are not re-asked. To change one, add a new entry that superse
 | D-053 | 2026-11-28 | When all units linked to a topic are done, the topic panel **suggests** ticking "Read standard book" / "Read coaching notes"; you confirm with one click | Nothing is ticked automatically. |
 | D-054 | 2026-11-28 | Newspapers and magazines are tracked as **issues** (daily / monthly) marked read | |
 | D-055 | 2026-11-28 | A resource's headline % uses the **primary unit you choose** (chapters, sections, pages, lectures or issues); other measures are shown alongside | Units are never mixed in one denominator. |
+| D-056 | 2026-11-28 | Ticking a chapter/section with known pages also logs those pages as read (removed again when unticked); manual page ranges are separate | Keeps page progress consistent without mixing denominators. |
+| D-057 | 2026-11-28 | Resource status changes automatically only between Not started, In progress and Completed; Paused and Dropped are set by you and never changed | |
+| D-058 | 2026-11-28 | A resource or chapter linked to a syllabus node covers every topic under that node | Used for “topics with a resource”. |
 | D-030 | 2026-11-28 | Fonts bundled offline: Mukta and Baloo 2 (Ek Type), Poppins (Indian Type Foundry), Yatra One | Indian type foundries suit the requested direction. |

@@ -9,7 +9,10 @@ import { makeTrpcClient, TRPCProvider, useTRPC } from './lib/trpc';
 import { MODULES } from './modules';
 import { ComingSoon } from './pages/ComingSoon';
 import { Dashboard } from './pages/Dashboard';
-import { ActivitySettings, AppearanceSettings, BackupSettings, ExamCycleSettings, RegionSettings, TargetsSettings } from './pages/settings';
+import { ActivitySettings, AppearanceSettings, BackupSettings, CoachingSettings, ExamCycleSettings, RegionSettings, TargetsSettings } from './pages/settings';
+import { Library } from './pages/resources/Library';
+import { ResourceDetail } from './pages/resources/ResourceDetail';
+import { ResourcesOverview } from './pages/resources/Overview';
 import { SubjectDetail, SyllabusSubjects } from './pages/Syllabus';
 import { TreeEditor } from './pages/syllabus/TreeEditor';
 import { StageMapping } from './pages/syllabus/StageMapping';
@@ -36,6 +39,10 @@ const BUILT: Record<string, ReactNode> = {
   'settings/backup': <BackupSettings />,
   'settings/appearance': <AppearanceSettings />,
   'settings/activity': <ActivitySettings />,
+  'settings/coaching': <CoachingSettings />,
+  'resources/': <ResourcesOverview />,
+  'resources/library': <Library />,
+  'resources/videos': <Library only="VIDEO_LECTURES" />,
 };
 
 function ThemeSync() {
@@ -118,6 +125,7 @@ export function App() {
                 )),
               )}
               <Route path="/syllabus/subject/:key" element={<SubjectDetail />} />
+              <Route path="/resources/r/:id" element={<ResourceDetail />} />
               <Route path="*" element={<Navigate to="/dashboard" replace />} />
             </Route>
           </Routes>

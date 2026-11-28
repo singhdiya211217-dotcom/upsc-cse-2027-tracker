@@ -22,7 +22,7 @@ Every phase follows this cycle: **inspect → plan → ask → recommend → sho
 
 ---
 
-## Phase 3 — Resources and learning material (decisions D-051…D-055; awaiting go-ahead)
+## Phase 3 — Resources and learning material (✅ delivered 2026-11-28 — awaiting your review)
 
 ### Objective
 
@@ -87,7 +87,7 @@ Resources can be created, structured, linked to topics, progressed by chapter, s
 
 ---
 
-## Phase 2B — Syllabus editor, mapping, weights, checklists, completion (✅ delivered 2026-11-28 — awaiting your review)
+## Phase 2B — Syllabus editor, mapping, weights, checklists, completion (✅ approved 2026-11-28)
 
 ### Objective
 

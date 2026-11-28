@@ -48,8 +48,9 @@ export const MODULES: ModuleDef[] = [
   {
     key: 'resources', label: 'Resources', path: '/resources', illustration: 'BookStack',
     sidebar: [
-      { slug: '', label: 'Library', phase: '3', description: 'Books, PDFs, coaching notes, magazines and more, linked to topics with chapter/section/page progress.' },
-      { slug: 'videos', label: 'Video lectures', phase: '3', description: 'Track lectures manually: title, topic, duration and completion.' },
+      { slug: '', label: 'Overview' },
+      { slug: 'library', label: 'Library' },
+      { slug: 'videos', label: 'Video lectures' },
     ],
   },
   {
@@ -113,6 +114,7 @@ export const MODULES: ModuleDef[] = [
       { slug: 'region', label: 'Region & time' },
       { slug: 'backup', label: 'Backup & restore' },
       { slug: 'appearance', label: 'Appearance' },
+      { slug: 'coaching', label: 'Coaching' },
       { slug: 'activity', label: 'Change history' },
     ],
   },

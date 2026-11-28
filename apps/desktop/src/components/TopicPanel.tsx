@@ -4,8 +4,9 @@
  */
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { cn, errorMessage } from '../lib/cn';
-import { PAPER_SHORT, SCOPE_LABEL, STATUS_LABEL, STATUS_TONE } from '../lib/format';
+import { metricText, PAPER_SHORT, SCOPE_LABEL, STATUS_LABEL, STATUS_TONE } from '../lib/format';
 import { useTRPC } from '../lib/trpc';
 import { Badge, Button, Card, CardTitle, Input, Notice, Spinner } from './ui';
 
@@ -25,6 +26,7 @@ function useEditorMutations() {
     addItem: useMutation(trpc.editor.addTopicItem.mutationOptions(done)),
     hideItem: useMutation(trpc.editor.setTopicItemHidden.mutationOptions(done)),
     remove: useMutation(trpc.editor.delete.mutationOptions(done)),
+    // ticking from a resource suggestion also refreshes the resource view
   };
 }
 
@@ -42,6 +44,47 @@ function Section({ title, children, right }: { title: string; children: React.Re
       </div>
       {children}
     </section>
+  );
+}
+
+/**
+ * Resources linked to this topic (or a parent), and the one-click checklist
+ * suggestion when everything linked is finished (DECISIONS D-053).
+ */
+function TopicResources({ nodeId, checklist, onTick }: { nodeId: string; checklist: { id: string; label: string; done: boolean; applies: boolean; hidden: boolean }[]; onTick: (itemId: string) => void }) {
+  const trpc = useTRPC();
+  const q = useQuery(trpc.resources.forTopic.queryOptions({ nodeId }));
+  if (!q.data) return null;
+  const suggestions = q.data.suggestions
+    .map((s) => ({ ...s, item: checklist.find((c) => c.label === s.label && c.applies && !c.hidden && !c.done) }))
+    .filter((s) => s.item);
+  return (
+    <Section title="Resources" right={<Link to="/resources/library" className="text-xs text-primary underline">Library</Link>}>
+      {suggestions.map((s) => (
+        <div key={s.label} className="mb-2 flex flex-wrap items-center gap-2 rounded-theme bg-success/10 p-2 text-sm">
+          <span className="flex-1">Finished {s.because.join(', ')} — tick “{s.label}”?</span>
+          <Button size="sm" onClick={() => onTick(s.item!.id)}>Tick it</Button>
+        </div>
+      ))}
+      {q.data.resources.length === 0 ? (
+        <p className="text-sm text-ink-muted">No resource linked yet. Link one from a resource's page.</p>
+      ) : (
+        <ul className="space-y-1.5 text-sm">
+          {q.data.resources.map((r) => (
+            <li key={r.id}>
+              <div className="flex items-center gap-2">
+                <Link to={`/resources/r/${r.id}`} className="flex-1 truncate font-semibold hover:underline">{r.name}</Link>
+                {r.inherited && <span className="text-xs text-ink-muted">via parent</span>}
+                <span className="text-xs tabular-nums text-ink-muted">{metricText(r.headline as never)}</span>
+              </div>
+              {r.units.length > 0 && (
+                <p className="text-xs text-ink-muted">{r.units.map((u) => `${u.done ? '✓' : '○'} ${u.title}`).join(' · ')}</p>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+    </Section>
   );
 }
 
@@ -186,6 +229,8 @@ export function TopicPanel({ id, onClose, onDeleted }: { id: string; onClose?: (
       ) : (
         <p className="text-sm text-ink-muted">This heading has {t.childCount} item(s) under it; its progress comes from them. Checklists live on the topics without children.</p>
       )}
+
+      <TopicResources nodeId={id} checklist={t.leaf ? t.checklist : []} onTick={(itemId) => m.tick.mutate({ nodeId: id, itemId, done: true })} />
 
       <Section title="Papers (inherited from subject and parents)">
         <ul className="grid grid-cols-1 gap-1 text-sm">

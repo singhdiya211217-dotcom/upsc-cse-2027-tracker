@@ -9,6 +9,7 @@ const ACTION_LABEL: Record<string, string> = {
   'update-dates': 'Exam dates changed',
   'update-backup-dir': 'Backup folder changed',
   'set-theme': 'Theme changed',
+  'set-institute': 'Coaching institute changed',
 };
 
 export function ActivitySettings() {

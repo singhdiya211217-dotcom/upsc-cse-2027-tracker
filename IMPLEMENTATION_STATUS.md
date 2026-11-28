@@ -7,9 +7,28 @@ _Last updated: 2026-11-28_
 | 0 — Discovery & planning | ✅ Approved 2026-11-27 |
 | 1 — Foundation & desktop shell | ✅ Approved 2026-11-28 |
 | 2A — Syllabus ingestion & import review | ✅ Approved 2026-11-28 |
-| 2B — Syllabus editor, mapping, weights, checklists, completion | **Delivered — awaiting your review and approval** |
-| 3 — Resources | Next (plan to be presented) |
-| 4–11 | Not started |
+| 2B — Syllabus editor, mapping, weights, checklists, completion | ✅ Approved 2026-11-28 |
+| 3 — Resources | **Delivered — awaiting your review and approval** |
+| 4 — Timer, activity log, planner, calendar | Next (plan to be presented) |
+| 5–11 | Not started |
+
+## Phase 3 checklist
+
+- [x] Core: page-range union (overlaps counted once), per-unit-kind progress (never mixed), video minutes, headline from the chosen primary unit (D-055), table-of-contents paste parser with per-line errors, topic coverage by resources
+- [x] Migration 0004: Resource, ResourceSubject, ResourceUnit (chapter→section, lecture, issue), ResourcePageRange, ResourceTopicLink; Profile.coachingInstitute
+- [x] Library: all 12 types, filters (type, subject, status, search), soft delete + restore, coaching-institute default (Settings → Coaching, D-052)
+- [x] Resource page: progress per unit, status (auto between Not started / In progress / Completed; Paused / Dropped never touched), primary unit, paste a table of contents, add / numbered / edit / reorder / delete units, tick done (chapters with pages log those pages), page log, file linked on disk + open in default app (documents only, D-051), details
+- [x] Video lectures (courses with lectures, minutes watched) and periodical issues (daily / monthly, no duplicates, D-054)
+- [x] Syllabus links at resource or chapter level; topic panel “Resources” section with the one-click checklist suggestion (D-053) — nothing ticked automatically
+- [x] Resources overview: totals, average completion, pending chapters and pages (separately), topic coverage by subject with “uncovered topics” lists
+- [x] Tests: 110 passing (11 new core, 13 new resource integration); a parallel-query driver warning inside transactions found and removed
+- [x] Checked in the sandbox: add book → paste ToC → link chapter → tick → suggestion → one-click tick; overview counts 16 topics covered by one chapter link
+
+### Phase 3 known limitations
+
+- Files are linked, not stored: a moved or renamed file must be re-linked (by design, D-051).
+- Reading time per resource arrives with the study timer (Phase 4).
+- Flashcard decks are tracked as resources with chapters/units only; retention and reviews come in Phase 5.
 
 ## Phase 2B checklist
 
