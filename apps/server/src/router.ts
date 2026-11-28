@@ -17,6 +17,7 @@ import * as rv from './revision.js';
 import * as pr from './practice.js';
 import * as mn from './mains.js';
 import * as iv from './interview.js';
+import * as an from './analytics.js';
 import { loadSnapshot, pathOf } from './syllabusData.js';
 
 export interface TrpcContext {
@@ -1124,6 +1125,33 @@ const interviewRouter = t.router({
   byDay: procedure.input(z.object({ from: day, to: day })).query(({ ctx, input }) => ivCall(() => iv.byDay(ctx.app.prisma, input.from, input.to))),
 });
 
+// ───────────────────────── Analytics, readiness & recommendations (Phase 9) ─────────────────────────
+
+async function anCall<T>(fn: () => Promise<T>): Promise<T> {
+  try {
+    return await fn();
+  } catch (err) {
+    if (err instanceof an.AnalyticsError || err instanceof st.TimeError || err instanceof pl.PlanError) throw new TRPCError({ code: 'BAD_REQUEST', message: err.message });
+    throw err;
+  }
+}
+
+const analyticsRouter = t.router({
+  readiness: procedure.query(({ ctx }) => anCall(() => an.readiness(ctx.app.prisma))),
+  glance: procedure.query(({ ctx }) => anCall(() => an.glance(ctx.app.prisma))),
+  weak: procedure.query(({ ctx }) => anCall(() => an.weakAreas(ctx.app.prisma))),
+  recommendations: procedure.query(({ ctx }) => anCall(() => an.recs(ctx.app.prisma))),
+  dismiss: procedure.input(z.object({ key: z.string().max(300) })).mutation(({ ctx, input }) => anCall(() => an.dismissRec(ctx.app.prisma, input.key))),
+  addToToday: procedure.input(z.object({ key: z.string().max(300) })).mutation(({ ctx, input }) => anCall(() => an.addRecToToday(ctx.app.prisma, input.key))),
+  charts: procedure
+    .input(z.object({ from: day, to: day, subjectId: id.nullable().optional(), paperId: id.nullable().optional(), stage: z.enum(['PRELIMS', 'MAINS']).nullable().optional() }))
+    .query(({ ctx, input }) => anCall(() => an.charts(ctx.app.prisma, input))),
+  config: procedure.query(({ ctx }) => an.config(ctx.app.prisma)),
+  setConfig: procedure
+    .input(z.object({ weights: z.record(z.string(), z.record(z.string(), z.number())), minimums: z.record(z.string(), z.number()) }))
+    .mutation(({ ctx, input }) => anCall(() => an.setConfig(ctx.app.prisma, input))),
+});
+
 const auditRouter = t.router({
   recent: procedure.input(z.object({ limit: z.number().int().min(1).max(200).default(50) })).query(({ ctx, input }) =>
     ctx.app.prisma.auditLog.findMany({ orderBy: { at: 'desc' }, take: input.limit }),
@@ -1155,6 +1183,7 @@ export const appRouter = t.router({
   practice: practiceRouter,
   mains: mainsRouter,
   interview: interviewRouter,
+  analytics: analyticsRouter,
 });
 
 export type AppRouter = typeof appRouter;

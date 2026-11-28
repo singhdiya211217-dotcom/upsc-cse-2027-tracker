@@ -711,6 +711,7 @@ model StudyTask {
   sessions     StudySession[]
   improvementActions ImprovementAction[]
   mockActions  MockAction[]
+  recommendations RecommendationState[]
   createdAt    DateTime       @default(now()) @db.Timestamptz(3)
   updatedAt    DateTime       @updatedAt @db.Timestamptz(3)
 
@@ -1316,6 +1317,33 @@ model MockAction {
   createdAt DateTime      @default(now()) @db.Timestamptz(3)
 
   @@index([mockId])
+}
+
+// ───────────────────────── Readiness & recommendations (Phase 9) ─────────────────────────
+
+/// One readiness score per stage per day (D-104). Never back-filled.
+model ReadinessSnapshot {
+  id         String   @id @default(uuid()) @db.Uuid
+  date       DateTime @db.Date
+  stage      String
+  score      Float?
+  status     String
+  coverage   Float
+  components Json
+  createdAt  DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt  DateTime @updatedAt @db.Timestamptz(3)
+
+  @@unique([date, stage])
+}
+
+/// What you did with a recommendation (D-105): dismissed until, or added to the plan.
+model RecommendationState {
+  id             String     @id @default(uuid()) @db.Uuid
+  key            String     @unique
+  dismissedUntil DateTime?  @db.Date
+  taskId         String?    @db.Uuid
+  task           StudyTask? @relation(fields: [taskId], references: [id], onDelete: SetNull)
+  updatedAt      DateTime   @updatedAt @db.Timestamptz(3)
 }
 
 // ───────────────────────── Audit ─────────────────────────
