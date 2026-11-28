@@ -132,6 +132,8 @@ export const MODULES: ModuleDef[] = [
       { slug: 'alerts', label: 'Alert rules' },
       { slug: 'exports', label: 'Exports' },
       { slug: 'activity', label: 'Change history' },
+      { slug: 'data', label: 'Data & about' },
+      { slug: 'help', label: 'Help & user guide' },
     ],
   },
 ];

@@ -2,6 +2,8 @@
 
 Personal, offline desktop app for UPSC CSE 2027 preparation. See `PLAN.md` (roadmap), `SPEC.md` (architecture), `DECISIONS.md` and `IMPLEMENTATION_STATUS.md`.
 
+**Status:** Phases 0–10 are complete. Phase 11 (packaging, final QA and handover) is in progress. Build the Windows installer with `npm run package`. Guides are in [`docs/`](docs/): [user guide](docs/USER_GUIDE.md), [install](docs/INSTALL.md), [backup & restore](docs/BACKUP_RESTORE.md), [developer notes](docs/DEVELOPER.md).
+
 ## Prerequisites (already installed on this PC)
 
 Node.js LTS, Git, Rust (rustup), Visual Studio 2022 C++ Build Tools. WebView2 ships with Windows 11.

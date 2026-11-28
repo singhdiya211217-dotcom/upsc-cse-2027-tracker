@@ -1,7 +1,7 @@
 {
   "name": "upsc-cse-2027",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "type": "module",
   "workspaces": [
     "packages/core",
@@ -19,12 +19,15 @@
     "test": "vitest run",
     "typecheck": "npm -w @upsc/core run typecheck && npm -w @upsc/db run typecheck && npm -w @upsc/syllabus run typecheck && npm -w @upsc/server run typecheck && npm -w @upsc/desktop run typecheck",
     "syllabus:extract": "npm -w @upsc/syllabus run extract --",
+    "package:server": "node scripts/package-server.mjs",
+    "package": "npm -w @upsc/desktop run tauri -- build",
     "dev:sandbox": "npm -w @upsc/server run dev:sandbox"
   },
   "devDependencies": {
-    "typescript": "7.0.2",
-    "vitest": "5.1.2",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.0.0",
     "tsx": "4.23.15",
-    "@types/node": "^26.0.0"
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
   }
 }

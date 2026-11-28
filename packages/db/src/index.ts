@@ -11,4 +11,4 @@ export function createPrisma(connectionString: string): PrismaClient {
 }
 
 /** Folder holding NNNN_name/migration.sql files, applied by the server at startup. */
-export const migrationsDir = join(dirname(fileURLToPath(import.meta.url)), '..', 'migrations');
+export const migrationsDir = process.env.UPSC_MIGRATIONS_DIR ?? join(dirname(fileURLToPath(import.meta.url)), '..', 'migrations');

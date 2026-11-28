@@ -7,6 +7,8 @@ import { z } from 'zod';
 import { APP_VERSION, backupDirOf, type AppContext } from './app.js';
 import { createBackup, listBackups, readBackup, restoreBackup } from './backup.js';
 import { log } from './log.js';
+import { friendlyFsError, friendlyValidation } from './errors.js';
+import { runIntegrityCheck } from './integrity.js';
 import { ensureOptionalPaperLinks, seedStructure } from './seed.js';
 import * as imp from './syllabusImport.js';
 import * as ed from './syllabusEditor.js';
@@ -30,13 +32,27 @@ export interface TrpcContext {
   app: AppContext;
 }
 
-const t = initTRPC.context<TrpcContext>().create();
+const t = initTRPC.context<TrpcContext>().create({
+  // Validation errors read as sentences instead of raw JSON (Phase 11).
+  errorFormatter: ({ shape, error }) => {
+    const v = error.code === 'BAD_REQUEST' ? friendlyValidation(error.cause) : null;
+    return v ? { ...shape, message: v } : shape;
+  },
+});
 
-const procedure = t.procedure.use(({ ctx, next }) => {
+const procedure = t.procedure.use(async ({ ctx, next, path }) => {
   if (ctx.app.maintenance) {
     throw new TRPCError({ code: 'SERVICE_UNAVAILABLE', message: 'A restore is in progress. Please wait a moment.' });
   }
-  return next();
+  const res = await next();
+  if (!res.ok) {
+    const cause = res.error.cause;
+    const fs = friendlyFsError(cause);
+    if (fs) throw new TRPCError({ code: 'BAD_REQUEST', message: fs, cause });
+    // Unexpected failures are logged by procedure and error type only — never inputs or user text.
+    if (res.error.code === 'INTERNAL_SERVER_ERROR') log('error', 'Request failed', { path, error: cause?.name ?? 'Error', code: (cause as { code?: unknown } | undefined)?.code });
+  }
+  return res;
 });
 
 const dateOnly = (d: Date | null) => (d ? d.toISOString().slice(0, 10) : null);
@@ -1264,6 +1280,26 @@ export const appRouter = t.router({
       dataDir: ctx.app.paths.dataDir,
       migrations: ctx.app.migrations.map((m) => m.name),
     })),
+    /** Settings → About: version, where things live, sizes. No user content. */
+    about: procedure.query(async ({ ctx }) => {
+      const size = await ctx.app.prisma.$queryRawUnsafe<{ bytes: bigint }[]>('SELECT pg_database_size(current_database()) AS bytes');
+      return {
+        version: APP_VERSION,
+        node: process.version,
+        packaged: process.env.NODE_ENV === 'production',
+        dataDir: ctx.app.paths.dataDir,
+        logsDir: ctx.app.paths.logsDir,
+        backupDir: await backupDirOf(ctx.app),
+        databaseBytes: Number(size[0]?.bytes ?? 0),
+        migrations: ctx.app.migrations.length,
+        startedAt: ctx.app.startedAt.toISOString(),
+      };
+    }),
+    integrity: procedure.mutation(async ({ ctx }) => {
+      const r = await runIntegrityCheck(ctx.app.prisma, { backupDir: await backupDirOf(ctx.app), now: new Date() });
+      log('info', 'Integrity check', r.summary);
+      return r;
+    }),
   }),
   settings: settingsRouter,
   dashboard: dashboardRouter,

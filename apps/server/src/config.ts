@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { randomBytes } from 'node:crypto';
 
 export interface AppPaths {
@@ -13,12 +13,12 @@ export interface AppPaths {
 
 export function resolvePaths(dataDirOverride?: string): AppPaths {
   const appData = process.env.APPDATA ?? join(homedir(), 'AppData', 'Roaming');
-  const dataDir = dataDirOverride ?? process.env.UPSC_DATA_DIR ?? join(appData, 'UPSC-CSE-2027');
+  const dataDir = resolve(dataDirOverride ?? process.env.UPSC_DATA_DIR ?? join(appData, 'UPSC-CSE-2027'));
   const paths: AppPaths = {
     dataDir,
     pgDataDir: join(dataDir, 'pgdata'),
     logsDir: join(dataDir, 'logs'),
-    defaultBackupDir: process.env.UPSC_BACKUP_DIR ?? join(homedir(), 'Documents', 'UPSC-Backups'),
+    defaultBackupDir: resolve(process.env.UPSC_BACKUP_DIR ?? join(homedir(), 'Documents', 'UPSC-Backups')),
     secretsFile: join(dataDir, 'db-secret.json'),
   };
   mkdirSync(paths.dataDir, { recursive: true });

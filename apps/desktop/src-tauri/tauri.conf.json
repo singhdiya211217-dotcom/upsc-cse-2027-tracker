@@ -1,12 +1,12 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "UPSC CSE 2027 Tracker",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "identifier": "local.upsc.tracker2027",
   "build": {
     "beforeDevCommand": "npm run dev",
     "devUrl": "http://127.0.0.1:5173",
-    "beforeBuildCommand": "npm run build",
+    "beforeBuildCommand": "npm run build && node ../../scripts/package-server.mjs",
     "frontendDist": "../dist"
   },
   "app": {
@@ -27,7 +27,30 @@
   },
   "bundle": {
     "active": true,
-    "targets": ["nsis"],
-    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.ico"]
+    "targets": [
+      "nsis"
+    ],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "publisher": "Personal",
+    "shortDescription": "UPSC CSE 2027 preparation tracker",
+    "longDescription": "Personal, offline UPSC CSE 2027 preparation tracker. Your data stays on this PC.",
+    "copyright": "Personal use",
+    "resources": [
+      "resources/**/*"
+    ],
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": [
+          "English"
+        ],
+        "displayLanguageSelector": false
+      }
+    }
   }
 }

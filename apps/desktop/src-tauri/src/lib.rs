@@ -10,7 +10,7 @@ use std::process::{Child, ChildStdin, Command, Stdio};
 use std::sync::{Arc, Mutex};
 use std::thread;
 use std::time::{Duration, Instant};
-use tauri::{Manager, RunEvent, State};
+use tauri::{Manager, RunEvent, State, WindowEvent};
 
 #[derive(Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -41,9 +41,10 @@ fn backend_status(sidecar: State<Arc<Sidecar>>) -> BackendStatus {
     sidecar.status.lock().unwrap().clone()
 }
 
-/// How the sidecar is launched. Development runs the TypeScript sources with tsx;
-/// the packaged build (bundled Node + server) is delivered in Phase 11.
-fn sidecar_command(token: &str) -> Result<Command, String> {
+/// How the sidecar is launched. Development runs the TypeScript sources with tsx
+/// (Node from PATH); the installed app runs its own bundled Node and server (D-119):
+/// <resources>/node/node.exe <resources>/server/server.mjs
+fn sidecar_command(token: &str, resources: Option<std::path::PathBuf>) -> Result<Command, String> {
     if cfg!(debug_assertions) {
         let server_dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("..").join("..").join("server");
         let mut cmd = Command::new("node");
@@ -51,20 +52,33 @@ fn sidecar_command(token: &str) -> Result<Command, String> {
         cmd.current_dir(server_dir);
         Ok(cmd)
     } else {
-        Err("This build has no bundled sidecar yet. Packaging is part of Phase 11; use `npm run dev` for now.".into())
+        let res = resources.ok_or("Could not find the app's resource folder.")?.join("resources");
+        let node = res.join("node").join("node.exe");
+        let server = res.join("server");
+        if !node.exists() || !server.join("server.mjs").exists() {
+            return Err(format!("The app's files are incomplete ({} is missing). Please reinstall the app — your data is kept.", if node.exists() { "server.mjs" } else { "node.exe" }));
+        }
+        let mut cmd = Command::new(&node);
+        cmd.arg(server.join("server.mjs"))
+            .args(["--port", "0", "--token", token])
+            .env("UPSC_MIGRATIONS_DIR", server.join("migrations"))
+            .env("UPSC_IMPORT_DIR", server.join("import"))
+            .env("NODE_ENV", "production")
+            .current_dir(&server);
+        Ok(cmd)
     }
 }
 
-fn start_sidecar(sidecar: Arc<Sidecar>) {
+fn start_sidecar(sidecar: Arc<Sidecar>, resources: Option<std::path::PathBuf>) {
     let token = uuid::Uuid::new_v4().simple().to_string();
-    let mut cmd = match sidecar_command(&token) {
+    let mut cmd = match sidecar_command(&token, resources) {
         Ok(c) => c,
         Err(e) => return sidecar.fail(e),
     };
     cmd.env("UPSC_WATCH_STDIN", "1")
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
-        .stderr(Stdio::inherit());
+        .stderr(if cfg!(debug_assertions) { Stdio::inherit() } else { Stdio::null() });
     #[cfg(windows)]
     {
         use std::os::windows::process::CommandExt;
@@ -74,7 +88,7 @@ fn start_sidecar(sidecar: Arc<Sidecar>) {
 
     let mut child = match cmd.spawn() {
         Ok(c) => c,
-        Err(e) => return sidecar.fail(format!("Could not start the local server (is Node.js installed?): {e}")),
+        Err(e) => return sidecar.fail(format!("Could not start the local server: {e}")),
     };
     let stdout = child.stdout.take().expect("piped stdout");
     *sidecar.stdin.lock().unwrap() = child.stdin.take();
@@ -151,17 +165,24 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![backend_status])
         .setup({
             let sidecar = sidecar.clone();
-            move |_app| {
-                start_sidecar(sidecar);
+            move |app| {
+                start_sidecar(sidecar, app.path().resource_dir().ok());
                 Ok(())
             }
         })
         .build(tauri::generate_context!())
         .expect("error while building the app");
 
-    app.run(move |_handle, event| {
-        if let RunEvent::Exit = event {
+    // Stop the sidecar as soon as the main window is gone, not only on RunEvent::Exit:
+    // in the packaged app Exit was not reached after the window closed, leaving the
+    // server and PostgreSQL running (found in the Phase 11 install test).
+    // stop_sidecar is idempotent (it takes the child), so later events are no-ops.
+    app.run(move |handle, event| match event {
+        RunEvent::WindowEvent { label, event: WindowEvent::Destroyed, .. } if label == "main" => {
             stop_sidecar(&sidecar);
+            handle.exit(0);
         }
+        RunEvent::ExitRequested { .. } | RunEvent::Exit => stop_sidecar(&sidecar),
+        _ => {}
     });
 }

@@ -44,6 +44,8 @@ import { Checklists } from './pages/syllabus/Checklists';
 import { ImportReview } from './pages/syllabus/ImportReview';
 import { OptionalPaper } from './pages/syllabus/OptionalPaper';
 import { BackendContext } from './lib/backendContext';
+import { DataAboutSettings } from './pages/settings/DataAbout';
+import { HelpPage } from './pages/settings/Help';
 
 /** Pages built so far, keyed by "module/slug". Everything else is an honest placeholder. */
 const BUILT: Record<string, ReactNode> = {
@@ -96,6 +98,8 @@ const BUILT: Record<string, ReactNode> = {
   'settings/readiness': <ReadinessSettings />,
   'settings/alerts': <AlertSettings />,
   'settings/exports': <ExportsPage />,
+  'settings/data': <DataAboutSettings />,
+  'settings/help': <HelpPage />,
   'syllabus/explorer': <Explorer />,
 };
 

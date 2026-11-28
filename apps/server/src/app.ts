@@ -8,7 +8,7 @@ import { startDatabase, type DbHandle } from './postgres.js';
 import { seedStructure } from './seed.js';
 import { markCrossedAppClose } from './studyTime.js';
 
-export const APP_VERSION = '0.1.0';
+export const APP_VERSION = '1.0.0';
 
 /** Everything the API needs. `prisma` is swapped out during a restore. */
 export interface AppContext {
