@@ -18,6 +18,12 @@ import * as pr from './practice.js';
 import * as mn from './mains.js';
 import * as iv from './interview.js';
 import * as an from './analytics.js';
+import * as cu from './customise.js';
+import * as al from './alertsService.js';
+import * as ex from './exports.js';
+import { autoBackup, verifyBackup } from './backup.js';
+import { mkdirSync as mkdirSync_ } from 'node:fs';
+import { dirname, join as joinPath } from 'node:path';
 import { loadSnapshot, pathOf } from './syllabusData.js';
 
 export interface TrpcContext {
@@ -260,6 +266,24 @@ const backupRouter = t.router({
     }
   }),
 
+  verify: procedure.input(z.object({ path: z.string().min(1) })).query(({ input }) => {
+    try {
+      return verifyBackup(input.path);
+    } catch (e) {
+      return { ok: false, createdAt: null, reason: null, migrations: 0, tables: 0, rows: 0, problems: [(e as Error).message] };
+    }
+  }),
+  autoSettings: procedure.query(({ ctx }) => backupKeep(ctx)),
+  setAutoSettings: procedure.input(z.object({ enabled: z.boolean(), keep: z.number().int().min(1).max(365) })).mutation(async ({ ctx, input }) => {
+    await ctx.app.prisma.appSetting.upsert({ where: { key: 'backup.auto' }, create: { key: 'backup.auto', value: input }, update: { value: input } });
+    return { ok: true };
+  }),
+  autoIfDue: procedure.mutation(async ({ ctx }) => {
+    const cfg = await backupKeep(ctx);
+    if (!cfg.enabled) return { created: null, removed: [] as string[] };
+    const p = await getProfile(ctx);
+    return autoBackup({ connectionString: ctx.app.db.connectionString, backupDir: await backupDirOf(ctx.app), appVersion: APP_VERSION, today: localDateString(new Date(), p.timezone), localDate: (iso) => localDateString(new Date(iso), p.timezone), keep: cfg.keep });
+  }),
   restore: procedure.input(z.object({ path: z.string().min(1) })).mutation(async ({ ctx, input }) => {
     const app = ctx.app;
     let backup;
@@ -1152,6 +1176,79 @@ const analyticsRouter = t.router({
     .mutation(({ ctx, input }) => anCall(() => an.setConfig(ctx.app.prisma, input))),
 });
 
+// ───────────────────────── Customisation, alerts & exports (Phase 10) ─────────────────────────
+
+async function p10<T>(fn: () => Promise<T>): Promise<T> {
+  try {
+    return await fn();
+  } catch (err) {
+    if (err instanceof cu.CustomiseError || err instanceof al.AlertError || err instanceof ex.ExportError || err instanceof rv.RevisionError || err instanceof pl.PlanError || err instanceof ed.EditorError || err instanceof res.ResourceError || err instanceof st.TimeError) throw new TRPCError({ code: 'BAD_REQUEST', message: err.message });
+    throw err;
+  }
+}
+const explorerFilters = z.object({
+  subjectIds: z.array(id).max(100).optional(), paperCodes: z.array(z.string().max(40)).max(20).optional(), chapterIds: z.array(id).max(500).optional(), search: z.string().max(200).optional(),
+  statuses: z.array(z.string().max(40)).max(10).optional(), difficulty: z.array(z.number().int()).max(5).optional(), priorities: z.array(z.string().max(20)).max(5).optional(), revision: z.array(z.string().max(20)).max(5).optional(),
+  resourceTypes: z.array(z.string().max(40)).max(20).optional(), from: day.nullable().optional(), to: day.nullable().optional(), stage: z.enum(['PRELIMS', 'MAINS']).nullable().optional(), weakOnly: z.boolean().optional(),
+  mcqBelow: z.number().min(0).max(100).nullable().optional(), mcqAtLeast: z.number().min(0).max(100).nullable().optional(),
+});
+const viewState = z.object({ columns: z.array(z.object({ key: z.string().max(40), visible: z.boolean(), width: z.number().min(40).max(800) })).max(40), sort: z.array(z.object({ key: z.string().max(40), dir: z.enum(['asc', 'desc']) })).max(5), group: z.enum(['subject', 'chapter', 'status', 'revision', 'priority', 'none']), filters: explorerFilters });
+const dashLayout = z.object({ cards: z.array(z.object({ id: z.string().max(40), visible: z.boolean(), wide: z.boolean() })).max(40) });
+const bulkAction = z.discriminatedUnion('kind', [
+  z.object({ kind: z.literal('manualStatus'), status: z.enum(['NEEDS_REVISION', 'WEAK', 'ON_HOLD']).nullable() }),
+  z.object({ kind: z.literal('priority'), priority: z.enum(['LOW', 'MEDIUM', 'HIGH', 'CRITICAL']).nullable() }),
+  z.object({ kind: z.literal('difficulty'), difficulty: z.number().int().min(1).max(5).nullable() }),
+  z.object({ kind: z.literal('startRevision') }),
+  z.object({ kind: z.literal('rescheduleRevision'), date: day }),
+  z.object({ kind: z.literal('linkResource'), resourceId: id }),
+  z.object({ kind: z.literal('addToPlanner'), date: day }),
+]);
+const exportFilters = z.object({ from: day.nullable().optional(), to: day.nullable().optional(), explorer: explorerFilters.optional(), sort: z.array(z.object({ key: z.string().max(40), dir: z.enum(['asc', 'desc']) })).max(5).optional(), columns: z.array(z.string().max(40)).max(40).optional() });
+const datasetKey = z.enum(ex.DATASETS);
+const alertRulesSchema = z.object({
+  REVISION_OVERDUE: z.object({ enabled: z.boolean(), minCount: z.number() }), REVISION_UPCOMING: z.object({ enabled: z.boolean(), withinDays: z.number(), minCount: z.number() }),
+  TASKS_UNFINISHED: z.object({ enabled: z.boolean(), minCount: z.number() }), WEEKLY_TARGET: z.object({ enabled: z.boolean(), fromWeekday: z.number(), belowPercent: z.number() }),
+  HOURS_LOW: z.object({ enabled: z.boolean(), belowPercent: z.number() }), WEAK_SUBJECT: z.object({ enabled: z.boolean() }),
+  TEST_UPCOMING: z.object({ enabled: z.boolean(), withinDays: z.number() }), EXAM_APPROACHING: z.object({ enabled: z.boolean(), days: z.array(z.number()).max(10) }),
+  notifications: z.object({ enabled: z.boolean() }),
+});
+
+async function backupKeep(ctx: TrpcContext) {
+  const r = await ctx.app.prisma.appSetting.findUnique({ where: { key: 'backup.auto' } });
+  const v = (r?.value ?? {}) as { enabled?: boolean; keep?: number };
+  return { enabled: v.enabled ?? true, keep: v.keep ?? 14 };
+}
+
+const customiseRouter = t.router({
+  explorer: procedure.query(({ ctx }) => p10(() => cu.explorerRows(ctx.app.prisma))),
+  views: procedure.query(({ ctx }) => p10(() => cu.views(ctx.app.prisma))),
+  saveView: procedure.input(z.object({ id: id.nullable().optional(), name: z.string().max(80), state: viewState.optional(), dashboard: dashLayout.optional() })).mutation(({ ctx, input }) => p10(() => cu.saveView(ctx.app.prisma, input.id ?? null, input as never))),
+  deleteView: procedure.input(z.object({ id })).mutation(({ ctx, input }) => p10(() => cu.deleteView(ctx.app.prisma, input.id))),
+  resetView: procedure.input(z.object({ id })).mutation(({ ctx, input }) => p10(() => cu.resetView(ctx.app.prisma, input.id))),
+  setDefaultView: procedure.input(z.object({ id })).mutation(({ ctx, input }) => p10(() => cu.setDefaultView(ctx.app.prisma, input.id))),
+  bulk: procedure.input(z.object({ ids: z.array(id).max(1000), action: bulkAction })).mutation(({ ctx, input }) => p10(() => cu.bulk(ctx.app.prisma, input.ids, input.action))),
+  search: procedure.input(z.object({ q: z.string().max(100) })).query(({ ctx, input }) => p10(() => cu.search(ctx.app.prisma, input.q))),
+});
+
+const alertsRouter = t.router({
+  list: procedure.query(({ ctx }) => p10(() => al.list(ctx.app.prisma))),
+  count: procedure.query(({ ctx }) => p10(() => al.count(ctx.app.prisma))),
+  snooze: procedure.input(z.object({ id, days: z.number().int() })).mutation(({ ctx, input }) => p10(() => al.snooze(ctx.app.prisma, input.id, input.days))),
+  dismiss: procedure.input(z.object({ id })).mutation(({ ctx, input }) => p10(() => al.dismiss(ctx.app.prisma, input.id))),
+  reactivate: procedure.input(z.object({ id })).mutation(({ ctx, input }) => p10(() => al.reactivate(ctx.app.prisma, input.id))),
+  rules: procedure.query(({ ctx }) => al.rules(ctx.app.prisma)),
+  setRules: procedure.input(alertRulesSchema).mutation(({ ctx, input }) => p10(() => al.setRules(ctx.app.prisma, input as never))),
+  takeNotification: procedure.mutation(({ ctx }) => p10(() => al.takeNotification(ctx.app.prisma))),
+});
+
+const exportsRouter = t.router({
+  datasets: procedure.query(({ ctx }) => ({ datasets: ex.DATASETS.map((k) => ({ key: k, label: ex.DATASET_LABEL[k] })), defaultDir: joinPath(dirname(ctx.app.paths.defaultBackupDir), 'UPSC-Exports') })),
+  preview: procedure.input(z.object({ dataset: datasetKey, filters: exportFilters })).query(({ ctx, input }) => p10(() => ex.build(ctx.app.prisma, input.dataset, input.filters))),
+  write: procedure.input(z.object({ dataset: datasetKey, format: z.enum(['csv', 'xlsx']), path: z.string().min(3).max(1000), filters: exportFilters })).mutation(({ ctx, input }) => p10(() => ex.write(ctx.app.prisma, input.dataset, input.format, input.path, input.filters))),
+  everything: procedure.input(z.object({ folder: z.string().min(3).max(1000) })).mutation(({ ctx, input }) => p10(() => ex.writeEverything(ctx.app.prisma, input.folder, { connectionString: ctx.app.db.connectionString, appVersion: APP_VERSION }))),
+  ensureDefaultDir: procedure.mutation(({ ctx }) => { const d = joinPath(dirname(ctx.app.paths.defaultBackupDir), 'UPSC-Exports'); mkdirSync_(d, { recursive: true }); return { dir: d }; }),
+});
+
 const auditRouter = t.router({
   recent: procedure.input(z.object({ limit: z.number().int().min(1).max(200).default(50) })).query(({ ctx, input }) =>
     ctx.app.prisma.auditLog.findMany({ orderBy: { at: 'desc' }, take: input.limit }),
@@ -1184,6 +1281,9 @@ export const appRouter = t.router({
   mains: mainsRouter,
   interview: interviewRouter,
   analytics: analyticsRouter,
+  customise: customiseRouter,
+  alerts: alertsRouter,
+  exports: exportsRouter,
 });
 
 export type AppRouter = typeof appRouter;

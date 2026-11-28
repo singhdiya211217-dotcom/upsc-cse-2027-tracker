@@ -7,7 +7,7 @@
  * database is left exactly as it was.
  */
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import pg from 'pg';
@@ -190,4 +190,30 @@ export async function restoreBackup(opts: {
   } finally {
     await client.end();
   }
+}
+
+/** Read a backup back and check it: checksum (in readBackup) and row counts per table. */
+export function verifyBackup(path: string) {
+  const b = readBackup(path);
+  const problems: string[] = [];
+  for (const [t, rows] of Object.entries(b.tables)) if ((b.rowCounts[t] ?? rows.length) !== rows.length) problems.push(`${t}: ${rows.length} rows but ${b.rowCounts[t]} recorded`);
+  return { ok: problems.length === 0, createdAt: b.createdAt, reason: b.reason, migrations: b.migrations.length, tables: Object.keys(b.tables).length, rows: Object.values(b.tables).reduce((a, r) => a + r.length, 0), problems };
+}
+
+/**
+ * D-116: one automatic ('scheduled') backup per local day; keep the newest
+ * `keep` automatic ones. Manual and pre-migration backups are never pruned.
+ */
+export async function autoBackup(opts: { connectionString: string; backupDir: string; appVersion: string; today: string; localDate: (iso: string) => string; keep: number }) {
+  const autos = listBackups(opts.backupDir).filter((b) => b.reason === 'scheduled').sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  let created: BackupInfo | null = null;
+  if (!autos.some((b) => opts.localDate(b.createdAt) === opts.today)) {
+    created = await createBackup({ connectionString: opts.connectionString, backupDir: opts.backupDir, reason: 'scheduled', appVersion: opts.appVersion });
+    autos.unshift(created);
+  }
+  const removed: string[] = [];
+  for (const old of autos.slice(Math.max(1, opts.keep))) {
+    try { unlinkSync(old.path); removed.push(old.fileName); } catch { /* already gone */ }
+  }
+  return { created: created?.fileName ?? null, removed };
 }

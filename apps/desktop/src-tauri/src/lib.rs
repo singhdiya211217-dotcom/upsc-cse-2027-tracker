@@ -146,6 +146,7 @@ pub fn run() {
         }))
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
+        .plugin(tauri_plugin_notification::init())
         .manage(sidecar.clone())
         .invoke_handler(tauri::generate_handler![backend_status])
         .setup({

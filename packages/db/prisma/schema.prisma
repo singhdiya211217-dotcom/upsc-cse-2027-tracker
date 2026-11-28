@@ -1346,6 +1346,42 @@ model RecommendationState {
   updatedAt      DateTime   @updatedAt @db.Timestamptz(3)
 }
 
+// ───────────────────────── Views & alerts (Phase 10) ─────────────────────────
+
+/// A saved view: topic-explorer setup plus a dashboard layout (D-110).
+model SavedView {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String   @unique
+  state     Json
+  dashboard Json
+  isSystem  Boolean  @default(false)
+  isDefault Boolean  @default(false)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+}
+
+/// One alert per issue (type + key), updated not duplicated (D-112).
+model Alert {
+  id           String    @id @default(uuid()) @db.Uuid
+  key          String    @unique
+  type         String
+  title        String
+  detail       String
+  link         String
+  severity     String
+  status       String
+  snoozedUntil DateTime? @db.Date
+  firstSeen    DateTime  @db.Timestamptz(3)
+  lastSeen     DateTime  @db.Timestamptz(3)
+  resolvedAt   DateTime? @db.Timestamptz(3)
+  notifiedOn   DateTime? @db.Date
+  createdAt    DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime  @updatedAt @db.Timestamptz(3)
+
+  @@index([status])
+}
+
 // ───────────────────────── Audit ─────────────────────────
 
 model AuditLog {
