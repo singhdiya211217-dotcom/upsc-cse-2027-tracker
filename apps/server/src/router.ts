@@ -16,6 +16,7 @@ import * as pl from './planner.js';
 import * as rv from './revision.js';
 import * as pr from './practice.js';
 import * as mn from './mains.js';
+import * as iv from './interview.js';
 import { loadSnapshot, pathOf } from './syllabusData.js';
 
 export interface TrpcContext {
@@ -1048,6 +1049,81 @@ const mainsRouter = t.router({
   byDay: procedure.input(z.object({ from: day, to: day })).query(({ ctx, input }) => mnCall(() => mn.byDay(ctx.app.prisma, input.from, input.to))),
 });
 
+// ───────────────────────── Interview preparation (Phase 8) ─────────────────────────
+
+async function ivCall<T>(fn: () => Promise<T>): Promise<T> {
+  try {
+    return await fn();
+  } catch (err) {
+    if (err instanceof iv.InterviewError || err instanceof st.TimeError || err instanceof pl.PlanError) throw new TRPCError({ code: 'BAD_REQUEST', message: err.message });
+    throw err;
+  }
+}
+const prep = z.enum(['NOT_STARTED', 'IN_PROGRESS', 'READY']);
+const category = z.enum(['DAF', 'CURRENT_AFFAIRS', 'STATE_DISTRICT', 'OPINION', 'SUBJECT', 'PERSONAL']);
+const noteKind = z.enum(['ISSUE', 'STATE', 'DISTRICT', 'TOPIC']);
+const long = z.string().max(20000).nullable().optional();
+const questionInput = z.object({ category, question: z.string().max(2000), points: long, status: z.enum(['DRAFT', 'READY']), dafEntryId: id.nullable().optional(), noteId: id.nullable().optional(), source: z.enum(['OWN', 'MOCK', 'COACHING']).optional() });
+const noteInput = z.object({ kind: noteKind, title: z.string().max(300), background: long, viewpoints: long, wayForward: long, myView: long, body: long, sources: long });
+const mockInput = z.object({
+  date: day,
+  panel: z.string().max(200).nullable().optional(),
+  mode: z.enum(['IN_PERSON', 'ONLINE', 'SELF_RECORDED']),
+  status: z.enum(['SCHEDULED', 'DONE']),
+  minutes: z.number().int().min(1).max(600).nullable().optional(),
+  alreadyTimed: z.boolean().optional(),
+  recordingPath: z.string().max(2000).nullable().optional(),
+  evaluator: evaluator.nullable().optional(),
+  marks: z.number().min(0).max(1000).nullable().optional(),
+  maxMarks: z.number().min(0).max(1000).nullable().optional(),
+  feedback: long,
+  ratings: z.array(z.object({ dimension: z.string().max(40), rating: z.number().int().nullable(), comment: z.string().max(2000).nullable().optional() })).max(8).optional(),
+  questions: z.array(z.object({ questionId: id.nullable().optional(), question: z.string().max(2000).nullable().optional(), category: category.nullable().optional(), howItWent: z.number().int().nullable().optional(), note: z.string().max(2000).nullable().optional() })).max(100).optional(),
+  actions: z.array(z.object({ id: id.nullable().optional(), text: z.string().max(1000), done: z.boolean() })).max(50).optional(),
+});
+
+const interviewRouter = t.router({
+  daf: procedure.query(({ ctx }) => ivCall(() => iv.daf(ctx.app.prisma))),
+  addSection: procedure.input(z.object({ name: z.string().max(100) })).mutation(({ ctx, input }) => ivCall(() => iv.addSection(ctx.app.prisma, input.name))),
+  renameSection: procedure.input(z.object({ id, name: z.string().max(100) })).mutation(({ ctx, input }) => ivCall(() => iv.renameSection(ctx.app.prisma, input.id, input.name))),
+  deleteSection: procedure.input(z.object({ id })).mutation(({ ctx, input }) => ivCall(() => iv.deleteSection(ctx.app.prisma, input.id))),
+  saveEntry: procedure.input(z.object({ id: id.nullable().optional(), sectionId: id, title: z.string().max(300), details: long, status: prep, isPrivate: z.boolean() })).mutation(({ ctx, input }) => {
+    const { id: eid, ...rest } = input;
+    return ivCall(() => iv.saveEntry(ctx.app.prisma, eid ?? null, rest));
+  }),
+  deleteEntry: procedure.input(z.object({ id })).mutation(({ ctx, input }) => ivCall(() => iv.deleteEntry(ctx.app.prisma, input.id))),
+  questions: procedure.input(z.object({ category: category.nullable().optional(), status: z.enum(['DRAFT', 'READY']).nullable().optional(), dafEntryId: id.nullable().optional(), noteId: id.nullable().optional(), staleOnly: z.boolean().optional(), search: z.string().max(100).nullable().optional() })).query(({ ctx, input }) => ivCall(() => iv.questions(ctx.app.prisma, input))),
+  saveQuestion: procedure.input(questionInput.extend({ id: id.nullable().optional() })).mutation(({ ctx, input }) => {
+    const { id: qid, ...rest } = input;
+    return ivCall(() => iv.saveQuestion(ctx.app.prisma, qid ?? null, rest));
+  }),
+  deleteQuestion: procedure.input(z.object({ id })).mutation(({ ctx, input }) => ivCall(() => iv.deleteQuestion(ctx.app.prisma, input.id))),
+  addPractice: procedure.input(z.object({ questionId: id, rating: z.number().int(), notes: z.string().max(2000).nullable().optional(), date: day.nullable().optional() })).mutation(({ ctx, input }) => {
+    const { questionId, ...rest } = input;
+    return ivCall(() => iv.addPractice(ctx.app.prisma, questionId, rest));
+  }),
+  deletePractice: procedure.input(z.object({ id })).mutation(({ ctx, input }) => ivCall(() => iv.deletePractice(ctx.app.prisma, input.id))),
+  notes: procedure.input(z.object({ kind: noteKind.nullable().optional(), search: z.string().max(100).nullable().optional() })).query(({ ctx, input }) => ivCall(() => iv.notes(ctx.app.prisma, input))),
+  saveNote: procedure.input(noteInput.extend({ id: id.nullable().optional() })).mutation(({ ctx, input }) => {
+    const { id: nid, ...rest } = input;
+    return ivCall(() => iv.saveNote(ctx.app.prisma, nid ?? null, rest));
+  }),
+  deleteNote: procedure.input(z.object({ id })).mutation(({ ctx, input }) => ivCall(() => iv.deleteNote(ctx.app.prisma, input.id))),
+  mocks: procedure.query(({ ctx }) => ivCall(() => iv.mocks(ctx.app.prisma))),
+  mock: procedure.input(z.object({ id })).query(({ ctx, input }) => ivCall(() => iv.getMock(ctx.app.prisma, input.id))),
+  saveMock: procedure.input(mockInput.extend({ id: id.nullable().optional() })).mutation(({ ctx, input }) => {
+    const { id: mid, ...rest } = input;
+    return ivCall(() => iv.saveMock(ctx.app.prisma, mid ?? null, rest));
+  }),
+  deleteMock: procedure.input(z.object({ id })).mutation(({ ctx, input }) => ivCall(() => iv.deleteMock(ctx.app.prisma, input.id))),
+  actions: procedure.query(({ ctx }) => iv.openActions(ctx.app.prisma)),
+  setActionDone: procedure.input(z.object({ id, done: z.boolean() })).mutation(({ ctx, input }) => ivCall(() => iv.setActionDone(ctx.app.prisma, input.id, input.done))),
+  sendActionToToday: procedure.input(z.object({ id })).mutation(({ ctx, input }) => ivCall(() => iv.sendActionToToday(ctx.app.prisma, input.id))),
+  overview: procedure.query(({ ctx }) => ivCall(() => iv.overview(ctx.app.prisma))),
+  glance: procedure.query(({ ctx }) => ivCall(() => iv.glance(ctx.app.prisma))),
+  byDay: procedure.input(z.object({ from: day, to: day })).query(({ ctx, input }) => ivCall(() => iv.byDay(ctx.app.prisma, input.from, input.to))),
+});
+
 const auditRouter = t.router({
   recent: procedure.input(z.object({ limit: z.number().int().min(1).max(200).default(50) })).query(({ ctx, input }) =>
     ctx.app.prisma.auditLog.findMany({ orderBy: { at: 'desc' }, take: input.limit }),
@@ -1078,6 +1154,7 @@ export const appRouter = t.router({
   revision: revisionRouter,
   practice: practiceRouter,
   mains: mainsRouter,
+  interview: interviewRouter,
 });
 
 export type AppRouter = typeof appRouter;

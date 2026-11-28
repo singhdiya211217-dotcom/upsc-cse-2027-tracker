@@ -1,4 +1,4 @@
-import { DIRECTIVE_PRESETS, QUESTION_TYPE_PRESETS, UPSC_CSAT, UPSC_GS1 } from '@upsc/core';
+import { DAF_SECTION_PRESETS, DIRECTIVE_PRESETS, QUESTION_TYPE_PRESETS, UPSC_CSAT, UPSC_GS1 } from '@upsc/core';
 import type { PrismaClient } from '@upsc/db';
 
 /**
@@ -204,6 +204,9 @@ export async function seedStructure(prisma: PrismaClient): Promise<void> {
     }
     if ((await tx.directive.count()) === 0) {
       await tx.directive.createMany({ data: DIRECTIVE_PRESETS.map((name, i) => ({ name, isSystem: true, sortOrder: i })) });
+    }
+    if ((await tx.dafSection.count()) === 0) {
+      await tx.dafSection.createMany({ data: DAF_SECTION_PRESETS.map((name, i) => ({ name, isSystem: true, sortOrder: i })) });
     }
   });
   await runSeedSteps(prisma);

@@ -3,7 +3,7 @@ import { addDaysStr, localDateString, weekStartOf } from '@upsc/core';
 import { useEffect, useState } from 'react';
 import { useTRPC } from './trpc';
 
-export const ACTIVITY_TYPES = ['READING', 'NOTE_MAKING', 'VIDEO_LECTURE', 'MCQ_PRACTICE', 'ANSWER_WRITING', 'REVISION', 'MOCK_TEST', 'CURRENT_AFFAIRS', 'FLASHCARDS', 'OTHER'] as const;
+export const ACTIVITY_TYPES = ['READING', 'NOTE_MAKING', 'VIDEO_LECTURE', 'MCQ_PRACTICE', 'ANSWER_WRITING', 'REVISION', 'MOCK_TEST', 'CURRENT_AFFAIRS', 'FLASHCARDS', 'INTERVIEW_PREP', 'OTHER'] as const;
 export type Activity = (typeof ACTIVITY_TYPES)[number];
 export const ACTIVITY_LABEL: Record<string, string> = {
   READING: 'Reading',
@@ -15,6 +15,7 @@ export const ACTIVITY_LABEL: Record<string, string> = {
   MOCK_TEST: 'Mock test',
   CURRENT_AFFAIRS: 'Current affairs',
   FLASHCARDS: 'Flashcards',
+  INTERVIEW_PREP: 'Interview prep',
   OTHER: 'Other',
 };
 

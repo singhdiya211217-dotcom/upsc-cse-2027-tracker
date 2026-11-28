@@ -22,7 +22,7 @@ export class TimeError extends Error {}
 type Tx = Prisma.TransactionClient;
 const tx = <T>(prisma: PrismaClient, fn: (t: Tx) => Promise<T>) => prisma.$transaction(fn, { timeout: 60_000 });
 
-export const ACTIVITY_TYPES = ['READING', 'NOTE_MAKING', 'VIDEO_LECTURE', 'MCQ_PRACTICE', 'ANSWER_WRITING', 'REVISION', 'MOCK_TEST', 'CURRENT_AFFAIRS', 'FLASHCARDS', 'OTHER'] as const;
+export const ACTIVITY_TYPES = ['READING', 'NOTE_MAKING', 'VIDEO_LECTURE', 'MCQ_PRACTICE', 'ANSWER_WRITING', 'REVISION', 'MOCK_TEST', 'CURRENT_AFFAIRS', 'FLASHCARDS', 'INTERVIEW_PREP', 'OTHER'] as const;
 export type ActivityTypeKey = (typeof ACTIVITY_TYPES)[number];
 
 export interface SessionLinks {

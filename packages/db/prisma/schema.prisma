@@ -568,6 +568,7 @@ enum ActivityType {
   MOCK_TEST
   CURRENT_AFFAIRS
   FLASHCARDS
+  INTERVIEW_PREP
   OTHER
 }
 
@@ -615,6 +616,7 @@ model StudySession {
   practiceSet     PracticeSet?
   mainsPaper      MainsPaper?
   mainsAnswer     MainsAnswer?
+  mockInterview   MockInterview?
   description     String?
   notes           String?
   segments        StudySegment[]
@@ -708,6 +710,7 @@ model StudyTask {
   sortOrder    Int            @default(0)
   sessions     StudySession[]
   improvementActions ImprovementAction[]
+  mockActions  MockAction[]
   createdAt    DateTime       @default(now()) @db.Timestamptz(3)
   updatedAt    DateTime       @updatedAt @db.Timestamptz(3)
 
@@ -1134,6 +1137,185 @@ model Directive {
   name      String  @unique
   isSystem  Boolean @default(false)
   sortOrder Int     @default(0)
+}
+
+// ───────────────────────── Interview preparation (Phase 8) ─────────────────────────
+
+enum PrepStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  READY
+}
+
+/// DAF sections (presets D-093, editable).
+model DafSection {
+  id        String     @id @default(uuid()) @db.Uuid
+  name      String     @unique
+  isSystem  Boolean    @default(false)
+  sortOrder Int        @default(0)
+  entries   DafEntry[]
+}
+
+/// One DAF entry. Private entries are blurred on screen and left out of exports (D-094).
+model DafEntry {
+  id        String              @id @default(uuid()) @db.Uuid
+  sectionId String              @db.Uuid
+  section   DafSection          @relation(fields: [sectionId], references: [id], onDelete: Restrict)
+  title     String
+  details   String?
+  status    PrepStatus          @default(NOT_STARTED)
+  isPrivate Boolean             @default(false)
+  sortOrder Int                 @default(0)
+  questions InterviewQuestion[]
+  createdAt DateTime            @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime            @updatedAt @db.Timestamptz(3)
+
+  @@index([sectionId])
+}
+
+enum InterviewCategory {
+  DAF
+  CURRENT_AFFAIRS
+  STATE_DISTRICT
+  OPINION
+  SUBJECT
+  PERSONAL
+}
+
+enum QuestionStatus {
+  DRAFT
+  READY
+}
+
+model InterviewQuestion {
+  id         String             @id @default(uuid()) @db.Uuid
+  category   InterviewCategory
+  question   String
+  /// Your prepared points
+  points     String?
+  status     QuestionStatus     @default(DRAFT)
+  dafEntryId String?            @db.Uuid
+  dafEntry   DafEntry?          @relation(fields: [dafEntryId], references: [id], onDelete: SetNull)
+  noteId     String?            @db.Uuid
+  note       InterviewNote?     @relation(fields: [noteId], references: [id], onDelete: SetNull)
+  /// OWN, MOCK or COACHING
+  source     String             @default("OWN")
+  practices  QuestionPractice[]
+  mockLinks  MockQuestion[]
+  createdAt  DateTime           @default(now()) @db.Timestamptz(3)
+  updatedAt  DateTime           @updatedAt @db.Timestamptz(3)
+
+  @@index([category])
+  @@index([dafEntryId])
+}
+
+/// One time you practised a question aloud (D-096).
+model QuestionPractice {
+  id          String            @id @default(uuid()) @db.Uuid
+  questionId  String            @db.Uuid
+  question    InterviewQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  practisedOn DateTime          @db.Date
+  rating      Int
+  notes       String?
+  createdAt   DateTime          @default(now()) @db.Timestamptz(3)
+
+  @@index([questionId])
+}
+
+enum NoteKind {
+  ISSUE
+  STATE
+  DISTRICT
+  TOPIC
+}
+
+/// Issues use structured fields (D-098); other notes use body.
+model InterviewNote {
+  id         String              @id @default(uuid()) @db.Uuid
+  kind       NoteKind
+  title      String
+  background String?
+  viewpoints String?
+  wayForward String?
+  myView     String?
+  body       String?
+  sources    String?
+  questions  InterviewQuestion[]
+  createdAt  DateTime            @default(now()) @db.Timestamptz(3)
+  updatedAt  DateTime            @updatedAt @db.Timestamptz(3)
+
+  @@index([kind])
+}
+
+enum MockMode {
+  IN_PERSON
+  ONLINE
+  SELF_RECORDED
+}
+
+model MockInterview {
+  id            String         @id @default(uuid()) @db.Uuid
+  date          DateTime       @db.Date
+  panel         String?
+  mode          MockMode       @default(IN_PERSON)
+  status        SetStatus      @default(DONE)
+  minutes       Int?
+  recordingPath String?
+  /// Who gave the ratings and marks (D-095)
+  evaluator     Evaluator?
+  marks         Float?
+  maxMarks      Float?
+  feedback      String?
+  sessionId     String?        @unique @db.Uuid
+  session       StudySession?  @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+  ratings       MockRating[]
+  questions     MockQuestion[]
+  actions       MockAction[]
+  createdAt     DateTime       @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime       @updatedAt @db.Timestamptz(3)
+
+  @@index([date])
+}
+
+model MockRating {
+  id        String        @id @default(uuid()) @db.Uuid
+  mockId    String        @db.Uuid
+  mock      MockInterview @relation(fields: [mockId], references: [id], onDelete: Cascade)
+  dimension String
+  rating    Int?
+  comment   String?
+
+  @@unique([mockId, dimension])
+}
+
+/// A question asked in a mock, linked to your bank.
+model MockQuestion {
+  id         String            @id @default(uuid()) @db.Uuid
+  mockId     String            @db.Uuid
+  mock       MockInterview     @relation(fields: [mockId], references: [id], onDelete: Cascade)
+  questionId String            @db.Uuid
+  question   InterviewQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  /// 1–5: how well you answered it
+  howItWent  Int?
+  note       String?
+  sortOrder  Int               @default(0)
+
+  @@index([mockId])
+  @@index([questionId])
+}
+
+model MockAction {
+  id        String        @id @default(uuid()) @db.Uuid
+  mockId    String        @db.Uuid
+  mock      MockInterview @relation(fields: [mockId], references: [id], onDelete: Cascade)
+  text      String
+  doneAt    DateTime?     @db.Timestamptz(3)
+  taskId    String?       @db.Uuid
+  task      StudyTask?    @relation(fields: [taskId], references: [id], onDelete: SetNull)
+  sortOrder Int           @default(0)
+  createdAt DateTime      @default(now()) @db.Timestamptz(3)
+
+  @@index([mockId])
 }
 
 // ───────────────────────── Audit ─────────────────────────
