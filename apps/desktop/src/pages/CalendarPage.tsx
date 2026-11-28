@@ -13,6 +13,7 @@ import { fmtDay, fmtDuration, useToday } from '../lib/time';
 import { useTRPC } from '../lib/trpc';
 
 type Task = { id: string; title: string; status: string; carried: boolean; fixed: boolean; timeSlot: string | null; subject: string | null };
+type Test = { id: string; name: string; kind: string; status: string; date: string };
 type Rev = { id: string; nodeId: string; title: string; seq: number; status: string; proposed: boolean; date: string; score: number | null };
 type Day = { date: string; rest: boolean; targetMinutes: number; actualSeconds: number; tasks: Task[]; deadlines: string[]; bySubject: { subject: string; seconds: number }[] };
 
@@ -44,7 +45,7 @@ function RevChip({ r }: { r: Rev }) {
   );
 }
 
-function DayCell({ d, today, inMonth, tall, revs }: { d: Day; today: string; inMonth: boolean; tall?: boolean; revs: Rev[] }) {
+function DayCell({ d, today, inMonth, tall, revs, tests }: { d: Day; today: string; inMonth: boolean; tall?: boolean; revs: Rev[]; tests: Test[] }) {
   const drop = useDroppable({ id: d.date });
   const pct = d.targetMinutes ? Math.min(100, (d.actualSeconds / (d.targetMinutes * 60)) * 100) : 0;
   return (
@@ -56,6 +57,7 @@ function DayCell({ d, today, inMonth, tall, revs }: { d: Day; today: string; inM
       {!d.rest && d.targetMinutes > 0 && <div className="h-1 rounded-full bg-surface-2"><div className="h-1 rounded-full bg-success" style={{ width: `${pct}%` }} /></div>}
       {d.deadlines.map((x) => <Badge key={x} tone="warning">{x}</Badge>)}
       {d.tasks.slice(0, tall ? 30 : 4).map((t) => <TaskChip key={t.id} t={t} />)}
+      {tests.map((t) => <Link key={t.id} to={`/prelims/set/${t.id}`} title={`${t.kind === 'TEST' ? 'Test' : 'Practice'} · ${t.name}${t.status === 'SCHEDULED' ? ' · scheduled' : ''}`} className={cn('truncate rounded px-1.5 py-0.5 text-[11px]', t.status === 'SCHEDULED' ? 'border border-warning text-warning' : 'bg-surface-2')}>✎ {t.name}</Link>)}
       {revs.slice(0, tall ? 30 : 3).map((r) => <RevChip key={r.id} r={r} />)}
       {!tall && revs.length > 3 && <Link to="/revision" className="text-[11px] text-ink-muted underline">+{revs.length - 3} revisions</Link>}
       {!tall && d.tasks.length > 4 && <Link to={`/planner?date=${d.date}`} className="text-[11px] text-ink-muted underline">+{d.tasks.length - 4} more</Link>}
@@ -88,6 +90,8 @@ export function CalendarPage() {
   const q = useQuery(trpc.planner.calendar.queryOptions(range));
   const revQ = useQuery(trpc.revision.byDay.queryOptions(range));
   const revsOn = (date: string) => (revQ.data ?? []).filter((r) => r.date === date);
+  const testQ = useQuery(trpc.practice.byDay.queryOptions(range));
+  const testsOn = (date: string) => (testQ.data ?? []).filter((t) => t.date === date && (t.kind === 'TEST' || t.status === 'DONE'));
   const move = useMutation(trpc.planner.moveTask.mutationOptions({ onSuccess: () => qc.invalidateQueries() }));
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 5 } }));
   const [lastMove, setLastMove] = useState<string | null>(null);
@@ -110,7 +114,7 @@ export function CalendarPage() {
 
   return (
     <div className="flex flex-col gap-3">
-      <PageHeader title="Calendar" subtitle="Planned tasks, recorded hours, rest days and exam dates. Drag a task to another day to move it. ↻ marks revisions (open one to move it). Mock tests join in Phase 6." />
+      <PageHeader title="Calendar" subtitle="Planned tasks, recorded hours, rest days and exam dates. Drag a task to another day to move it. ↻ marks revisions, ✎ tests and practice (outlined = scheduled)." />
       <div className="flex flex-wrap items-center gap-2">
         <Button size="sm" variant="secondary" onClick={() => step(-1)} aria-label="Previous">←</Button>
         <Button size="sm" variant="secondary" onClick={() => step(1)} aria-label="Next">→</Button>
@@ -133,7 +137,7 @@ export function CalendarPage() {
               const actual = week.reduce((a, d) => a + d.actualSeconds, 0);
               const target = weekTarget(week[0]!.date);
               return [
-                ...week.map((d) => <DayCell key={d.date} d={d} today={today} inMonth={view === 'week' || d.date.slice(0, 7) === anchor.slice(0, 7)} tall={view === 'week'} revs={revsOn(d.date)} />),
+                ...week.map((d) => <DayCell key={d.date} d={d} today={today} inMonth={view === 'week' || d.date.slice(0, 7) === anchor.slice(0, 7)} tall={view === 'week'} revs={revsOn(d.date)} tests={testsOn(d.date)} />),
                 <div key={`w-${week[0]!.date}`} className="flex w-20 flex-col justify-center rounded-theme bg-surface-2 p-1.5 text-center">
                   <p className="font-semibold">{fmtDuration(actual)}</p>
                   {target !== undefined && <p className="text-ink-muted">of {fmtDuration(target * 60)}</p>}

@@ -11,8 +11,32 @@ _Last updated: 2026-11-28_
 | 3 — Resources | ✅ Approved 2026-11-28 |
 | 4 — Timer, activity log, planner, calendar | ✅ Approved 2026-11-28 |
 | 5 — Revision & retention | ✅ Approved 2026-11-28 |
-| 6 — Prelims practice & tests | Planned (D-074…D-081) — awaiting go-ahead |
-| 7–11 | Not started |
+| 6 — Prelims practice & tests | **Delivered — awaiting your review and approval** |
+| 7 — Mains & History Optional | Next (plan to be presented) |
+| 8–11 | Not started |
+
+## Phase 6 checklist
+
+- [x] Core: accuracy (skipped excluded, insufficient data), net score with exact fractional negatives, % of max, CSAT qualifying, count consistency check, result from key + answer, weak-topic rule; UPSC GS-I / CSAT constants and question-type presets
+- [x] Migration 0007: MarkingScheme (UPSC GS-I and CSAT seeded), PracticeSet (practice / test, scheduled / done, stored scheme values, linked study session), PracticeTally, QuestionType (8 presets), Question (optional text / options / explanation), QuestionAttempt (mistake, confidence); Profile MCQ weak rule
+- [x] Record practice or a test: counts per subject / topic, or question by question (key, your answer, auto result, mistake, confidence, difficulty, type, optional text); live preview of counts, accuracy, net and qualifying; saved result with subject-wise table
+- [x] Tests: sectional, full GS-I, CSAT, custom; schedule upcoming tests (Calendar, Today, Dashboard) and record them later; "date passed" flag
+- [x] Minutes taken go into study hours once as MCQ practice / Mock test (D-079), unless timed with the timer; editing keeps a single session
+- [x] Question bank: search, ever-wrong, wrong 2+ times, attempt history dots, re-attempt (answer shown afterwards), links back to sets
+- [x] Analytics: accuracy, C/I/S split, average net, weak topics; by subject, topic, difficulty, source, PYQ year, confidence, mistake type, week; test score progression; repeated and recurring mistakes; filters (range, kind, source, difficulty); every row opens its records with the arithmetic
+- [x] Retention offer (D-080): tracked topics in a saved set can be saved as MCQ retention checks in one click (marked saved afterwards)
+- [x] Settings → Prelims: schemes (edit keeps exact values, add your coaching scheme, delete non-UPSC), weak rule, question types
+- [x] Subject page "MCQ accuracy" card and Dashboard "Mock tests" card are live; Calendar shows ✎ tests and practice
+- [x] Fixed during the demo: the set editor kept the previous set's form when opening "new"; fast row edits could overwrite each other
+- [x] Tests: 189 passing (11 new core, 14 new integration)
+- [x] Checked in the sandbox: GS-I mock as counts (50/30/20 → 62.5%, net 80/200, Polity 17.33) → 120 min in hours → PYQ 2023 set question by question (correct / concept-confusion guess / skipped, text on Q7) → retention offer saved → bank re-attempt wrong again → "wrong ×2" → analytics 51/32/21 = 61.4%, Polity 11/17 = 64.7% drill-down lists the 5 records → scheduled Mock 2 on 5 Dec shows on Calendar and Dashboard → subject card 64.7%
+
+### Phase 6 known limitations
+
+- There is no per-question time (by your choice). Time is kept per set.
+- Question text is typed or pasted. There is no import from PDFs or answer keys yet.
+- Mixed-subject mocks entered as counts add one study session with no subject, so subject hours don't include them.
+- Weak topics use direct topic results. A parent's results don't roll up from its sub-topics in this view.
 
 ## Phase 5 checklist
 

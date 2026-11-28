@@ -84,4 +84,5 @@ Approved decisions are not re-asked. To change one, add a new entry that superse
 | D-079 | 2026-11-28 | A set recorded with minutes taken **automatically adds** a study session (MCQ practice / Mock test), unless it was timed with the timer | Counted once in hours. |
 | D-080 | 2026-11-28 | Topic MCQ results are **offered** as retention checks for topics with a revision track (one click) | Same suggest-then-confirm rule as D-053. |
 | D-081 | 2026-11-28 | Question types start from UPSC-style presets (Direct, Statement-based, Pair matching, Assertion–Reason, Chronology, Map/location, CSAT comprehension, CSAT quant/reasoning); you can add more |  |
+| D-082 | 2026-11-28 | A set is entered **either** as counts **or** question by question (switching replaces the other). Questions entered in a set stay in your bank; editing a set replaces its attempts, and a question left with no attempts is removed | Keeps one source per set; no double counting. |
 | D-030 | 2026-11-28 | Fonts bundled offline: Mukta and Baloo 2 (Ek Type), Poppins (Indian Type Foundry), Yatra One | Indian type foundries suit the requested direction. |

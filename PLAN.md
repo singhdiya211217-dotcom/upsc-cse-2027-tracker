@@ -22,7 +22,7 @@ Every phase follows this cycle: **inspect → plan → ask → recommend → sho
 
 ---
 
-## Phase 6 — Prelims practice and tests (decisions D-074…D-081; awaiting go-ahead)
+## Phase 6 — Prelims practice and tests (✅ delivered 2026-11-28 — awaiting your review; decisions D-074…D-082)
 
 ### Objective
 

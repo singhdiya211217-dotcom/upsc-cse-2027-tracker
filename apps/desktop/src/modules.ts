@@ -72,8 +72,10 @@ export const MODULES: ModuleDef[] = [
   {
     key: 'prelims', label: 'Prelims Practice', path: '/prelims', illustration: 'Rangoli',
     sidebar: [
-      { slug: '', label: 'MCQs & PYQs', phase: '6', description: 'Record questions and attempts by topic, difficulty and source.' },
-      { slug: 'tests', label: 'Tests & mocks', phase: '6', description: 'Sectional and full-length GS-I and CSAT tests with configurable marking.' },
+      { slug: '', label: 'MCQs & PYQs' },
+      { slug: 'tests', label: 'Tests & mocks' },
+      { slug: 'bank', label: 'Question bank' },
+      { slug: 'analytics', label: 'Analytics' },
     ],
   },
   {
@@ -118,6 +120,7 @@ export const MODULES: ModuleDef[] = [
       { slug: 'appearance', label: 'Appearance' },
       { slug: 'coaching', label: 'Coaching' },
       { slug: 'revision', label: 'Revision' },
+      { slug: 'prelims', label: 'Prelims' },
       { slug: 'activity', label: 'Change history' },
     ],
   },

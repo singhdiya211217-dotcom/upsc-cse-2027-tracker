@@ -123,6 +123,18 @@ Resource, ResourceUnit (unitType: CHAPTER/SECTION/PAGE/VIDEO, one denominator pe
 - **Linked topics** (D-047, D-050): within a scope, one representative per group is kept (the GS topic before History Optional), complete if any member is.
 - **Papers** (D-043): subject defaults, then each node's adds and excludes applied down the tree.
 
+**Prelims practice as implemented in Phase 6** (`packages/core/src/practice.ts`):
+
+- **Records:** a set is entered either as counts (tallies per subject or topic) or as question attempts, never both. Analytics read the tallies or the attempts behind every number, and so does the drill-down.
+- **Accuracy:** correct ÷ (correct + incorrect) × 100. Skipped questions are excluded. 0 attempted → "Insufficient data".
+- **Net score:** correct × plus − incorrect × minus + skipped × blank, using the values stored on the set (D-076). Editing a scheme never rescores a set. % of max = net ÷ max × 100 (can be negative). Qualifying = net ≥ max × qualifying % (CSAT 33%).
+- **Defaults:** GS-I +2 / −2⁄3 / 0 (100 Qs, 200 marks); CSAT +2.5 / −5⁄6 / 0 (80 Qs, 200 marks). Negatives are stored exactly and shown rounded to 2 dp.
+- **Consistency:** when a question count is set, counts must add up to it. A mismatch is flagged and never filled in.
+- **Result of a question:** derived from the key and your answer when both are known. A blank answer is skipped. Without a key you mark the result yourself.
+- **Weak topic** (D-078): accuracy < threshold (50%) with attempted ≥ minimum (10).
+- **Repeated mistake:** a question answered wrong 2 or more times (all time), or the same mistake type 2 or more times in a topic within the current view.
+- **Difficulty** is a filter only. It exists only on questions entered one by one and never changes a score.
+
 **Revision and retention as implemented in Phase 5** (`packages/core/src/revision.ts`):
 
 - **Result score (0–100):** a 1–5 rating gives 0 / 25 / 50 / 75 / 100 (recall, manual). MCQs give correct ÷ (correct + incorrect) × 100, with skipped excluded. Flashcards give recalled ÷ reviewed × 100. Nothing attempted means no score (never 0 %).

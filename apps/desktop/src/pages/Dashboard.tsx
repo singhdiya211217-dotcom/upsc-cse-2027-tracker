@@ -23,7 +23,6 @@ const WAITING: { title: string; phase: string; illus: IllustrationName; text: st
   { title: 'Mains readiness', phase: '9', illus: 'PeacockFeather', text: 'Insufficient data.' },
   { title: 'Interview readiness', phase: '9', illus: 'Diya', text: 'Insufficient data.' },
   { title: 'Weak subjects', phase: '9', illus: 'BookStack', text: 'Needs practice and revision records.' },
-  { title: 'Upcoming mock tests', phase: '6', illus: 'Kite', text: 'No tests recorded yet.' },
 ];
 
 /** Real overall / Prelims / Mains coverage with drill-down (Phase 2B). */
@@ -58,6 +57,28 @@ function SyllabusCoverageCard() {
       )}
       {explain && <CoverageExplain scope={explain.scope} title={`${explain.title} coverage`} onClose={() => setExplain(null)} />}
     </>
+  );
+}
+
+/** Upcoming and recent tests (Phase 6). */
+function TestsCard() {
+  const trpc = useTRPC();
+  const q = useQuery(trpc.practice.glance.queryOptions());
+  if (q.isPending) return <Spinner />;
+  if (q.isError) return <Notice tone="error">{errorMessage(q.error)}</Notice>;
+  const g = q.data;
+  return (
+    <Card>
+      <div className="flex items-baseline justify-between">
+        <CardTitle>Mock tests</CardTitle>
+        <Link to="/prelims/tests" className="text-xs font-semibold text-primary underline">Tests & mocks</Link>
+      </div>
+      <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-ink-muted">Upcoming</p>
+      {g.upcoming.length === 0 ? <p className="text-sm text-ink-muted">None scheduled. <Link to="/prelims/set/new?kind=TEST&schedule=1" className="text-primary underline">Schedule one</Link></p> : <ul className="text-sm">{g.upcoming.map((u) => <li key={u.id}><Link to={`/prelims/set/${u.id}`} className="hover:underline">{u.name}</Link> <span className="text-xs text-ink-muted">· {u.date === g.today ? 'today' : u.date}</span></li>)}</ul>}
+      {g.notRecorded > 0 && <p className="text-xs text-warning">{g.notRecorded} past test{g.notRecorded > 1 ? 's' : ''} not recorded yet</p>}
+      <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-ink-muted">Recent results</p>
+      {g.recent.length === 0 ? <p className="text-sm text-ink-muted">No tests recorded yet.</p> : <ul className="text-sm">{g.recent.map((r) => <li key={r.id} className="flex justify-between"><Link to={`/prelims/set/${r.id}`} className="truncate hover:underline">{r.name}</Link><span className="tabular-nums">{r.net === null ? metricText(r.accuracy as Metric) : `${Math.round(r.net * 100) / 100}${r.maxMarks ? ` / ${r.maxMarks}` : ''}`}</span></li>)}</ul>}
+    </Card>
   );
 }
 
@@ -206,7 +227,7 @@ export function Dashboard() {
       </div>
 
       <TodayAndWeek />
-      <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3"><DueRevisionsCard /></div>
+      <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3"><DueRevisionsCard /><TestsCard /></div>
 
       <h2 className="mb-3 mt-8 font-display text-lg font-semibold">Waiting for data</h2>
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">

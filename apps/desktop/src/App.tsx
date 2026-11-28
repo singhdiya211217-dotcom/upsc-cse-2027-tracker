@@ -9,7 +9,11 @@ import { makeTrpcClient, TRPCProvider, useTRPC } from './lib/trpc';
 import { MODULES } from './modules';
 import { ComingSoon } from './pages/ComingSoon';
 import { Dashboard } from './pages/Dashboard';
-import { ActivitySettings, AppearanceSettings, BackupSettings, CoachingSettings, ExamCycleSettings, RegionSettings, RevisionSettings, TargetsSettings } from './pages/settings';
+import { ActivitySettings, AppearanceSettings, BackupSettings, CoachingSettings, ExamCycleSettings, RegionSettings, RevisionSettings, PrelimsSettings, TargetsSettings } from './pages/settings';
+import { SetsPage } from './pages/prelims/Sets';
+import { SetEditorRoute } from './pages/prelims/SetEditor';
+import { QuestionBank } from './pages/prelims/Bank';
+import { PracticeAnalytics } from './pages/prelims/Analytics';
 import { RevisionDue } from './pages/revision/Due';
 import { RevisionStatus } from './pages/revision/Status';
 import { Retention } from './pages/revision/Retention';
@@ -63,6 +67,11 @@ const BUILT: Record<string, ReactNode> = {
   'revision/status': <RevisionStatus />,
   'revision/retention': <Retention />,
   'settings/revision': <RevisionSettings />,
+  'settings/prelims': <PrelimsSettings />,
+  'prelims/': <SetsPage kind="PRACTICE" />,
+  'prelims/tests': <SetsPage kind="TEST" />,
+  'prelims/bank': <QuestionBank />,
+  'prelims/analytics': <PracticeAnalytics />,
 };
 
 function ThemeSync() {
@@ -147,6 +156,7 @@ export function App() {
               <Route path="/syllabus/subject/:key" element={<SubjectDetail />} />
               <Route path="/resources/r/:id" element={<ResourceDetail />} />
               <Route path="/revision/topic/:nodeId" element={<TopicHistory />} />
+              <Route path="/prelims/set/:id" element={<SetEditorRoute />} />
               <Route path="*" element={<Navigate to="/dashboard" replace />} />
             </Route>
           </Routes>
