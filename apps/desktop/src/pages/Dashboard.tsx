@@ -60,6 +60,30 @@ function SyllabusCoverageCard() {
   );
 }
 
+/** Interview preparation (Phase 8). */
+function InterviewCard() {
+  const trpc = useTRPC();
+  const q = useQuery(trpc.interview.glance.queryOptions());
+  if (q.isPending) return <Spinner />;
+  if (q.isError) return <Notice tone="error">{errorMessage(q.error)}</Notice>;
+  const g = q.data;
+  return (
+    <Card>
+      <div className="flex items-baseline justify-between">
+        <CardTitle>Interview prep</CardTitle>
+        <Link to="/interview" className="text-xs font-semibold text-primary underline">Overview</Link>
+      </div>
+      <dl className="mt-2 space-y-1 text-sm">
+        <div className="flex justify-between"><dt className="text-ink-muted">DAF entries ready</dt><dd>{g.daf.ready} / {g.daf.total}</dd></div>
+        <div className="flex justify-between"><dt className="text-ink-muted">Questions ready</dt><dd>{g.questions.readyCount} / {g.questions.total}{g.questions.stale ? <span className="text-warning"> · {g.questions.stale} stale</span> : ''}</dd></div>
+        <div className="flex justify-between"><dt className="text-ink-muted">Mocks</dt><dd>{g.mocks.count}{g.mocks.last !== null ? ` · last ${g.mocks.last}/5` : ''}</dd></div>
+      </dl>
+      {g.mocks.upcoming.length > 0 && <p className="mt-2 text-xs">Next mock: <Link to={`/interview/mock/${g.mocks.upcoming[0]!.id}`} className="underline">{g.mocks.upcoming[0]!.date}</Link></p>}
+      {g.openActions > 0 && <p className="text-xs"><Link to="/interview" className="text-primary underline">{g.openActions} open action{g.openActions > 1 ? 's' : ''}</Link></p>}
+    </Card>
+  );
+}
+
 /** Mains answer writing this week (Phase 7). */
 function MainsCard() {
   const trpc = useTRPC();
@@ -248,7 +272,7 @@ export function Dashboard() {
       </div>
 
       <TodayAndWeek />
-      <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3"><DueRevisionsCard /><TestsCard /><MainsCard /></div>
+      <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3"><DueRevisionsCard /><TestsCard /><MainsCard /><InterviewCard /></div>
 
       <h2 className="mb-3 mt-8 font-display text-lg font-semibold">Waiting for data</h2>
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">

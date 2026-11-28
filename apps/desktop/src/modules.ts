@@ -97,8 +97,11 @@ export const MODULES: ModuleDef[] = [
   {
     key: 'interview', label: 'Interview', path: '/interview', illustration: 'ChaiCup',
     sidebar: [
-      { slug: '', label: 'DAF', phase: '8', description: 'DAF entries and background preparation.' },
-      { slug: 'mocks', label: 'Mock interviews', phase: '8', description: 'Mock records and evaluations over time.' },
+      { slug: '', label: 'Overview' },
+      { slug: 'daf', label: 'DAF' },
+      { slug: 'questions', label: 'Questions' },
+      { slug: 'notes', label: 'Notes' },
+      { slug: 'mocks', label: 'Mock interviews' },
     ],
   },
   {

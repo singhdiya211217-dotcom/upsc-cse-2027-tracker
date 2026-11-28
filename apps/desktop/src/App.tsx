@@ -17,6 +17,8 @@ import { PracticeAnalytics } from './pages/prelims/Analytics';
 import { AnswerEditorRoute } from './pages/mains/AnswerEditor';
 import { ActionsPage, AnswersPage, PaperEditorRoute, PapersPage } from './pages/mains/Lists';
 import { MainsAnalytics } from './pages/mains/Analytics';
+import { DafPage, NotesPage, QuestionsPage } from './pages/interview/Prep';
+import { InterviewOverview, MockEditorRoute, MocksPage } from './pages/interview/Mocks';
 import { RevisionDue } from './pages/revision/Due';
 import { RevisionStatus } from './pages/revision/Status';
 import { Retention } from './pages/revision/Retention';
@@ -79,6 +81,11 @@ const BUILT: Record<string, ReactNode> = {
   'mains/tests': <PapersPage />,
   'mains/actions': <ActionsPage />,
   'mains/analytics': <MainsAnalytics />,
+  'interview/': <InterviewOverview />,
+  'interview/daf': <DafPage />,
+  'interview/questions': <QuestionsPage />,
+  'interview/notes': <NotesPage />,
+  'interview/mocks': <MocksPage />,
 };
 
 function ThemeSync() {
@@ -166,6 +173,7 @@ export function App() {
               <Route path="/prelims/set/:id" element={<SetEditorRoute />} />
               <Route path="/mains/answer/:id" element={<AnswerEditorRoute />} />
               <Route path="/mains/paper/:id" element={<PaperEditorRoute />} />
+              <Route path="/interview/mock/:id" element={<MockEditorRoute />} />
               <Route path="*" element={<Navigate to="/dashboard" replace />} />
             </Route>
           </Routes>

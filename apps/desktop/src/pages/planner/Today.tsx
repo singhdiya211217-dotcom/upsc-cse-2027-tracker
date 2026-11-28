@@ -108,9 +108,11 @@ function TodayTests() {
   const trpc = useTRPC();
   const q = useQuery(trpc.practice.glance.queryOptions());
   const m = useQuery(trpc.mains.glance.queryOptions());
+  const iq = useQuery(trpc.interview.glance.queryOptions());
   const todays = [
     ...(q.data?.upcoming ?? []).filter((u) => u.date === q.data?.today).map((u) => ({ id: u.id, name: u.name, href: `/prelims/set/${u.id}` })),
     ...(m.data?.upcoming ?? []).filter((u) => u.date === m.data?.today).map((u) => ({ id: u.id, name: u.name, href: `/mains/paper/${u.id}` })),
+    ...(iq.data?.mocks.upcoming ?? []).filter((u) => u.date === m.data?.today).map((u) => ({ id: u.id, name: `Mock interview${u.panel ? ` · ${u.panel}` : ''}`, href: `/interview/mock/${u.id}` })),
   ];
   if (todays.length === 0) return null;
   return (
