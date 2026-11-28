@@ -24,6 +24,8 @@ model Profile {
   fixedRestDays               Int[]    @default([])
   backupDirectory             String?
   activeThemeId               String?
+  /// Default institute for coaching-type resources (D-052)
+  coachingInstitute           String?
   createdAt                   DateTime @default(now()) @db.Timestamptz(3)
   updatedAt                   DateTime @updatedAt @db.Timestamptz(3)
 }
@@ -102,6 +104,7 @@ model Subject {
   /// Coverage weight among subjects; null = default (number of leaf topics, D-046)
   weight      Decimal?       @db.Decimal(12, 4)
   paperLinks  SubjectPaperLink[]
+  resources   ResourceSubject[]
   createdAt   DateTime       @default(now()) @db.Timestamptz(3)
   updatedAt   DateTime       @updatedAt @db.Timestamptz(3)
 }
@@ -161,6 +164,7 @@ model SyllabusNode {
   weight         Decimal?             @db.Decimal(12, 4)
   /// Import item this node was created from, if any
   importItem     ImportItem?
+  resourceLinks  ResourceTopicLink[]
   reviewStatus   ReviewStatus         @default(APPROVED)
   deletedAt      DateTime?            @db.Timestamptz(3)
   stageLinks     TopicStageLink[]
@@ -377,6 +381,139 @@ model ImportItem {
   @@unique([batchId, key])
   @@index([batchId, parentKey])
   @@index([batchId, decision])
+}
+
+// ───────────────────────── Resources (Phase 3) ─────────────────────────
+
+enum ResourceType {
+  STANDARD_BOOK
+  PDF
+  COACHING_NOTES
+  NEWSPAPER
+  MAGAZINE
+  MCQ_MATERIAL
+  MAINS_MATERIAL
+  REVISION_MATERIAL
+  MOCK_TESTS
+  FLASHCARDS
+  SELF_NOTES
+  VIDEO_LECTURES
+}
+
+enum ResourceStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  COMPLETED
+  PAUSED
+  DROPPED
+}
+
+enum ResourceUnitKind {
+  CHAPTER
+  SECTION
+  LECTURE
+  ISSUE
+}
+
+enum PrimaryUnit {
+  CHAPTER
+  SECTION
+  PAGE
+  LECTURE
+  ISSUE
+}
+
+model Resource {
+  id            String              @id @default(uuid()) @db.Uuid
+  type          ResourceType
+  name          String
+  author        String?
+  publisher     String?
+  institute     String?
+  edition       String?
+  status        ResourceStatus      @default(NOT_STARTED)
+  primaryUnit   PrimaryUnit         @default(CHAPTER)
+  totalPages    Int?
+  /// Location of the file on this computer (DECISIONS D-051); never copied
+  filePath      String?
+  url           String?
+  startedOn     DateTime?           @db.Date
+  completedOn   DateTime?           @db.Date
+  notes         String?
+  deletedAt     DateTime?           @db.Timestamptz(3)
+  subjects      ResourceSubject[]
+  units         ResourceUnit[]
+  pageRanges    ResourcePageRange[]
+  topicLinks    ResourceTopicLink[]
+  createdAt     DateTime            @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime            @updatedAt @db.Timestamptz(3)
+
+  @@index([type])
+}
+
+model ResourceSubject {
+  resourceId String   @db.Uuid
+  resource   Resource @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+  subjectId  String   @db.Uuid
+  subject    Subject  @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+
+  @@id([resourceId, subjectId])
+}
+
+/// Chapter → Section tree, or a flat list of lectures / issues.
+model ResourceUnit {
+  id          String              @id @default(uuid()) @db.Uuid
+  resourceId  String              @db.Uuid
+  resource    Resource            @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+  parentId    String?             @db.Uuid
+  parent      ResourceUnit?       @relation("UnitTree", fields: [parentId], references: [id], onDelete: Cascade)
+  children    ResourceUnit[]      @relation("UnitTree")
+  kind        ResourceUnitKind
+  title       String
+  pageStart   Int?
+  pageEnd     Int?
+  durationMin Int?
+  issueDate   DateTime?           @db.Date
+  doneAt      DateTime?           @db.Timestamptz(3)
+  sortOrder   Int                 @default(0)
+  notes       String?
+  pageRanges  ResourcePageRange[]
+  topicLinks  ResourceTopicLink[]
+  createdAt   DateTime            @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime            @updatedAt @db.Timestamptz(3)
+
+  @@index([resourceId, parentId, sortOrder])
+}
+
+/// Pages read, as inclusive ranges. Overlaps are counted once.
+model ResourcePageRange {
+  id         String        @id @default(uuid()) @db.Uuid
+  resourceId String        @db.Uuid
+  resource   Resource      @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+  fromPage   Int
+  toPage     Int
+  readOn     DateTime      @db.Date
+  /// Set when the range was logged by ticking a chapter/section with known pages
+  unitId     String?       @db.Uuid
+  unit       ResourceUnit? @relation(fields: [unitId], references: [id], onDelete: Cascade)
+  createdAt  DateTime      @default(now()) @db.Timestamptz(3)
+
+  @@index([resourceId])
+}
+
+/// A resource (or one of its units) covers a syllabus node and everything under it.
+model ResourceTopicLink {
+  id         String        @id @default(uuid()) @db.Uuid
+  resourceId String        @db.Uuid
+  resource   Resource      @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+  unitId     String?       @db.Uuid
+  unit       ResourceUnit? @relation(fields: [unitId], references: [id], onDelete: Cascade)
+  nodeId     String        @db.Uuid
+  node       SyllabusNode  @relation(fields: [nodeId], references: [id], onDelete: Cascade)
+  createdAt  DateTime      @default(now()) @db.Timestamptz(3)
+
+  @@unique([resourceId, unitId, nodeId])
+  @@index([nodeId])
 }
 
 // ───────────────────────── Audit ─────────────────────────

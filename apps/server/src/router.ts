@@ -10,6 +10,7 @@ import { log } from './log.js';
 import { ensureOptionalPaperLinks, seedStructure } from './seed.js';
 import * as imp from './syllabusImport.js';
 import * as ed from './syllabusEditor.js';
+import * as res from './resources.js';
 import { loadSnapshot, pathOf } from './syllabusData.js';
 
 export interface TrpcContext {
@@ -82,6 +83,7 @@ const settingsRouter = t.router({
       backupDirectory: p.backupDirectory,
       defaultBackupDirectory: ctx.app.paths.defaultBackupDir,
       activeThemeId: p.activeThemeId,
+      coachingInstitute: p.coachingInstitute,
       cycle: cycle && {
         id: cycle.id,
         name: cycle.name,
@@ -156,6 +158,17 @@ const settingsRouter = t.router({
     await ctx.app.prisma.$transaction(async (tx) => {
       await tx.profile.update({ where: { id: p.id }, data: { activeThemeId: input.themeId } });
       await audit(tx, 'Profile', p.id, 'set-theme', { activeThemeId: p.activeThemeId }, { activeThemeId: input.themeId });
+    });
+    return { ok: true };
+  }),
+
+  /** Default institute for coaching-type resources (D-052). */
+  setCoachingInstitute: procedure.input(z.object({ name: z.string().trim().max(200).nullable() })).mutation(async ({ ctx, input }) => {
+    const p = await getProfile(ctx);
+    const name = input.name ? input.name : null;
+    await ctx.app.prisma.$transaction(async (tx) => {
+      await tx.profile.update({ where: { id: p.id }, data: { coachingInstitute: name } });
+      await audit(tx, 'Profile', p.id, 'set-institute', { coachingInstitute: p.coachingInstitute }, { coachingInstitute: name });
     });
     return { ok: true };
   }),
@@ -587,6 +600,91 @@ const editorRouter = t.router({
     .mutation(({ ctx, input }) => editorCall(() => ed.setOverride(ctx.app.prisma, input))),
 });
 
+// ───────────────────────── Resources (Phase 3) ─────────────────────────
+
+const resourceType = z.enum(res.RESOURCE_TYPES);
+const primaryUnit = z.enum(['CHAPTER', 'SECTION', 'PAGE', 'LECTURE', 'ISSUE']);
+const isoDay = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+const resourceFields = z.object({
+  type: resourceType,
+  name: z.string().min(1).max(300),
+  author: z.string().max(200).nullable().optional(),
+  publisher: z.string().max(200).nullable().optional(),
+  institute: z.string().max(200).nullable().optional(),
+  edition: z.string().max(100).nullable().optional(),
+  primaryUnit: primaryUnit.optional(),
+  totalPages: z.number().int().min(1).max(100000).nullable().optional(),
+  filePath: z.string().max(1000).nullable().optional(),
+  url: z.string().url().max(1000).nullable().optional(),
+  notes: z.string().max(20000).nullable().optional(),
+  subjectKeys: z.array(z.string().max(60)).max(20).optional(),
+  status: z.enum(['NOT_STARTED', 'IN_PROGRESS', 'COMPLETED', 'PAUSED', 'DROPPED']).optional(),
+  startedOn: isoDay.nullable().optional(),
+  completedOn: isoDay.nullable().optional(),
+});
+
+async function resourceCall<T>(fn: () => Promise<T>): Promise<T> {
+  try {
+    return await fn();
+  } catch (err) {
+    if (err instanceof res.ResourceError) throw new TRPCError({ code: 'BAD_REQUEST', message: err.message });
+    throw err;
+  }
+}
+
+const resourcesRouter = t.router({
+  list: procedure
+    .input(z.object({ type: resourceType.optional(), subjectKey: z.string().max(60).optional(), status: z.string().max(20).optional(), q: z.string().max(100).optional(), deleted: z.boolean().optional() }))
+    .query(({ ctx, input }) => res.list(ctx.app.prisma, input)),
+  detail: procedure.input(z.object({ id })).query(({ ctx, input }) => resourceCall(() => res.detail(ctx.app.prisma, input.id))),
+  overview: procedure.query(({ ctx }) => res.overview(ctx.app.prisma)),
+  uncovered: procedure.input(z.object({ subjectKey: z.string().min(1).max(60) })).query(({ ctx, input }) => res.uncoveredTopics(ctx.app.prisma, input.subjectKey)),
+  forTopic: procedure.input(z.object({ nodeId: id })).query(({ ctx, input }) => resourceCall(() => res.forTopic(ctx.app.prisma, input.nodeId))),
+
+  create: procedure.input(resourceFields).mutation(({ ctx, input }) => resourceCall(() => res.create(ctx.app.prisma, input))),
+  update: procedure.input(z.object({ id }).extend(resourceFields.partial().shape)).mutation(({ ctx, input }) => {
+    const { id: rid, ...rest } = input;
+    return resourceCall(() => res.update(ctx.app.prisma, rid, rest));
+  }),
+  delete: procedure.input(z.object({ id })).mutation(({ ctx, input }) => resourceCall(() => res.remove(ctx.app.prisma, input.id))),
+  restore: procedure.input(z.object({ id })).mutation(({ ctx, input }) => resourceCall(() => res.restore(ctx.app.prisma, input.id))),
+
+  pasteStructure: procedure.input(z.object({ id, text: z.string().min(1).max(200000) })).mutation(({ ctx, input }) => resourceCall(() => res.pasteStructure(ctx.app.prisma, input.id, input.text))),
+  addNumbered: procedure
+    .input(z.object({ id, kind: z.enum(['CHAPTER', 'LECTURE']), count: z.number().int().min(1).max(500), prefix: z.string().max(40) }))
+    .mutation(({ ctx, input }) => resourceCall(() => res.addNumbered(ctx.app.prisma, input.id, input.kind, input.count, input.prefix))),
+  addIssues: procedure
+    .input(z.object({ id, from: isoDay, to: isoDay, every: z.enum(['day', 'month']) }))
+    .mutation(({ ctx, input }) => resourceCall(() => res.addIssues(ctx.app.prisma, input.id, input.from, input.to, input.every))),
+  addUnit: procedure
+    .input(z.object({
+      resourceId: id,
+      parentId: id.nullable(),
+      kind: z.enum(['CHAPTER', 'SECTION', 'LECTURE', 'ISSUE']),
+      title: z.string().min(1).max(300),
+      pageStart: z.number().int().min(1).nullable().optional(),
+      pageEnd: z.number().int().min(1).nullable().optional(),
+      durationMin: z.number().int().min(0).max(100000).nullable().optional(),
+      issueDate: isoDay.nullable().optional(),
+    }))
+    .mutation(({ ctx, input }) => resourceCall(() => res.addUnit(ctx.app.prisma, input))),
+  updateUnit: procedure
+    .input(z.object({ unitId: id, title: z.string().min(1).max(300).optional(), pageStart: z.number().int().min(1).nullable().optional(), pageEnd: z.number().int().min(1).nullable().optional(), durationMin: z.number().int().min(0).max(100000).nullable().optional(), notes: z.string().max(5000).nullable().optional() }))
+    .mutation(({ ctx, input }) => {
+      const { unitId, ...rest } = input;
+      return resourceCall(() => res.updateUnit(ctx.app.prisma, unitId, rest));
+    }),
+  deleteUnit: procedure.input(z.object({ unitId: id })).mutation(({ ctx, input }) => resourceCall(() => res.deleteUnit(ctx.app.prisma, input.unitId))),
+  moveUnit: procedure.input(z.object({ unitId: id, direction: z.enum(['up', 'down']) })).mutation(({ ctx, input }) => resourceCall(() => res.moveUnit(ctx.app.prisma, input.unitId, input.direction))),
+  setUnitDone: procedure.input(z.object({ unitId: id, done: z.boolean(), on: isoDay.nullable().optional() })).mutation(({ ctx, input }) => resourceCall(() => res.setUnitDone(ctx.app.prisma, input.unitId, input.done, input.on))),
+  addPageRange: procedure
+    .input(z.object({ id, from: z.number().int().min(1), to: z.number().int().min(1), readOn: isoDay.nullable().optional() }))
+    .mutation(({ ctx, input }) => resourceCall(() => res.addPageRange(ctx.app.prisma, input.id, input.from, input.to, input.readOn))),
+  deletePageRange: procedure.input(z.object({ rangeId: id })).mutation(({ ctx, input }) => resourceCall(() => res.deletePageRange(ctx.app.prisma, input.rangeId))),
+  link: procedure.input(z.object({ resourceId: id, unitId: id.nullable(), nodeIds: z.array(id).min(1).max(200) })).mutation(({ ctx, input }) => resourceCall(() => res.link(ctx.app.prisma, input))),
+  unlink: procedure.input(z.object({ linkId: id })).mutation(({ ctx, input }) => resourceCall(() => res.unlink(ctx.app.prisma, input.linkId))),
+});
+
 const auditRouter = t.router({
   recent: procedure.input(z.object({ limit: z.number().int().min(1).max(200).default(50) })).query(({ ctx, input }) =>
     ctx.app.prisma.auditLog.findMany({ orderBy: { at: 'desc' }, take: input.limit }),
@@ -611,6 +709,7 @@ export const appRouter = t.router({
   syllabusImport: syllabusImportRouter,
   syllabus: syllabusRouter,
   editor: editorRouter,
+  resources: resourcesRouter,
 });
 
 export type AppRouter = typeof appRouter;
