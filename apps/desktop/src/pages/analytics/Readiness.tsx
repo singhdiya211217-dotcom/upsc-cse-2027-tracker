@@ -49,7 +49,7 @@ export function ReadinessPage() {
             </div>
             {x.missing.length > 0 && <p className="mt-1 text-sm">Missing evidence: <strong>{x.missing.join(', ')}</strong>.</p>}
             {x.extra && <p className="mt-1 text-xs text-ink-muted">{x.extra}</p>}
-            <table className="mt-3 w-full text-sm">
+            <table className="mt-3 w-full text-sm [&_td]:pr-3 [&_th]:pr-3">
               <thead className="text-left text-xs uppercase tracking-wide text-ink-muted"><tr><th className="py-1">Component</th><th>Weight</th><th>Value</th><th>Evidence</th><th>Counts?</th><th>How</th></tr></thead>
               <tbody>{x.components.map((c) => (
                 <tr key={c.key} className="border-t border-line/60 align-top">

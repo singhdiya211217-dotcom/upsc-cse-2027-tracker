@@ -90,8 +90,8 @@ export function ChartsPage() {
                 <HeatLegend low="0 min" high={`${maxMin} min`} />
               </div>
             </ChartCard>
-            <ChartCard title="11 · Mock-test score progression" note="Each test as % of its maximum (Prelims net, Mains % of paper). Click a point to open the test." empty={!c.mockProgression.length} table={{ head: ['Date', 'Test', 'Kind', '%'], rows: c.mockProgression.map((t) => [t.date, t.label, t.kind, t.percent.toFixed(1)]) }}>
-              <Line100 points={c.mockProgression.map((t) => ({ x: short(t.date), y: Math.max(0, Math.min(100, t.percent)), tip: `${fmtDay(t.date)} · ${t.label} (${t.kind === 'PRELIMS' ? 'Prelims' : 'Mains'}): ${t.percent.toFixed(1)}%` }))} onPoint={(i) => { window.location.hash = `#${c.mockProgression[i]!.link}`; }} />
+            <ChartCard title="11 · Mock-test score progression" note="Each test as % of its maximum — ● Prelims (net) · ■ Mains (% of paper). Points are not joined: they are different papers. Click one to open it." empty={!c.mockProgression.length} table={{ head: ['Date', 'Test', 'Kind', '%'], rows: c.mockProgression.map((t) => [t.date, t.label, t.kind, t.percent.toFixed(1)]) }}>
+              <Line100 points={c.mockProgression.map((t) => ({ x: short(t.date), y: Math.max(0, Math.min(100, t.percent)), tip: `${fmtDay(t.date)} · ${t.label} (${t.kind === 'PRELIMS' ? 'Prelims' : 'Mains'}): ${t.percent.toFixed(1)}%`, shape: t.kind === 'MAINS' ? ('square' as const) : ('circle' as const) }))} connect={false} onPoint={(i) => { window.location.hash = `#${c.mockProgression[i]!.link}`; }} />
             </ChartCard>
           </div>
         );

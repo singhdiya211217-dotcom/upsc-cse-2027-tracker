@@ -123,6 +123,40 @@ Resource, ResourceUnit (unitType: CHAPTER/SECTION/PAGE/VIDEO, one denominator pe
 - **Linked topics** (D-047, D-050): within a scope, one representative per group is kept (the GS topic before History Optional), complete if any member is.
 - **Papers** (D-043): subject defaults, then each node's adds and excludes applied down the tree.
 
+**Readiness, weak areas and recommendations as implemented in Phase 9** (`packages/core/src/readiness.ts`, `apps/server/src/analytics.ts`):
+
+- **Score** = Σ(weight × value) ÷ Σ(weight) over components with enough evidence (value known and evidence ≥ minimum). Missing weight is never filled in.
+  - Status: **Insufficient data** (< 50% of the weight counted, no number shown), **Provisional** (≥ 50%, missing components listed), **Based on enough evidence** (all components count).
+  - Weights (D-101) and minimums (D-103) are editable in Settings → Readiness and stored as settings (D-109).
+- **Prelims components:**
+  - Coverage = weighted Prelims completion (shared topics once); evidence = topics in scope.
+  - MCQ = practice-set accuracy, last 90 days (tests excluded, so mocks aren't counted twice); evidence = attempted.
+  - Mocks = mean net % of max over GS-I tests in 90 days (clamped to 0–100); CSAT is shown as qualifies / doesn't, never scored.
+  - Retention = mean of (average latest retention of tracked Prelims topics) and (revisions done within the grace period ÷ revisions due in the last 60 days); evidence = tracked topics.
+- **Mains components:**
+  - Coverage, as for Prelims but Mains-mapped.
+  - Answers = mean normalised % of marked answers in 90 days.
+  - Papers = mean % of paper (or % of answered) in 90 days.
+  - Self-evaluation = (mean rating − 1) ÷ 4 × 100.
+  - Retention, as for Prelims but Mains topics.
+- **Interview components:**
+  - Mocks = (mean Overall, or average, − 1) ÷ 4 × 100.
+  - DAF = prepared %.
+  - Knowledge = questions ready %.
+  - Communication = (mean of communication / clarity / structure − 1) ÷ 4 × 100.
+- **Snapshots:** one per stage per day, today's refreshed until midnight. Trends never back-fill.
+- **Weak areas:** a subject or chapter is weak with 2+ different signal kinds, watch with one.
+  - Subject signals: MCQ accuracy below the D-078 rule; questions wrong 2+ times; average retention below the poor threshold; overdue revisions; coverage ≥ 15 points behind overall (once overall ≥ 15%); Mains average < 40% with ≥ 3 marked; complete topics but no MCQs or answers in 90 days.
+  - Chapter signals: MCQ-weak topics, retention-weak topics, overdue revisions and repeated mistakes under the chapter.
+- **Recommendation rules** (each returns its evidence):
+  - Overdue revision (top 5).
+  - MCQ-weak topic and retention-weak topic (top 5 each).
+  - Resource linked to a weak topic.
+  - Weakest Mains dimension below 3/5 (≥ 5 ratings), and a Mains paper below 40% (≥ 3 marked).
+  - Weak subject getting under half its syllabus share of the last 4 weeks' hours.
+  - 5+ stale interview questions, and DAF entries not ready.
+  - "Not now" hides one for 7 days. "Add to Today" creates a planner task once.
+
 **Interview preparation as implemented in Phase 8** (`packages/core/src/interview.ts`):
 
 - **DAF prepared** = entries you marked ready ÷ all entries (D-097). None → "Insufficient data".

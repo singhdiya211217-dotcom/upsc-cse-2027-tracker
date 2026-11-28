@@ -64,7 +64,7 @@ export function Columns({ data, height = 150, format = (v: number) => String(v) 
 }
 
 /** Line on a fixed 0–100 scale with point tooltips (one series per chart). */
-export function Line100({ points, height = 140, onPoint }: { points: { x: string; y: number | null; tip: string; href?: string }[]; height?: number; onPoint?: (i: number) => void }) {
+export function Line100({ points, height = 140, onPoint, connect = true }: { points: { x: string; y: number | null; tip: string; href?: string; shape?: 'circle' | 'square' }[]; height?: number; onPoint?: (i: number) => void; connect?: boolean }) {
   const w = 600;
   const pad = 24;
   const xs = (i: number) => (points.length <= 1 ? w / 2 : pad + (i * (w - 2 * pad)) / (points.length - 1));
@@ -74,11 +74,13 @@ export function Line100({ points, height = 140, onPoint }: { points: { x: string
   return (
     <svg viewBox={`0 0 ${w} ${height}`} className="w-full" role="img" aria-label="trend">
       {[0, 50, 100].map((g) => <g key={g}><line x1={pad} x2={w - pad} y1={ys(g)} y2={ys(g)} className="stroke-line" strokeWidth="1" /><text x={2} y={ys(g) + 3} className="fill-ink-muted text-[9px]">{g}</text></g>)}
-      {valid.length > 1 && <path d={path} fill="none" className="stroke-primary" strokeWidth="2" />}
+      {connect && valid.length > 1 && <path d={path} fill="none" className="stroke-primary" strokeWidth="2" />}
       {valid.map((p) => (
         <g key={p.i} onClick={() => onPoint?.(p.i)} className={onPoint ? 'cursor-pointer' : ''}>
           <circle cx={xs(p.i)} cy={ys(p.y!)} r="10" fill="transparent" />
-          <circle cx={xs(p.i)} cy={ys(p.y!)} r="4" className="fill-primary stroke-surface" strokeWidth="2"><title>{p.tip}</title></circle>
+          {p.shape === 'square'
+            ? <rect x={xs(p.i) - 4.5} y={ys(p.y!) - 4.5} width="9" height="9" rx="1.5" className="fill-surface stroke-primary" strokeWidth="2.5"><title>{p.tip}</title></rect>
+            : <circle cx={xs(p.i)} cy={ys(p.y!)} r="4.5" className="fill-primary stroke-surface" strokeWidth="2"><title>{p.tip}</title></circle>}
         </g>
       ))}
       {points.length > 0 && <><text x={xs(0)} y={height - 2} textAnchor="start" className="fill-ink-muted text-[9px]">{points[0]!.x}</text><text x={xs(points.length - 1)} y={height - 2} textAnchor="end" className="fill-ink-muted text-[9px]">{points.at(-1)!.x}</text></>}

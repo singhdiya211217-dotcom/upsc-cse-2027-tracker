@@ -14,8 +14,29 @@ _Last updated: 2026-11-28_
 | 6 — Prelims practice & tests | ✅ Approved 2026-11-28 |
 | 7 — Mains & History Optional | ✅ Approved 2026-11-28 |
 | 8 — Interview preparation | ✅ Approved 2026-11-28 |
-| 9 — Analytics, readiness & recommendations | Planned (D-101…D-108) — awaiting go-ahead |
-| 10–11 | Not started |
+| 9 — Analytics, readiness & recommendations | **Delivered — awaiting your review and approval** |
+| 10 — Customisation, alerts & exports | Next (plan to be presented) |
+| 11 | Not started |
+
+## Phase 9 checklist
+
+- [x] Core: readiness components, default weights / minimums, score with Insufficient / Provisional / enough-evidence status (missing weight never filled), weak / watch rule, coverage-lag rule, nine recommendation rules each with evidence
+- [x] Migration 0010: ReadinessSnapshot (one per stage per day), RecommendationState (dismissed until / planned task). Weights and minimums kept as settings (D-109)
+- [x] Analytics → Readiness: three separate scores with status and evidence share; per-stage component table (weight, value, evidence vs minimum, counts?, formula with the actual numbers, link to records); CSAT shown as qualifying only; daily trend per stage (Interview as a KPI until a trend exists)
+- [x] Analytics → Weak areas & recommendations: weak / watch subjects and chapters with linked signals; recommendations with evidence, Add to Today (once), not now (7 days, returns only if evidence persists)
+- [x] Analytics → Charts: all 11 charts (subject completion, weekly hours, Prelims and Mains readiness trends, planned vs actual, time by subject, MCQ accuracy, revision completion, chapter heatmap, monthly consistency, mock progression) with this week / this month / last month / all time / custom, subject, paper and stage filters; hover tooltips; table view per chart; empty ranges stay empty
+- [x] Settings → Readiness: weights (with shares) and minimum evidence per component, restore defaults
+- [x] Dashboard: three readiness KPIs and weak subjects replace the "Waiting for data" cards
+- [x] Tests: 243 passing (10 new core, 7 new integration)
+- [x] Checked in the sandbox: all three scores Insufficient with per-component evidence (e.g. MCQs 3 of 100) → minimums temporarily lowered in Settings → Prelims 24 / 100 Provisional (85% of weight; (30×0.04 + 30×33.3 + 25×40) ÷ 85) → defaults restored → Polity weak (repeated mistakes + poor retention), Preamble chapter weak → recommendation added to Today → all 11 charts render from records (only the Mains trend is empty) → Dashboard KPIs
+- [x] Fixed during the demo: readiness table columns ran together on narrow panes; mock progression joined Prelims and Mains tests with one line (now points only, ● Prelims / ■ Mains)
+
+### Phase 9 known limitations
+
+- Readiness trends start today (by design, D-104). There is no history from before Phase 9.
+- "All time" charts show the last 12 months; the consistency heatmap is capped at 400 days.
+- Recommendations use fixed rules and limits (top 5 per rule). They don't learn from what you accept or dismiss.
+- Weak areas look at subjects and chapters. Papers are covered through the Mains-paper recommendation and the Mains analytics.
 
 ## Phase 8 checklist
 

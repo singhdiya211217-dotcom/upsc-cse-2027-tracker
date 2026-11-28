@@ -111,4 +111,5 @@ Approved decisions are not re-asked. To change one, add a new entry that superse
 | D-106 | 2026-11-28 | A subject / chapter is **weak** with **2+ different signals**, **watch** with one |  |
 | D-107 | 2026-11-28 | A readiness number is shown only when **≥ 50% of the weight** has enough evidence (Provisional until all components do); below that, "Insufficient data" |  |
 | D-108 | 2026-11-28 | Charts and heatmaps live in **Analytics → Charts**; the Dashboard adds the three readiness KPIs and weak subjects |  |
+| D-109 | 2026-11-28 | Readiness weights and evidence minimums are stored as app settings (JSON), not separate tables; only snapshots and recommendation state got tables. Mains "low" = average below 40% (≥ 3 marked); weakest-dimension rule fires below 3/5 | Simpler than the planned tables; same behaviour, audited on change. |
 | D-030 | 2026-11-28 | Fonts bundled offline: Mukta and Baloo 2 (Ek Type), Poppins (Indian Type Foundry), Yatra One | Indian type foundries suit the requested direction. |
