@@ -13,8 +13,29 @@ _Last updated: 2026-11-28_
 | 5 — Revision & retention | ✅ Approved 2026-11-28 |
 | 6 — Prelims practice & tests | ✅ Approved 2026-11-28 |
 | 7 — Mains & History Optional | ✅ Approved 2026-11-28 |
-| 8 — Interview preparation | Planned (D-093…D-100) — awaiting go-ahead |
-| 9–11 | Not started |
+| 8 — Interview preparation | **Delivered — awaiting your review and approval** |
+| 9 — Analytics, readiness & recommendations | Next (plan to be presented) |
+| 10–11 | Not started |
+
+## Phase 8 checklist
+
+- [x] Core: DAF prepared, questions ready, staleness (14 days), mean rating, trend (last vs previous three), marks %, non-overlapping strongest / weakest mock dimensions
+- [x] Migration 0009: DafSection (11 presets), DafEntry (status you set, private flag), InterviewQuestion (6 categories, DAF / note links, source), QuestionPractice (1–5), InterviewNote (issue fields / body), MockInterview (mode, scheduled / done, evaluator, marks, linked session), MockRating (8), MockQuestion, MockAction; new **Interview prep** activity type
+- [x] DAF page: sections with ready counts, add / edit / delete entries, private entries blurred until revealed, linked-question ready counts, add sections; audit never stores DAF text
+- [x] Questions: add with category and DAF entry, prepared points, draft / ready, link to a note, practise aloud with a 1–5 rating and note, history, stale filter, search
+- [x] Notes: issues with background / viewpoints / way forward / your balanced view / sources; state, district and topic notes
+- [x] Mocks: record or schedule; 8 dimensions 1–5 with comments, rated-by label, optional marks out of 275; questions asked from your bank or new (added to the bank as "from a mock") with how each went; feedback; actions with send to Today; linked notes file
+- [x] Overview: days to interview (or "date not set"), DAF prepared, questions ready / stale, mocks and trend, communication, dimension table, stale questions, notes, open actions
+- [x] Time counted once as Interview prep (D-099); Dashboard "Interview prep" card; Calendar 🎤 mocks; Today shows a mock due
+- [x] Tests: 226 passing (7 new core, 10 new integration)
+- [x] Checked in the sandbox: DAF entries added in three sections, a private entry blurred then revealed, marking one ready → prepared 33.3% (1 of 3)
+- [ ] Not seen live: questions, practice, notes, mocks and the overview pages. You started using the browser pane mid-demo, so I stopped driving it. These flows are covered by the integration tests (practice history, staleness, mock ratings / questions / actions, time once, overview figures).
+
+### Phase 8 known limitations
+
+- Linked mock files are limited to documents and images (PDF, Word, text, PNG / JPG); audio and video recordings can't be opened from the app yet.
+- The interview date comes from Settings → Exam cycle; it is not set until you add it.
+- Private entries are blurred on screen only. Backups still contain them as plain (gzipped, not encrypted) files on this computer.
 
 ## Phase 7 checklist
 

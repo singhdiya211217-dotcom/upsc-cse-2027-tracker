@@ -22,7 +22,7 @@ Every phase follows this cycle: **inspect → plan → ask → recommend → sho
 
 ---
 
-## Phase 8 — Interview preparation (decisions D-093…D-100; awaiting go-ahead)
+## Phase 8 — Interview preparation (✅ delivered 2026-11-28 — awaiting your review; decisions D-093…D-100)
 
 ### Objective
 

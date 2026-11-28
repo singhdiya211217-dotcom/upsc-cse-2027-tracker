@@ -123,6 +123,17 @@ Resource, ResourceUnit (unitType: CHAPTER/SECTION/PAGE/VIDEO, one denominator pe
 - **Linked topics** (D-047, D-050): within a scope, one representative per group is kept (the GS topic before History Optional), complete if any member is.
 - **Papers** (D-043): subject defaults, then each node's adds and excludes applied down the tree.
 
+**Interview preparation as implemented in Phase 8** (`packages/core/src/interview.ts`):
+
+- **DAF prepared** = entries you marked ready ÷ all entries (D-097). None → "Insufficient data".
+- **Questions ready** = ready ÷ all questions. **Stale** = never practised, or last practised more than 14 days ago.
+- **Mock average** = mean of the 1–5 ratings given on the seven dimensions; Overall is shown separately and not averaged in.
+- **Trend** = the last mock's Overall (or its average if Overall is not rated) − the mean of up to three mocks before it.
+- **Communication** = mean of the communication, clarity and structured-responses ratings across mocks.
+- **Marks** (optional) = marks ÷ max × 100 (e.g. of 275).
+- **Hours:** a mock's minutes become one Interview prep session unless timed with the timer.
+- **Privacy:** audit entries for DAF never store the entry text, only status and the private flag.
+
 **Mains answer writing as implemented in Phase 7** (`packages/core/src/mains.ts`):
 
 - **Normalised %** = marks ÷ max × 100. Every average uses normalised %, never raw marks. Unmarked answers are left out ("Not marked").
