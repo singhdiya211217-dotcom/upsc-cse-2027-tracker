@@ -22,6 +22,83 @@ Every phase follows this cycle: **inspect → plan → ask → recommend → sho
 
 ---
 
+## Phase 4 — Timer, activity log, planner, calendar (proposed; awaiting approval)
+
+### Objective
+
+Record study time accurately: a timer, or manual and back-dated entries. Plan your days and weeks. Compare planned with actual time without ever rewriting the past. Fill the dashboard's hours, targets and timeline with real numbers.
+
+### Scope
+
+1. **Timer** (always visible in the top bar, plus Study Tracker → Timer)
+   - Start, pause, resume and stop.
+   - Link a session to an activity type, subject, paper, topic, resource or chapter, and a task. Add a description.
+   - Elapsed time comes from stored timestamps, so it survives refreshes, restarts and crashes. Only active time counts; pauses are stored as gaps.
+   - Behaviour across app closes and sleep is Q1.
+2. **Manual entry and back-dating** (D-020)
+   - Date, start/end **or** duration, activity type, links and notes.
+   - Overlapping sessions on the same day are flagged, never silently merged.
+3. **Activity types:** Reading, Note-making, Video lecture, MCQ practice, Mains answer writing, Revision, Mock test, Current affairs, Flashcards, Other.
+4. **Editing without double counting**
+   - A session is one record. Editing changes that record (audited); it never adds a copy.
+   - Timer sessions keep their original timestamps in the change history.
+5. **Daily timeline** (Study Tracker → Activity log)
+   - Your day as blocks, coloured by subject, with totals by subject, activity and paper.
+   - Filters by date range, subject, paper and activity.
+6. **Weekly plan** (Study Planner → This week, Monday to Sunday)
+   - Hour target (defaults to your 8 h × study days) and task target.
+   - Subject and paper hour targets, priorities, and rest days marked ad hoc (D-019).
+7. **Daily plan** (Study Planner → Today)
+   - Daily hour target. Tasks have a title, links (subject, topic, resource, chapter), priority, estimate, optional time slot, **fixed or flexible**, and a status.
+   - Start the timer from a task, or mark it done by hand. Estimate vs actual is shown per task, with actual time coming from the sessions linked to it.
+8. **Carry-forward** (rules in Q4)
+   - A task keeps its **original planned date**. Carried tasks are shown separately.
+   - Weekly history is never rewritten and carried tasks are never counted twice.
+   - Dragging a task to another day **before** its day has passed is a reschedule. **After** its day has passed, it's a carry.
+9. **Calendar** (Calendar module)
+   - Day, week and month views showing planned tasks, completed sessions, rest days, weekly targets and exam dates.
+   - **Drag-and-drop** to move tasks.
+   - Revisions and mock tests appear here once Phases 5 and 6 add them.
+10. **Hours analytics** (Study Tracker → Hours)
+    - Daily, weekly and monthly actual vs planned.
+    - Splits by subject, paper and activity.
+    - Average daily time, consistency (study days ÷ days), and current and longest streak (Q3).
+11. **Dashboard:** today's tasks, overdue tasks, today's and this week's hours vs target, and the weekly time and task achievement cards. Every number opens the underlying sessions or tasks.
+
+### Data model (migration 0005)
+
+- `StudySession`
+  - Fields: startedAt, endedAt, activeSeconds, source (TIMER / MANUAL), state (RUNNING / PAUSED / STOPPED), activityType, links (subject, paper, node, resource, unit, task), description, notes, flags.
+  - `StudySegment`: one active stretch of time; pauses are the gaps between segments.
+  - The master spec's ActivityLog is this timeline plus the audit log.
+- `WeeklyPlan` (weekStart unique, targetMinutes, taskTarget, notes, locked after the week ends) plus `WeeklyTarget` (subject or paper → minutes).
+- `DailyPlan` (date unique, targetMinutes, isRestDay, notes).
+- `StudyTask` (title, plannedDate, **originalDate**, timeSlot, estimateMin, fixed, priority, status PLANNED / DONE / SKIPPED, completedAt, links, carriedFrom, carryCount, sortOrder).
+- `Profile` additions: streak threshold and stale-timer rules (Q1, Q3).
+
+### Calculation rules (`packages/core`, tested)
+
+| Metric | Rule |
+|---|---|
+| Active time | Σ (segment end − start). Pauses excluded. A running segment counts up to now. |
+| Day / week / month actual | Sessions split at midnight in Asia/Kolkata, so a late-night session counts on the right day |
+| Weekly time achievement | actual active seconds ÷ planned seconds × 100. Display capped at 100 %, overachievement shown separately. Planned = Q2. |
+| Weekly task completion | tasks whose **original date** is in the week and that were completed **by the end of that week** ÷ tasks originally planned in that week. Carried tasks never count twice. |
+| Estimate vs actual | task estimate vs Σ active time of sessions linked to the task |
+| Streak / consistency | Q3. Rest days neither break nor extend a streak. |
+
+### Tests
+
+- Core: segments with pauses, midnight split in IST, overlapping-session detection, weekly metrics with carried tasks across weeks, capped achievement, streaks across rest days, empty weeks ("No plan" / "No data", never 0 %).
+- Server: timer lifecycle (start, pause, resume, stop, and a restart while running), manual and back-dated entries, edits without duplicates, carry and reschedule rules, week locking, audit.
+- UI checks in the sandbox: timer from a task, a manual entry, the timeline, dragging a task in the calendar, and dashboard numbers matching their drill-downs.
+
+### Exit criterion
+
+Time is recorded accurately (timer and manual), tasks and plans persist, and historical weekly metrics stay correct after carry-forward and edits.
+
+---
+
 ## Phase 3 — Resources and learning material (✅ delivered 2026-11-28 — awaiting your review)
 
 ### Objective
