@@ -15,8 +15,8 @@ _Last updated: 2026-11-28_
 | 7 — Mains & History Optional | ✅ Approved 2026-11-28 |
 | 8 — Interview preparation | ✅ Approved 2026-11-28 |
 | 9 — Analytics, readiness & recommendations | ✅ Approved 2026-11-28 |
-| 10 — Customisation, alerts & exports | **Delivered — awaiting your review and approval** |
-| 11 — Final QA, packaging & handover | Next (plan to be presented) |
+| 10 — Customisation, alerts & exports | ✅ Approved 2026-11-28 |
+| 11 — Final QA, packaging & handover | Planned (D-119…D-126) — awaiting go-ahead |
 
 ## Phase 10 checklist
 

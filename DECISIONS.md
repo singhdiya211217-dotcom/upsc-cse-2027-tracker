@@ -121,4 +121,12 @@ Approved decisions are not re-asked. To change one, add a new entry that superse
 | D-116 | 2026-11-28 | Automatic backup **daily** on app open (if none that day), **keep the latest 14** automatic; manual and pre-migration backups never auto-deleted | Backups remain plain gzipped JSON, not encrypted. |
 | D-117 | 2026-11-28 | Global search opens with **Ctrl+K** (or a top-bar icon) from anywhere; private DAF entries excluded unless revealed |  |
 | D-118 | 2026-11-28 | Alert rules and backup settings are stored as app settings (JSON) rather than an AlertRule table. The "everything" export is a **dated folder** (CSVs + backup + README) rather than a zip, so no zip library is needed. The daily automatic backup runs when the window opens (not inside server start-up), and is serialised on the server | Same behaviour as planned, fewer dependencies. |
+| D-119 | 2026-11-28 | The installed app ships its **own Node runtime**, a bundled server and the PostgreSQL binaries as resources; nothing else needs to be installed | Works on any Windows PC; about 70 MB more. |
+| D-120 | 2026-11-28 | **Per-user NSIS installer**, no admin rights; Start-menu and desktop shortcuts; uninstall from Windows Settings | No admin prompts on install or update. |
+| D-121 | 2026-11-28 | **Uninstall never deletes study data** (database in %APPDATA%\UPSC-CSE-2027, backups in Documents\UPSC-Backups); a reinstall picks the data up again | Safety first. |
+| D-122 | 2026-11-28 | **Updates = run the new installer** over the old one; offline; data kept; the migration runner backs up before any schema change. No auto-update | No external calls (spec §23). |
+| D-123 | 2026-11-28 | End-to-end tests use **Playwright against the sandbox** web app (real UI, throwaway database), plus a manual smoke checklist for the installed app | Repeatable; never touches real data. |
+| D-124 | 2026-11-28 | Performance test data = **two heavy years** (~4,000 sessions, 25,000 MCQ attempts, 600 Mains answers, 3,000 revisions, all topics). Targets: start-up < 8 s, page loads < 1 s | Headroom beyond real use. |
+| D-125 | 2026-11-28 | User guide lives as **Markdown in docs/** and is shown on an **in-app Help page** (offline) | One source, readable in both places. |
+| D-126 | 2026-11-28 | **Theme stays plain** for packaging; it can be switched any time in Settings → Appearance without reinstalling | Your call, deferred. |
 | D-030 | 2026-11-28 | Fonts bundled offline: Mukta and Baloo 2 (Ek Type), Poppins (Indian Type Foundry), Yatra One | Indian type foundries suit the requested direction. |

@@ -22,7 +22,76 @@ Every phase follows this cycle: **inspect → plan → ask → recommend → sho
 
 ---
 
-## Phase 10 — Customisation, alerts and exports (✅ delivered 2026-11-28 — awaiting your review; decisions D-110…D-118)
+## Phase 11 — Final QA, packaging and handover (decisions D-119…D-126; awaiting go-ahead)
+
+**Goal:** turn the project into a normal Windows program you install and open from the Start menu. It should work with no Node, no terminal and no internet, and come tested and documented.
+
+**Where things stand:** the desktop window works, but it starts the server from the source code with the Node installed on this PC (`node --import tsx src/main.ts`). An installer built today would not run on its own.
+
+### Scope
+
+1. **Packaging the server:**
+   - Bundle the server into one JavaScript file (esbuild), plus Prisma's engine-free client and the pg driver.
+   - Ship it with a pinned `node.exe` and the embedded PostgreSQL 18 binaries as Tauri resources.
+   - The Rust shell starts the bundled `node.exe` in the installed app and keeps today's `tsx` path for `npm run dev`.
+2. **Installer:**
+   - A Tauri NSIS installer (`.exe`) with Start-menu and optional desktop shortcuts and an uninstaller.
+   - Version 1.0.0. The app shows its version in Settings → About.
+3. **Data safety on install, upgrade and uninstall:**
+   - Data stays in `%APPDATA%\UPSC-CSE-2027` and backups in `Documents\UPSC-Backups`.
+   - Installing a newer version keeps your data. The app's migration runner takes a backup before any schema change.
+   - Uninstalling never deletes your data unless you ask for it.
+4. **End-to-end tests:** scripted walkthroughs of the main workflows against the sandbox, one per module, with readable results. Each walkthrough clicks through the real UI and checks the database:
+   - syllabus → tick a checklist → completion
+   - timer → session → hours
+   - plan → carry forward
+   - revision due → record → next date
+   - MCQ set → accuracy and negative marking
+   - Mains answer → normalised score
+   - interview mock
+   - readiness explanation
+   - explorer view, bulk action and export
+   - backup → restore
+5. **Calculation and data-integrity audit:**
+   - Check the spec's edge-case list (§26) against the existing 263 tests and fill any gaps: empty database, missing weights, shared topics, deleted and reorganised nodes, skipped MCQs, carried-forward tasks, insufficient data.
+   - Add a database integrity check (orphan rows, broken links, checksums) that you can run from Settings → Data.
+6. **Offline check:** run the installed app with the network adapter disabled (Windows "airplane mode") and confirm that every module, export and backup works. Also confirm the app makes no outbound connections: the content-security policy blocks them, and I'll check the Windows connection list.
+7. **Performance check:** fill a sandbox with roughly two years of heavy use and measure start-up, page loads, explorer sorting and filtering, chart loading, export and backup times against stated targets. Fix anything that misses.
+8. **Error handling:** go through failure cases and make sure each one shows a clear, recoverable message:
+   - database won't start
+   - port in use
+   - backup folder missing or read-only
+   - damaged backup file
+   - disk full while exporting
+   - sidecar crash
+   - a second instance opened
+9. **Things only the packaged app can show** (left from Phase 10): Windows notifications, the native Save dialog, printing to PDF, and dragging dashboard cards and columns to reorder them.
+10. **Documentation:**
+    - `docs/INSTALL.md` (install, update, uninstall, where data lives)
+    - `docs/BACKUP_RESTORE.md`
+    - `docs/USER_GUIDE.md` (a short how-to per module), with an in-app Help page that shows the same guide
+    - `docs/DEVELOPER.md` (run, build, package, test, add a migration)
+    - A final known-limitations list
+11. **Handover review:** go through the Definition of Done (§27) one item at a time, with evidence for each.
+
+### Not in scope (unless you ask)
+
+- Automatic updates. A new version is installed by running the new installer over the old one.
+- Code signing. Windows SmartScreen will warn once that the publisher is unknown.
+- Mac and Linux builds.
+- Choosing the visual theme. That stays your call: plain is active, and three previews are ready.
+
+### Risks
+
+- **Download size:** about 150–200 MB installed, mostly PostgreSQL and Node.
+- **Antivirus:** some antivirus tools are suspicious of unsigned installers that start a local server.
+- **Machine resources:** packaging (a Rust release build) needs a few GB of disk and time on this 8 GB PC.
+
+### Phase 11 decisions
+
+All answered with the recommended options: D-119 (bundled Node), D-120 (per-user installer), D-121 (uninstall keeps data), D-122 (update by re-running the installer), D-123 (Playwright on the sandbox), D-124 (two heavy years of test data), D-125 (in-app Help + Markdown), D-126 (theme stays plain).
+
+## Phase 10 — Customisation, alerts and exports (✅ approved 2026-11-28; decisions D-110…D-118)
 
 ### Objective
 
