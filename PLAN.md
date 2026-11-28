@@ -22,7 +22,64 @@ Every phase follows this cycle: **inspect → plan → ask → recommend → sho
 
 ---
 
-## Phase 7 — Mains answer writing and History Optional (✅ delivered 2026-11-28 — awaiting your review; decisions D-083…D-092)
+## Phase 8 — Interview preparation (decisions D-093…D-100; awaiting go-ahead)
+
+### Objective
+
+Prepare for the personality test from your own DAF outward: every DAF entry, the questions it can lead to, your notes on issues, your home state and district, and mock interviews evaluated over time. Everything stays on this computer, and the app never writes answers or feedback for you.
+
+### Scope
+
+1. **DAF tracker** (Interview → DAF)
+   - Entries grouped by section (D-093): personal background, education, home state, district, work experience, hobbies and interests, achievements, extra-curricular activities, service preferences, optional subject, and others you add.
+   - Each entry has its details, a preparation status (not started / in progress / ready, which you set yourself, D-097) and its linked questions, with a count of how many of them are ready.
+   - Entries can be marked **private**: they are blurred on screen until you click to reveal them, and will be left out of exports (Phase 10). Backups still include them (D-094).
+2. **Question bank** (Interview → Questions)
+   - Each question has a category (DAF entry, current affairs, state / district, opinion / situational, subject knowledge, personal), your prepared points, status (draft / ready) and links to a DAF entry or note.
+   - Each practice attempt is logged with a 1–5 self-rating and an optional note (D-096). The bank shows when you last practised and how often.
+3. **Notes** (Interview → Notes)
+   - Current affairs issues, state and district research, and topic notes.
+   - Issues use structured fields (D-098): background, different viewpoints, way forward, your balanced view, and sources and date.
+4. **Mock interviews** (Interview → Mock interviews)
+   - Each mock has its date, panel or institute, mode (in person / online / self-recorded), duration, the questions asked (linked to or added to your bank), a recording linked on disk, feedback notes and improvement actions as to-dos that can be sent to Today (D-100).
+   - It is evaluated on the eight dimensions from the spec: knowledge, communication, clarity, confidence, structured responses, balanced opinions, composure and overall. Each is rated 1–5, with optional marks (e.g. 160 / 275) normalised to %. Every rating is labelled with who gave it (D-095).
+   - Progress shows each dimension across mocks, the overall trend, and your strongest and weakest areas.
+5. **Interview overview** (Interview → Overview)
+   - Days to the interview, DAF completion, questions ready, notes, mock trend, open improvement actions, and questions not practised recently.
+   - These are the readiness inputs Phase 9 will combine, each shown with its formula.
+6. **Connections**
+   - A new **Interview prep** activity is added to the timer and Activity log, and a mock's duration is added to study hours automatically, unless you timed it with the timer (D-099).
+   - Improvement actions can be sent to Today. Mocks appear on the Calendar, and the Dashboard's interview card becomes live.
+
+### Data model (migration 0009)
+
+- **DafSection** (presets, editable); **DafEntry**: section, title, details, status, private flag, order.
+- **InterviewQuestion**: category, question, prepared points, status, DAF entry / note links, source (own / mock / coaching).
+- **QuestionPractice**: question, date, self-rating, notes.
+- **InterviewNote**: kind (issue / state / district / topic), title, background, viewpoints, way forward, your view, body, sources, updated date.
+- **MockInterview**: date, panel, mode, minutes, recording path, evaluator, optional marks / max, feedback, linked session, status (scheduled / done).
+- **MockRating** (8 dimensions); **MockQuestion** (mock ↔ question, with how it went); **MockAction** (to-do, done, linked task).
+- Every edit is audited. The DAF stays on this computer. Backups include it like all other data, and backups are ordinary (gzipped, not encrypted) files in your backup folder. Nothing is sent anywhere.
+
+### Calculation rules (`packages/core`, tested)
+
+- DAF completion = entries marked ready ÷ all entries (D-097). No entries → "Insufficient data".
+- Questions ready = ready ÷ all. "Not practised recently" = no practice in the last N days (default 14).
+- Mock dimension average = mean of ratings given. Trend = the last mock compared with the average of the previous three.
+- Marks, when entered, are normalised to % of the maximum (e.g. of 275).
+
+### Tests
+
+- Core: DAF completion with no entries, dimension averages and trend, staleness.
+- Integration: DAF entries and questions, practice history, a mock with ratings, questions and actions, a scheduled mock becoming done, time counted once in hours, the overview figures, and a drill-down from each figure to its records.
+
+### Exit criterion
+
+Interview preparation and mock history are persistent and reportable.
+
+---
+
+## Phase 7 — Mains answer writing and History Optional (✅ approved 2026-11-28; decisions D-083…D-092)
 
 ### Objective
 

@@ -12,8 +12,8 @@ _Last updated: 2026-11-28_
 | 4 — Timer, activity log, planner, calendar | ✅ Approved 2026-11-28 |
 | 5 — Revision & retention | ✅ Approved 2026-11-28 |
 | 6 — Prelims practice & tests | ✅ Approved 2026-11-28 |
-| 7 — Mains & History Optional | **Delivered — awaiting your review and approval** |
-| 8 — Interview preparation | Next (plan to be presented) |
+| 7 — Mains & History Optional | ✅ Approved 2026-11-28 |
+| 8 — Interview preparation | Planned (D-093…D-100) — awaiting go-ahead |
 | 9–11 | Not started |
 
 ## Phase 7 checklist

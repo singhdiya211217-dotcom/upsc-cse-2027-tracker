@@ -95,4 +95,12 @@ Approved decisions are not re-asked. To change one, add a new entry that superse
 | D-090 | 2026-11-28 | Questions carry a **directive word** (presets: Discuss, Critically examine, Analyse, Comment, Elucidate, Evaluate, Examine, Explain, Illustrate, Justify; extendable) and a **word limit** (150 / 250 / custom) |  |
 | D-091 | 2026-11-28 | Recording an answer on a topic **offers** to tick "Write a Mains answer"; nothing is ticked automatically | Same rule as D-053. |
 | D-092 | 2026-11-28 | Saving an answer replaces only the fields you send; a field left out keeps its value (evaluations and actions too) | Found in testing: omitted fields were being cleared. |
+| D-093 | 2026-11-28 | DAF sections preset: Personal background, Education, Home state, District, Work experience, Hobbies & interests, Achievements, Extra-curricular, Service preferences, Optional subject, Other (editable) |  |
+| D-094 | 2026-11-28 | DAF entries can be marked **private**: blurred on screen until revealed and excluded from Phase 10 exports; still in backups (plain gzipped files on this computer) | Backups are not encrypted. |
+| D-095 | 2026-11-28 | Mocks are rated **1–5** on the eight dimensions with optional **marks** (normalised to %), each labelled with who rated it | Consistent with D-083. |
+| D-096 | 2026-11-28 | Each question practice attempt is logged with a **1–5 self-rating** and optional note |  |
+| D-097 | 2026-11-28 | A DAF entry counts as prepared only when **you mark it ready** | Its ready-question count is shown to help. |
+| D-098 | 2026-11-28 | Current-affairs issue notes use **structured fields**: background, viewpoints, way forward, your balanced view, sources and date |  |
+| D-099 | 2026-11-28 | New **Interview prep** activity type; a mock's duration is added to study hours automatically unless timed with the timer | Counted once. |
+| D-100 | 2026-11-28 | Mock improvement actions are **to-dos** that can be **sent to Today** | Same as D-086. |
 | D-030 | 2026-11-28 | Fonts bundled offline: Mukta and Baloo 2 (Ek Type), Poppins (Indian Type Foundry), Yatra One | Indian type foundries suit the requested direction. |
