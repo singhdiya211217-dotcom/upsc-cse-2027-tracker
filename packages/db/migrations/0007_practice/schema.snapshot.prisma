@@ -1,0 +1,1023 @@
+// UPSC CSE 2027 Tracker — schema v1 (Phase 1 foundation)
+// Later phases add their tables through new migrations (see scripts/new-migration.ts).
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated"
+  moduleFormat = "esm"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ───────────────────────── Profile & settings ─────────────────────────
+
+model Profile {
+  id                          String   @id @default(uuid()) @db.Uuid
+  displayName                 String?
+  timezone                    String   @default("Asia/Kolkata")
+  dailyTargetMinutes          Int      @default(480)
+  /// null = derived from daily target × study days
+  weeklyTargetMinutesOverride Int?
+  /// ISO weekdays (1=Mon … 7=Sun) that are fixed rest days; empty = none
+  fixedRestDays               Int[]    @default([])
+  backupDirectory             String?
+  activeThemeId               String?
+  /// Default institute for coaching-type resources (D-052)
+  coachingInstitute           String?
+  /// A study day needs at least this many active minutes (D-061)
+  streakMinutes               Int      @default(60)
+  /// Sessions longer than this must be confirmed before saving (D-059)
+  longSessionMinutes          Int      @default(180)
+  /// Overdue days before a revision is marked missed; null = never automatic (D-069)
+  revisionGraceDays           Int?     @default(3)
+  /// Below this score (0–100) a result is poor (D-070)
+  poorScoreThreshold          Int      @default(60)
+  /// This many poor results in a row = repeatedly weak (D-070)
+  weakStreak                  Int      @default(2)
+  /// MCQ weak topic: accuracy below this % … (D-078)
+  mcqWeakThreshold            Int      @default(50)
+  /// … with at least this many attempted questions
+  mcqWeakMinAttempts          Int      @default(10)
+  createdAt                   DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt                   DateTime @updatedAt @db.Timestamptz(3)
+}
+
+/// Generic key/value settings for things that do not deserve a column yet.
+model AppSetting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+}
+
+// ───────────────────────── Exam structure ─────────────────────────
+
+model ExamCycle {
+  id        String      @id @default(uuid()) @db.Uuid
+  name      String      @unique
+  isActive  Boolean     @default(false)
+  notes     String?
+  stages    ExamStage[]
+  createdAt DateTime    @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime    @updatedAt @db.Timestamptz(3)
+}
+
+enum StageKind {
+  PRELIMS
+  MAINS
+  INTERVIEW
+}
+
+model ExamStage {
+  id        String    @id @default(uuid()) @db.Uuid
+  cycleId   String    @db.Uuid
+  cycle     ExamCycle @relation(fields: [cycleId], references: [id], onDelete: Cascade)
+  kind      StageKind
+  /// Calendar dates only (no time-of-day), interpreted in the profile timezone.
+  startDate DateTime? @db.Date
+  endDate   DateTime? @db.Date
+  papers    Paper[]
+  createdAt DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime  @updatedAt @db.Timestamptz(3)
+
+  @@unique([cycleId, kind])
+}
+
+model Paper {
+  id          String           @id @default(uuid()) @db.Uuid
+  stageId     String           @db.Uuid
+  stage       ExamStage        @relation(fields: [stageId], references: [id], onDelete: Cascade)
+  /// Stable code, e.g. PRE_GS1, PRE_CSAT, MAINS_ESSAY, MAINS_GS1 … MAINS_OPT2
+  code        String
+  name        String
+  maxMarks    Int?
+  isQualifying Boolean         @default(false)
+  sortOrder   Int              @default(0)
+  isSystem    Boolean          @default(false)
+  stageLinks  TopicStageLink[]
+  subjectLinks SubjectPaperLink[]
+  sessions     StudySession[]
+  weeklyTargets WeeklyTarget[]
+  practiceSets PracticeSet[]
+  questions    Question[]
+  createdAt   DateTime         @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime         @updatedAt @db.Timestamptz(3)
+
+  @@unique([stageId, code])
+}
+
+// ───────────────────────── Syllabus ─────────────────────────
+
+model Subject {
+  id          String         @id @default(uuid()) @db.Uuid
+  /// Stable key used by seeds and imports, e.g. "history", "history-optional"
+  key         String         @unique
+  name        String
+  isOptional  Boolean        @default(false)
+  sortOrder   Int            @default(0)
+  isSystem    Boolean        @default(false)
+  deletedAt   DateTime?      @db.Timestamptz(3)
+  nodes       SyllabusNode[]
+  /// Coverage weight among subjects; null = default (number of leaf topics, D-046)
+  weight      Decimal?       @db.Decimal(12, 4)
+  paperLinks  SubjectPaperLink[]
+  resources   ResourceSubject[]
+  sessions    StudySession[]
+  tasks       StudyTask[]
+  weeklyTargets WeeklyTarget[]
+  practiceTallies PracticeTally[]
+  questions       Question[]
+  /// Revision interval set for this subject; null = the default set
+  intervalSetId String?        @db.Uuid
+  intervalSet   IntervalSet?   @relation(fields: [intervalSetId], references: [id], onDelete: SetNull)
+  createdAt   DateTime       @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime       @updatedAt @db.Timestamptz(3)
+}
+
+enum NodeKind {
+  CHAPTER
+  TOPIC
+  SUBTOPIC
+  GROUP
+}
+
+enum SourceKind {
+  COMPILATION
+  HISTORY_OPTIONAL
+  OFFICIAL
+  USER
+}
+
+enum ReviewStatus {
+  PENDING
+  APPROVED
+  FLAGGED
+}
+
+enum Priority {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+model SyllabusNode {
+  id             String               @id @default(uuid()) @db.Uuid
+  subjectId      String               @db.Uuid
+  subject        Subject              @relation(fields: [subjectId], references: [id], onDelete: Restrict)
+  parentId       String?              @db.Uuid
+  parent         SyllabusNode?        @relation("NodeTree", fields: [parentId], references: [id], onDelete: Restrict)
+  children       SyllabusNode[]       @relation("NodeTree")
+  kind           NodeKind
+  title          String
+  /// Wording exactly as printed in the source (kept when the title is corrected)
+  originalTitle  String?
+  description    String?
+  notes          String?
+  priority       Priority?
+  /// 1 (easy) … 5 (hard)
+  difficulty     Int?
+  sortOrder      Int                  @default(0)
+  sourceKind     SourceKind
+  sourceFile     String?
+  sourcePage     Int?
+  /// e.g. "Paper II · Unit 9 · original line"
+  sourceRef      String?
+  /// The raw source line(s) this node came from (import traceability)
+  sourceText     String?
+  /// Coverage weight among siblings; null = default (number of leaf topics under it, D-046)
+  weight         Decimal?             @db.Decimal(12, 4)
+  /// Import item this node was created from, if any
+  importItem     ImportItem?
+  resourceLinks  ResourceTopicLink[]
+  sessions       StudySession[]
+  tasks          StudyTask[]
+  revisionTrack  RevisionTrack?
+  retentionChecks RetentionCheck[]
+  practiceTallies PracticeTally[]
+  questions       Question[]
+  reviewStatus   ReviewStatus         @default(APPROVED)
+  deletedAt      DateTime?            @db.Timestamptz(3)
+  stageLinks     TopicStageLink[]
+  checklistItems TopicChecklistItem[]
+  progress       TopicProgress?
+  equivalences   NodeEquivalence[]
+  createdAt      DateTime             @default(now()) @db.Timestamptz(3)
+  updatedAt      DateTime             @updatedAt @db.Timestamptz(3)
+
+  @@index([subjectId, parentId, sortOrder])
+  @@index([parentId])
+}
+
+/// One topic, many papers: progress lives on the node, never duplicated per stage.
+model TopicStageLink {
+  id             String               @id @default(uuid()) @db.Uuid
+  nodeId         String               @db.Uuid
+  node           SyllabusNode         @relation(fields: [nodeId], references: [id], onDelete: Cascade)
+  paperId        String               @db.Uuid
+  paper          Paper                @relation(fields: [paperId], references: [id], onDelete: Restrict)
+  /// true = this node opts OUT of a paper it would otherwise inherit (D-043)
+  excluded       Boolean              @default(false)
+  /// Optional per-paper weight (reserved for paper-specific coverage weighting)
+  weight         Decimal?             @db.Decimal(12, 4)
+  notes          String?
+  createdAt      DateTime             @default(now()) @db.Timestamptz(3)
+  updatedAt      DateTime             @updatedAt @db.Timestamptz(3)
+
+  @@unique([nodeId, paperId])
+  @@index([paperId])
+}
+
+/// Papers a whole subject maps to by default; nodes inherit them (D-043).
+model SubjectPaperLink {
+  id        String   @id @default(uuid()) @db.Uuid
+  subjectId String   @db.Uuid
+  subject   Subject  @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  paperId   String   @db.Uuid
+  paper     Paper    @relation(fields: [paperId], references: [id], onDelete: Restrict)
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  @@unique([subjectId, paperId])
+}
+
+/// User-made links between equivalent topics (e.g. GS History ↔ History Optional).
+/// All nodes sharing a groupId count once in overall coverage.
+model NodeEquivalence {
+  id        String       @id @default(uuid()) @db.Uuid
+  groupId   String       @db.Uuid
+  nodeId    String       @unique @db.Uuid
+  node      SyllabusNode @relation(fields: [nodeId], references: [id], onDelete: Cascade)
+  createdAt DateTime     @default(now()) @db.Timestamptz(3)
+
+  @@index([groupId])
+}
+
+enum WeightScope {
+  SUBJECT
+  NODE
+  READINESS_COMPONENT
+}
+
+model WeightConfig {
+  id        String      @id @default(uuid()) @db.Uuid
+  scope     WeightScope
+  /// Subject id, node id, or a readiness component key
+  targetKey String
+  weight    Decimal     @db.Decimal(9, 4)
+  isDefault Boolean     @default(false)
+  createdAt DateTime    @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime    @updatedAt @db.Timestamptz(3)
+
+  @@unique([scope, targetKey])
+}
+
+model ChecklistTemplate {
+  id        String                  @id @default(uuid()) @db.Uuid
+  name      String                  @unique
+  isDefault Boolean                 @default(false)
+  isSystem  Boolean                 @default(false)
+  items     ChecklistTemplateItem[]
+  createdAt DateTime                @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime                @updatedAt @db.Timestamptz(3)
+}
+
+/// Which topics a checklist item applies to (D-045)
+enum ChecklistScope {
+  ALL
+  PRELIMS
+  MAINS
+}
+
+model ChecklistTemplateItem {
+  id         String               @id @default(uuid()) @db.Uuid
+  templateId String               @db.Uuid
+  template   ChecklistTemplate    @relation(fields: [templateId], references: [id], onDelete: Cascade)
+  label      String
+  mandatory  Boolean              @default(false)
+  appliesTo  ChecklistScope       @default(ALL)
+  sortOrder  Int                  @default(0)
+  /// Soft-retired: hidden from topics, ticks kept for history
+  retiredAt  DateTime?            @db.Timestamptz(3)
+  topicItems TopicChecklistItem[]
+
+  @@unique([templateId, label])
+}
+
+/// Per-topic checklist state. Rows exist only when you tick, hide or add an
+/// item; otherwise the template applies untouched (no 25k pre-created rows).
+model TopicChecklistItem {
+  id             String                 @id @default(uuid()) @db.Uuid
+  nodeId         String                 @db.Uuid
+  node           SyllabusNode           @relation(fields: [nodeId], references: [id], onDelete: Cascade)
+  /// null = an item you added to this topic only
+  templateItemId String?                @db.Uuid
+  templateItem   ChecklistTemplateItem? @relation(fields: [templateItemId], references: [id], onDelete: SetNull)
+  label          String
+  mandatory      Boolean                @default(false)
+  appliesTo      ChecklistScope         @default(ALL)
+  /// true = this template item is switched off for this topic
+  hidden         Boolean                @default(false)
+  sortOrder      Int                    @default(0)
+  doneAt         DateTime?              @db.Timestamptz(3)
+  createdAt      DateTime               @default(now()) @db.Timestamptz(3)
+  updatedAt      DateTime               @updatedAt @db.Timestamptz(3)
+
+  @@unique([nodeId, templateItemId])
+  @@index([nodeId])
+}
+
+/// Set by you on top of the checklist-derived status (Not started / In progress / Completed).
+enum ManualStatus {
+  NEEDS_REVISION
+  WEAK
+  ON_HOLD
+}
+
+model TopicProgress {
+  id               String        @id @default(uuid()) @db.Uuid
+  nodeId           String        @unique @db.Uuid
+  node             SyllabusNode  @relation(fields: [nodeId], references: [id], onDelete: Cascade)
+  manualStatus     ManualStatus?
+  /// When set, overrides checklist-derived completion. Every change is audited.
+  manualComplete   Boolean?
+  overrideReason   String?
+  firstStudiedAt   DateTime?    @db.Timestamptz(3)
+  createdAt        DateTime     @default(now()) @db.Timestamptz(3)
+  updatedAt        DateTime     @updatedAt @db.Timestamptz(3)
+}
+
+// ───────────────────────── Syllabus import (Phase 2A) ─────────────────────────
+
+/// One per source document. Re-loading a newer import file updates items in place.
+model ImportBatch {
+  id            String       @id @default(uuid()) @db.Uuid
+  source        SourceKind   @unique
+  sourceFile    String
+  parserVersion String
+  /// SHA-256 of the import file last loaded
+  fileChecksum  String
+  stats         Json
+  loadedAt      DateTime     @db.Timestamptz(3)
+  finalizedAt   DateTime?    @db.Timestamptz(3)
+  items         ImportItem[]
+  createdAt     DateTime     @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime     @updatedAt @db.Timestamptz(3)
+}
+
+enum ImportDecision {
+  PENDING
+  APPROVED
+  FLAGGED
+  REJECTED
+}
+
+/// A proposed syllabus row awaiting review. The parser's proposal and your
+/// decisions are stored side by side, so re-parsing never overwrites decisions.
+model ImportItem {
+  id              String         @id @default(uuid()) @db.Uuid
+  batchId         String         @db.Uuid
+  batch           ImportBatch    @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  /// Stable parser key (same source position → same key)
+  key             String
+  subjectKey      String
+  parentKey       String?
+  kind            NodeKind
+  proposedTitle   String
+  originalTitle   String?
+  sourceFile      String
+  sourcePage      Int?
+  sourceRef       String
+  rawText         String
+  sortOrder       Float
+  /// Parser flags: [{ code, detail }]
+  flags           Json
+  decision        ImportDecision @default(PENDING)
+  editedTitle     String?
+  editedParentKey String?
+  /// Set when this row was merged into another row (it is then hidden)
+  mergedIntoKey   String?
+  /// Created by you with "Split"
+  isUserCreated   Boolean        @default(false)
+  splitFromKey    String?
+  rejectReason    String?
+  note            String?
+  /// The latest import file no longer contains this row
+  staleSince      DateTime?      @db.Timestamptz(3)
+  decidedAt       DateTime?      @db.Timestamptz(3)
+  nodeId          String?        @unique @db.Uuid
+  node            SyllabusNode?  @relation(fields: [nodeId], references: [id], onDelete: SetNull)
+  createdAt       DateTime       @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime       @updatedAt @db.Timestamptz(3)
+
+  @@unique([batchId, key])
+  @@index([batchId, parentKey])
+  @@index([batchId, decision])
+}
+
+// ───────────────────────── Resources (Phase 3) ─────────────────────────
+
+enum ResourceType {
+  STANDARD_BOOK
+  PDF
+  COACHING_NOTES
+  NEWSPAPER
+  MAGAZINE
+  MCQ_MATERIAL
+  MAINS_MATERIAL
+  REVISION_MATERIAL
+  MOCK_TESTS
+  FLASHCARDS
+  SELF_NOTES
+  VIDEO_LECTURES
+}
+
+enum ResourceStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  COMPLETED
+  PAUSED
+  DROPPED
+}
+
+enum ResourceUnitKind {
+  CHAPTER
+  SECTION
+  LECTURE
+  ISSUE
+}
+
+enum PrimaryUnit {
+  CHAPTER
+  SECTION
+  PAGE
+  LECTURE
+  ISSUE
+}
+
+model Resource {
+  id            String              @id @default(uuid()) @db.Uuid
+  type          ResourceType
+  name          String
+  author        String?
+  publisher     String?
+  institute     String?
+  edition       String?
+  status        ResourceStatus      @default(NOT_STARTED)
+  primaryUnit   PrimaryUnit         @default(CHAPTER)
+  totalPages    Int?
+  /// Location of the file on this computer (DECISIONS D-051); never copied
+  filePath      String?
+  url           String?
+  startedOn     DateTime?           @db.Date
+  completedOn   DateTime?           @db.Date
+  notes         String?
+  deletedAt     DateTime?           @db.Timestamptz(3)
+  subjects      ResourceSubject[]
+  units         ResourceUnit[]
+  pageRanges    ResourcePageRange[]
+  topicLinks    ResourceTopicLink[]
+  sessions      StudySession[]
+  tasks         StudyTask[]
+  createdAt     DateTime            @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime            @updatedAt @db.Timestamptz(3)
+
+  @@index([type])
+}
+
+model ResourceSubject {
+  resourceId String   @db.Uuid
+  resource   Resource @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+  subjectId  String   @db.Uuid
+  subject    Subject  @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+
+  @@id([resourceId, subjectId])
+}
+
+/// Chapter → Section tree, or a flat list of lectures / issues.
+model ResourceUnit {
+  id          String              @id @default(uuid()) @db.Uuid
+  resourceId  String              @db.Uuid
+  resource    Resource            @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+  parentId    String?             @db.Uuid
+  parent      ResourceUnit?       @relation("UnitTree", fields: [parentId], references: [id], onDelete: Cascade)
+  children    ResourceUnit[]      @relation("UnitTree")
+  kind        ResourceUnitKind
+  title       String
+  pageStart   Int?
+  pageEnd     Int?
+  durationMin Int?
+  issueDate   DateTime?           @db.Date
+  doneAt      DateTime?           @db.Timestamptz(3)
+  sortOrder   Int                 @default(0)
+  notes       String?
+  pageRanges  ResourcePageRange[]
+  topicLinks  ResourceTopicLink[]
+  sessions    StudySession[]
+  tasks       StudyTask[]
+  createdAt   DateTime            @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime            @updatedAt @db.Timestamptz(3)
+
+  @@index([resourceId, parentId, sortOrder])
+}
+
+/// Pages read, as inclusive ranges. Overlaps are counted once.
+model ResourcePageRange {
+  id         String        @id @default(uuid()) @db.Uuid
+  resourceId String        @db.Uuid
+  resource   Resource      @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+  fromPage   Int
+  toPage     Int
+  readOn     DateTime      @db.Date
+  /// Set when the range was logged by ticking a chapter/section with known pages
+  unitId     String?       @db.Uuid
+  unit       ResourceUnit? @relation(fields: [unitId], references: [id], onDelete: Cascade)
+  createdAt  DateTime      @default(now()) @db.Timestamptz(3)
+
+  @@index([resourceId])
+}
+
+/// A resource (or one of its units) covers a syllabus node and everything under it.
+model ResourceTopicLink {
+  id         String        @id @default(uuid()) @db.Uuid
+  resourceId String        @db.Uuid
+  resource   Resource      @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+  unitId     String?       @db.Uuid
+  unit       ResourceUnit? @relation(fields: [unitId], references: [id], onDelete: Cascade)
+  nodeId     String        @db.Uuid
+  node       SyllabusNode  @relation(fields: [nodeId], references: [id], onDelete: Cascade)
+  createdAt  DateTime      @default(now()) @db.Timestamptz(3)
+
+  @@unique([resourceId, unitId, nodeId])
+  @@index([nodeId])
+}
+
+// ───────────────────────── Study time & planning (Phase 4) ─────────────────────────
+
+enum ActivityType {
+  READING
+  NOTE_MAKING
+  VIDEO_LECTURE
+  MCQ_PRACTICE
+  ANSWER_WRITING
+  REVISION
+  MOCK_TEST
+  CURRENT_AFFAIRS
+  FLASHCARDS
+  OTHER
+}
+
+enum SessionSource {
+  TIMER
+  MANUAL
+}
+
+enum SessionState {
+  RUNNING
+  PAUSED
+  STOPPED
+}
+
+/// One study session. Editing changes this record (audited) — never a copy.
+model StudySession {
+  id              String         @id @default(uuid()) @db.Uuid
+  source          SessionSource
+  state           SessionState   @default(STOPPED)
+  activityType    ActivityType   @default(READING)
+  startedAt       DateTime       @db.Timestamptz(3)
+  endedAt         DateTime?      @db.Timestamptz(3)
+  /// Stored when stopped; while running it is computed from segments
+  activeSeconds   Int            @default(0)
+  /// Manual entry with a duration but no clock times (shown separately in the timeline)
+  untimed         Boolean        @default(false)
+  /// The app was closed or restarted while this timer was running (D-059)
+  crossedAppClose Boolean        @default(false)
+  subjectId       String?        @db.Uuid
+  subject         Subject?       @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  paperId         String?        @db.Uuid
+  paper           Paper?         @relation(fields: [paperId], references: [id], onDelete: SetNull)
+  nodeId          String?        @db.Uuid
+  node            SyllabusNode?  @relation(fields: [nodeId], references: [id], onDelete: SetNull)
+  resourceId      String?        @db.Uuid
+  resource        Resource?      @relation(fields: [resourceId], references: [id], onDelete: SetNull)
+  unitId          String?        @db.Uuid
+  unit            ResourceUnit?  @relation(fields: [unitId], references: [id], onDelete: SetNull)
+  taskId          String?        @db.Uuid
+  task            StudyTask?     @relation(fields: [taskId], references: [id], onDelete: SetNull)
+  /// The revision this time was spent on (Phase 5)
+  revisionId      String?        @db.Uuid
+  revision        Revision?      @relation(fields: [revisionId], references: [id], onDelete: SetNull)
+  /// The practice set this session was created for (D-079)
+  practiceSet     PracticeSet?
+  description     String?
+  notes           String?
+  segments        StudySegment[]
+  createdAt       DateTime       @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime       @updatedAt @db.Timestamptz(3)
+
+  @@index([startedAt])
+  @@index([state])
+  @@index([taskId])
+  @@index([revisionId])
+}
+
+/// One stretch of active time. Pauses are the gaps between segments.
+model StudySegment {
+  id        String       @id @default(uuid()) @db.Uuid
+  sessionId String       @db.Uuid
+  session   StudySession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  startedAt DateTime     @db.Timestamptz(3)
+  endedAt   DateTime?    @db.Timestamptz(3)
+
+  @@index([sessionId])
+}
+
+/// Monday–Sunday plan. Locked after the week ends so history never changes (D-060).
+model WeeklyPlan {
+  id            String         @id @default(uuid()) @db.Uuid
+  weekStart     DateTime       @unique @db.Date
+  targetMinutes Int
+  taskTarget    Int?
+  notes         String?
+  targets       WeeklyTarget[]
+  createdAt     DateTime       @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime       @updatedAt @db.Timestamptz(3)
+}
+
+model WeeklyTarget {
+  id         String     @id @default(uuid()) @db.Uuid
+  planId     String     @db.Uuid
+  plan       WeeklyPlan @relation(fields: [planId], references: [id], onDelete: Cascade)
+  subjectId  String?    @db.Uuid
+  subject    Subject?   @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  paperId    String?    @db.Uuid
+  paper      Paper?     @relation(fields: [paperId], references: [id], onDelete: Cascade)
+  minutes    Int
+  priority   Int        @default(0)
+
+  @@index([planId])
+}
+
+model DailyPlan {
+  id            String   @id @default(uuid()) @db.Uuid
+  date          DateTime @unique @db.Date
+  targetMinutes Int?
+  isRestDay     Boolean  @default(false)
+  notes         String?
+  createdAt     DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime @updatedAt @db.Timestamptz(3)
+}
+
+enum TaskStatus {
+  PLANNED
+  DONE
+  SKIPPED
+}
+
+/// A planned task. originalDate never changes once its week has started, so
+/// weekly history stays correct after carry-forward (D-062).
+model StudyTask {
+  id           String         @id @default(uuid()) @db.Uuid
+  title        String
+  plannedDate  DateTime       @db.Date
+  originalDate DateTime       @db.Date
+  /// "HH:MM" local time slot (optional)
+  timeSlot     String?
+  estimateMin  Int?
+  fixed        Boolean        @default(false)
+  priority     Priority?
+  status       TaskStatus     @default(PLANNED)
+  completedAt  DateTime?      @db.Timestamptz(3)
+  carryCount   Int            @default(0)
+  activityType ActivityType?
+  subjectId    String?        @db.Uuid
+  subject      Subject?       @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  nodeId       String?        @db.Uuid
+  node         SyllabusNode?  @relation(fields: [nodeId], references: [id], onDelete: SetNull)
+  resourceId   String?        @db.Uuid
+  resource     Resource?      @relation(fields: [resourceId], references: [id], onDelete: SetNull)
+  unitId       String?        @db.Uuid
+  unit         ResourceUnit?  @relation(fields: [unitId], references: [id], onDelete: SetNull)
+  notes        String?
+  sortOrder    Int            @default(0)
+  sessions     StudySession[]
+  createdAt    DateTime       @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime       @updatedAt @db.Timestamptz(3)
+
+  @@index([plannedDate])
+  @@index([originalDate])
+}
+
+// ───────────────────────── Revision & retention (Phase 5) ─────────────────────────
+
+/// Named revision intervals in days (D-064). After the last step the last gap repeats.
+model IntervalSet {
+  id        String          @id @default(uuid()) @db.Uuid
+  name      String          @unique
+  steps     Int[]
+  isDefault Boolean         @default(false)
+  subjects  Subject[]
+  tracks    RevisionTrack[]
+  createdAt DateTime        @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime        @updatedAt @db.Timestamptz(3)
+}
+
+enum TrackState {
+  ACTIVE
+  PAUSED
+  STOPPED
+}
+
+/// Revision schedule for one syllabus node (leaf or parent, D-071).
+model RevisionTrack {
+  id             String        @id @default(uuid()) @db.Uuid
+  nodeId         String        @unique @db.Uuid
+  node           SyllabusNode  @relation(fields: [nodeId], references: [id], onDelete: Cascade)
+  /// null = the subject's set, else the default set
+  intervalSetId  String?       @db.Uuid
+  intervalSet    IntervalSet?  @relation(fields: [intervalSetId], references: [id], onDelete: SetNull)
+  firstStudyDate DateTime      @db.Date
+  state          TrackState    @default(ACTIVE)
+  notes          String?
+  revisions      Revision[]
+  createdAt      DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt      DateTime      @updatedAt @db.Timestamptz(3)
+}
+
+enum RevisionStatus {
+  SCHEDULED
+  DONE
+  MISSED
+  SKIPPED
+}
+
+/// One revision. Never overwritten: a miss or a reschedule keeps this record (D-069).
+model Revision {
+  id                   String           @id @default(uuid()) @db.Uuid
+  trackId              String           @db.Uuid
+  track                RevisionTrack    @relation(fields: [trackId], references: [id], onDelete: Cascade)
+  /// Revision number (1, 2, 3 …)
+  seq                  Int
+  /// Index into the interval steps this revision belongs to
+  stepIndex            Int
+  scheduledFor         DateTime         @db.Date
+  originalScheduledFor DateTime         @db.Date
+  status               RevisionStatus   @default(SCHEDULED)
+  /// Created by the app (e.g. after a miss) and waiting for your OK
+  proposed             Boolean          @default(false)
+  /// Why this date was chosen
+  reason               String?
+  completedAt          DateTime?        @db.Timestamptz(3)
+  completedOn          DateTime?        @db.Date
+  /// Performance 0–100
+  score                Float?
+  notes                String?
+  /// The missed revision this one replaces
+  replacesId           String?          @db.Uuid
+  sessions             StudySession[]
+  checks               RetentionCheck[]
+  createdAt            DateTime         @default(now()) @db.Timestamptz(3)
+  updatedAt            DateTime         @updatedAt @db.Timestamptz(3)
+
+  @@index([trackId])
+  @@index([status, scheduledFor])
+}
+
+enum RetentionMethod {
+  RECALL
+  MCQ
+  FLASHCARDS
+  MANUAL
+}
+
+/// One retention assessment, kept for history (§10).
+model RetentionCheck {
+  id         String          @id @default(uuid()) @db.Uuid
+  nodeId     String          @db.Uuid
+  node       SyllabusNode    @relation(fields: [nodeId], references: [id], onDelete: Cascade)
+  revisionId String?         @db.Uuid
+  revision   Revision?       @relation(fields: [revisionId], references: [id], onDelete: SetNull)
+  method     RetentionMethod
+  takenOn    DateTime        @db.Date
+  rating     Int?
+  correct    Int?
+  incorrect  Int?
+  skipped    Int?
+  recalled   Int?
+  reviewed   Int?
+  /// 0–100; null when nothing was attempted
+  score      Float?
+  notes      String?
+  createdAt  DateTime        @default(now()) @db.Timestamptz(3)
+
+  @@index([nodeId, takenOn])
+  @@index([revisionId])
+}
+
+// ───────────────────────── Prelims practice & tests (Phase 6) ─────────────────────────
+
+/// Marks per correct / wrong / unanswered question (D-076). Tests copy these values when scored.
+model MarkingScheme {
+  id                String        @id @default(uuid()) @db.Uuid
+  name              String        @unique
+  plus              Float
+  minus             Float
+  blank             Float         @default(0)
+  questionCount     Int?
+  maxMarks          Float?
+  /// e.g. 33 for CSAT; null = no qualifying mark
+  qualifyingPercent Float?
+  isSystem          Boolean       @default(false)
+  sets              PracticeSet[]
+  createdAt         DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt         DateTime      @updatedAt @db.Timestamptz(3)
+}
+
+enum SetKind {
+  PRACTICE
+  TEST
+}
+
+enum TestType {
+  SECTIONAL
+  FULL_GS1
+  CSAT
+  CUSTOM
+}
+
+enum SetStatus {
+  SCHEDULED
+  DONE
+}
+
+/// Counts per subject/topic, or question by question (D-074)
+enum SetEntry {
+  TALLY
+  QUESTIONS
+}
+
+enum PracticeSource {
+  COACHING
+  PYQ
+  BOOK
+  OTHER
+}
+
+/// One sitting: a practice set or a test.
+model PracticeSet {
+  id                String            @id @default(uuid()) @db.Uuid
+  kind              SetKind
+  testType          TestType?
+  name              String
+  date              DateTime          @db.Date
+  source            PracticeSource
+  /// Institute, book or series name
+  sourceDetail      String?
+  pyqYear           Int?
+  paperId           String?           @db.Uuid
+  paper             Paper?            @relation(fields: [paperId], references: [id], onDelete: SetNull)
+  entry             SetEntry
+  status            SetStatus         @default(DONE)
+  schemeId          String?           @db.Uuid
+  scheme            MarkingScheme?    @relation(fields: [schemeId], references: [id], onDelete: SetNull)
+  /// Scheme values this set was scored with (never changed by later scheme edits)
+  plus              Float?
+  minus             Float?
+  blank             Float?
+  maxMarks          Float?
+  questionCount     Int?
+  qualifyingPercent Float?
+  minutesAllowed    Int?
+  minutesTaken      Int?
+  /// Study session added for this set's time (D-079)
+  sessionId         String?           @unique @db.Uuid
+  session           StudySession?     @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+  notes             String?
+  tallies           PracticeTally[]
+  attempts          QuestionAttempt[]
+  createdAt         DateTime          @default(now()) @db.Timestamptz(3)
+  updatedAt         DateTime          @updatedAt @db.Timestamptz(3)
+
+  @@index([date])
+  @@index([kind, status])
+}
+
+/// Counts for one subject or topic within a set (summary entry).
+model PracticeTally {
+  id        String        @id @default(uuid()) @db.Uuid
+  setId     String        @db.Uuid
+  set       PracticeSet   @relation(fields: [setId], references: [id], onDelete: Cascade)
+  subjectId String?       @db.Uuid
+  subject   Subject?      @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  nodeId    String?       @db.Uuid
+  node      SyllabusNode? @relation(fields: [nodeId], references: [id], onDelete: SetNull)
+  correct   Int
+  incorrect Int
+  skipped   Int
+  sortOrder Int           @default(0)
+
+  @@index([setId])
+  @@index([nodeId])
+}
+
+model QuestionType {
+  id        String     @id @default(uuid()) @db.Uuid
+  name      String     @unique
+  isSystem  Boolean    @default(false)
+  sortOrder Int        @default(0)
+  questions Question[]
+}
+
+enum Difficulty {
+  EASY
+  MEDIUM
+  HARD
+}
+
+/// A question you attempted (your personal bank). Text is optional (D-075).
+model Question {
+  id            String            @id @default(uuid()) @db.Uuid
+  subjectId     String?           @db.Uuid
+  subject       Subject?          @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  paperId       String?           @db.Uuid
+  paper         Paper?            @relation(fields: [paperId], references: [id], onDelete: SetNull)
+  nodeId        String?           @db.Uuid
+  node          SyllabusNode?     @relation(fields: [nodeId], references: [id], onDelete: SetNull)
+  source        PracticeSource
+  sourceDetail  String?
+  pyqYear       Int?
+  /// Question number or reference in the source
+  ref           String?
+  difficulty    Difficulty?
+  typeId        String?           @db.Uuid
+  type          QuestionType?     @relation(fields: [typeId], references: [id], onDelete: SetNull)
+  text          String?
+  /// Option texts, e.g. ["…", "…", "…", "…"]
+  options       Json?
+  /// "A" … "D"; null when not recorded
+  correctOption String?
+  explanation   String?
+  notes         String?
+  attempts      QuestionAttempt[]
+  createdAt     DateTime          @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime          @updatedAt @db.Timestamptz(3)
+
+  @@index([nodeId])
+  @@index([subjectId])
+}
+
+enum AttemptResult {
+  CORRECT
+  INCORRECT
+  SKIPPED
+}
+
+enum MistakeType {
+  DIDNT_KNOW
+  CONCEPT_CONFUSION
+  MISREAD
+  SILLY
+  BAD_ELIMINATION
+}
+
+enum Confidence {
+  SURE
+  FIFTY_FIFTY
+  GUESS
+}
+
+/// One attempt at a question; re-attempts add rows, history is kept.
+model QuestionAttempt {
+  id          String        @id @default(uuid()) @db.Uuid
+  questionId  String        @db.Uuid
+  question    Question      @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  setId       String?       @db.Uuid
+  set         PracticeSet?  @relation(fields: [setId], references: [id], onDelete: Cascade)
+  myAnswer    String?
+  result      AttemptResult
+  attemptedOn DateTime      @db.Date
+  mistake     MistakeType?
+  confidence  Confidence?
+  sortOrder   Int           @default(0)
+  createdAt   DateTime      @default(now()) @db.Timestamptz(3)
+
+  @@index([questionId])
+  @@index([setId])
+  @@index([attemptedOn])
+}
+
+// ───────────────────────── Audit ─────────────────────────
+
+model AuditLog {
+  id         String   @id @default(uuid()) @db.Uuid
+  at         DateTime @default(now()) @db.Timestamptz(3)
+  entityType String
+  entityId   String
+  action     String
+  /// Field-level before/after values. Never contains note or answer text.
+  changes    Json?
+  reason     String?
+
+  @@index([entityType, entityId])
+  @@index([at])
+}

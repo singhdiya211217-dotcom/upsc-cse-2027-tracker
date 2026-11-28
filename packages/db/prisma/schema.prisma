@@ -36,6 +36,10 @@ model Profile {
   poorScoreThreshold          Int      @default(60)
   /// This many poor results in a row = repeatedly weak (D-070)
   weakStreak                  Int      @default(2)
+  /// MCQ weak topic: accuracy below this % … (D-078)
+  mcqWeakThreshold            Int      @default(50)
+  /// … with at least this many attempted questions
+  mcqWeakMinAttempts          Int      @default(10)
   createdAt                   DateTime @default(now()) @db.Timestamptz(3)
   updatedAt                   DateTime @updatedAt @db.Timestamptz(3)
 }
@@ -95,6 +99,8 @@ model Paper {
   subjectLinks SubjectPaperLink[]
   sessions     StudySession[]
   weeklyTargets WeeklyTarget[]
+  practiceSets PracticeSet[]
+  questions    Question[]
   createdAt   DateTime         @default(now()) @db.Timestamptz(3)
   updatedAt   DateTime         @updatedAt @db.Timestamptz(3)
 
@@ -120,6 +126,8 @@ model Subject {
   sessions    StudySession[]
   tasks       StudyTask[]
   weeklyTargets WeeklyTarget[]
+  practiceTallies PracticeTally[]
+  questions       Question[]
   /// Revision interval set for this subject; null = the default set
   intervalSetId String?        @db.Uuid
   intervalSet   IntervalSet?   @relation(fields: [intervalSetId], references: [id], onDelete: SetNull)
@@ -187,6 +195,8 @@ model SyllabusNode {
   tasks          StudyTask[]
   revisionTrack  RevisionTrack?
   retentionChecks RetentionCheck[]
+  practiceTallies PracticeTally[]
+  questions       Question[]
   reviewStatus   ReviewStatus         @default(APPROVED)
   deletedAt      DateTime?            @db.Timestamptz(3)
   stageLinks     TopicStageLink[]
@@ -597,6 +607,8 @@ model StudySession {
   /// The revision this time was spent on (Phase 5)
   revisionId      String?        @db.Uuid
   revision        Revision?      @relation(fields: [revisionId], references: [id], onDelete: SetNull)
+  /// The practice set this session was created for (D-079)
+  practiceSet     PracticeSet?
   description     String?
   notes           String?
   segments        StudySegment[]
@@ -800,6 +812,198 @@ model RetentionCheck {
 
   @@index([nodeId, takenOn])
   @@index([revisionId])
+}
+
+// ───────────────────────── Prelims practice & tests (Phase 6) ─────────────────────────
+
+/// Marks per correct / wrong / unanswered question (D-076). Tests copy these values when scored.
+model MarkingScheme {
+  id                String        @id @default(uuid()) @db.Uuid
+  name              String        @unique
+  plus              Float
+  minus             Float
+  blank             Float         @default(0)
+  questionCount     Int?
+  maxMarks          Float?
+  /// e.g. 33 for CSAT; null = no qualifying mark
+  qualifyingPercent Float?
+  isSystem          Boolean       @default(false)
+  sets              PracticeSet[]
+  createdAt         DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt         DateTime      @updatedAt @db.Timestamptz(3)
+}
+
+enum SetKind {
+  PRACTICE
+  TEST
+}
+
+enum TestType {
+  SECTIONAL
+  FULL_GS1
+  CSAT
+  CUSTOM
+}
+
+enum SetStatus {
+  SCHEDULED
+  DONE
+}
+
+/// Counts per subject/topic, or question by question (D-074)
+enum SetEntry {
+  TALLY
+  QUESTIONS
+}
+
+enum PracticeSource {
+  COACHING
+  PYQ
+  BOOK
+  OTHER
+}
+
+/// One sitting: a practice set or a test.
+model PracticeSet {
+  id                String            @id @default(uuid()) @db.Uuid
+  kind              SetKind
+  testType          TestType?
+  name              String
+  date              DateTime          @db.Date
+  source            PracticeSource
+  /// Institute, book or series name
+  sourceDetail      String?
+  pyqYear           Int?
+  paperId           String?           @db.Uuid
+  paper             Paper?            @relation(fields: [paperId], references: [id], onDelete: SetNull)
+  entry             SetEntry
+  status            SetStatus         @default(DONE)
+  schemeId          String?           @db.Uuid
+  scheme            MarkingScheme?    @relation(fields: [schemeId], references: [id], onDelete: SetNull)
+  /// Scheme values this set was scored with (never changed by later scheme edits)
+  plus              Float?
+  minus             Float?
+  blank             Float?
+  maxMarks          Float?
+  questionCount     Int?
+  qualifyingPercent Float?
+  minutesAllowed    Int?
+  minutesTaken      Int?
+  /// Study session added for this set's time (D-079)
+  sessionId         String?           @unique @db.Uuid
+  session           StudySession?     @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+  notes             String?
+  tallies           PracticeTally[]
+  attempts          QuestionAttempt[]
+  createdAt         DateTime          @default(now()) @db.Timestamptz(3)
+  updatedAt         DateTime          @updatedAt @db.Timestamptz(3)
+
+  @@index([date])
+  @@index([kind, status])
+}
+
+/// Counts for one subject or topic within a set (summary entry).
+model PracticeTally {
+  id        String        @id @default(uuid()) @db.Uuid
+  setId     String        @db.Uuid
+  set       PracticeSet   @relation(fields: [setId], references: [id], onDelete: Cascade)
+  subjectId String?       @db.Uuid
+  subject   Subject?      @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  nodeId    String?       @db.Uuid
+  node      SyllabusNode? @relation(fields: [nodeId], references: [id], onDelete: SetNull)
+  correct   Int
+  incorrect Int
+  skipped   Int
+  sortOrder Int           @default(0)
+
+  @@index([setId])
+  @@index([nodeId])
+}
+
+model QuestionType {
+  id        String     @id @default(uuid()) @db.Uuid
+  name      String     @unique
+  isSystem  Boolean    @default(false)
+  sortOrder Int        @default(0)
+  questions Question[]
+}
+
+enum Difficulty {
+  EASY
+  MEDIUM
+  HARD
+}
+
+/// A question you attempted (your personal bank). Text is optional (D-075).
+model Question {
+  id            String            @id @default(uuid()) @db.Uuid
+  subjectId     String?           @db.Uuid
+  subject       Subject?          @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  paperId       String?           @db.Uuid
+  paper         Paper?            @relation(fields: [paperId], references: [id], onDelete: SetNull)
+  nodeId        String?           @db.Uuid
+  node          SyllabusNode?     @relation(fields: [nodeId], references: [id], onDelete: SetNull)
+  source        PracticeSource
+  sourceDetail  String?
+  pyqYear       Int?
+  /// Question number or reference in the source
+  ref           String?
+  difficulty    Difficulty?
+  typeId        String?           @db.Uuid
+  type          QuestionType?     @relation(fields: [typeId], references: [id], onDelete: SetNull)
+  text          String?
+  /// Option texts, e.g. ["…", "…", "…", "…"]
+  options       Json?
+  /// "A" … "D"; null when not recorded
+  correctOption String?
+  explanation   String?
+  notes         String?
+  attempts      QuestionAttempt[]
+  createdAt     DateTime          @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime          @updatedAt @db.Timestamptz(3)
+
+  @@index([nodeId])
+  @@index([subjectId])
+}
+
+enum AttemptResult {
+  CORRECT
+  INCORRECT
+  SKIPPED
+}
+
+enum MistakeType {
+  DIDNT_KNOW
+  CONCEPT_CONFUSION
+  MISREAD
+  SILLY
+  BAD_ELIMINATION
+}
+
+enum Confidence {
+  SURE
+  FIFTY_FIFTY
+  GUESS
+}
+
+/// One attempt at a question; re-attempts add rows, history is kept.
+model QuestionAttempt {
+  id          String        @id @default(uuid()) @db.Uuid
+  questionId  String        @db.Uuid
+  question    Question      @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  setId       String?       @db.Uuid
+  set         PracticeSet?  @relation(fields: [setId], references: [id], onDelete: Cascade)
+  myAnswer    String?
+  result      AttemptResult
+  attemptedOn DateTime      @db.Date
+  mistake     MistakeType?
+  confidence  Confidence?
+  sortOrder   Int           @default(0)
+  createdAt   DateTime      @default(now()) @db.Timestamptz(3)
+
+  @@index([questionId])
+  @@index([setId])
+  @@index([attemptedOn])
 }
 
 // ───────────────────────── Audit ─────────────────────────

@@ -14,6 +14,7 @@ import * as res from './resources.js';
 import * as st from './studyTime.js';
 import * as pl from './planner.js';
 import * as rv from './revision.js';
+import * as pr from './practice.js';
 import { loadSnapshot, pathOf } from './syllabusData.js';
 
 export interface TrpcContext {
@@ -89,6 +90,7 @@ const settingsRouter = t.router({
       coachingInstitute: p.coachingInstitute,
       streakMinutes: p.streakMinutes,
       longSessionMinutes: p.longSessionMinutes,
+      mcqRules: { mcqWeakThreshold: p.mcqWeakThreshold, mcqWeakMinAttempts: p.mcqWeakMinAttempts },
       revisionRules: { revisionGraceDays: p.revisionGraceDays, poorScoreThreshold: p.poorScoreThreshold, weakStreak: p.weakStreak },
       cycle: cycle && {
         id: cycle.id,
@@ -860,6 +862,105 @@ const revisionRouter = t.router({
   deleteCheck: procedure.input(z.object({ id })).mutation(({ ctx, input }) => revCall(() => rv.deleteCheck(ctx.app.prisma, input.id))),
 });
 
+// ───────────────────────── Prelims practice & tests (Phase 6) ─────────────────────────
+
+async function prCall<T>(fn: () => Promise<T>): Promise<T> {
+  try {
+    return await fn();
+  } catch (err) {
+    if (err instanceof pr.PracticeError || err instanceof st.TimeError) throw new TRPCError({ code: 'BAD_REQUEST', message: err.message });
+    throw err;
+  }
+}
+const opt = z.string().max(1).nullable().optional();
+const result = z.enum(['CORRECT', 'INCORRECT', 'SKIPPED']);
+const mistake = z.enum(['DIDNT_KNOW', 'CONCEPT_CONFUSION', 'MISREAD', 'SILLY', 'BAD_ELIMINATION']);
+const confidence = z.enum(['SURE', 'FIFTY_FIFTY', 'GUESS']);
+const difficulty = z.enum(['EASY', 'MEDIUM', 'HARD']);
+const source = z.enum(pr.SOURCES);
+const testType = z.enum(pr.TEST_TYPES);
+const marks = z.number().min(-1000).max(1000);
+const questionFields = z.object({
+  subjectId: id.nullable().optional(),
+  paperId: id.nullable().optional(),
+  nodeId: id.nullable().optional(),
+  ref: z.string().max(100).nullable().optional(),
+  pyqYear: z.number().int().nullable().optional(),
+  difficulty: difficulty.nullable().optional(),
+  typeId: id.nullable().optional(),
+  text: z.string().max(10000).nullable().optional(),
+  options: z.array(z.string().max(2000)).max(6).nullable().optional(),
+  correctOption: opt,
+  explanation: z.string().max(10000).nullable().optional(),
+  notes: z.string().max(5000).nullable().optional(),
+});
+const setInput = z.object({
+  kind: z.enum(['PRACTICE', 'TEST']),
+  testType: testType.nullable().optional(),
+  name: z.string().max(200),
+  date: day,
+  source,
+  sourceDetail: z.string().max(200).nullable().optional(),
+  pyqYear: z.number().int().nullable().optional(),
+  paperId: id.nullable().optional(),
+  entry: z.enum(['TALLY', 'QUESTIONS']),
+  status: z.enum(['SCHEDULED', 'DONE']),
+  schemeId: id.nullable().optional(),
+  plus: marks.nullable().optional(),
+  minus: marks.nullable().optional(),
+  blank: marks.nullable().optional(),
+  maxMarks: z.number().min(0).max(10000).nullable().optional(),
+  questionCount: z.number().int().min(1).max(1000).nullable().optional(),
+  qualifyingPercent: z.number().min(0).max(100).nullable().optional(),
+  minutesAllowed: z.number().int().min(1).max(16 * 60).nullable().optional(),
+  minutesTaken: z.number().int().min(1).max(16 * 60).nullable().optional(),
+  alreadyTimed: z.boolean().optional(),
+  notes: z.string().max(5000).nullable().optional(),
+  tallies: z.array(z.object({ subjectId: id.nullable().optional(), nodeId: id.nullable().optional(), correct: z.number().int(), incorrect: z.number().int(), skipped: z.number().int() })).max(500).optional(),
+  questions: z.array(questionFields.extend({ questionId: id.nullable().optional(), myAnswer: opt, result: result.nullable().optional(), mistake: mistake.nullable().optional(), confidence: confidence.nullable().optional() })).max(300).optional(),
+});
+const filter = z.object({ from: day.nullable().optional(), to: day.nullable().optional(), kind: z.enum(['PRACTICE', 'TEST']).nullable().optional(), testType: testType.nullable().optional(), source: source.nullable().optional(), subjectId: id.nullable().optional(), nodeId: id.nullable().optional(), difficulty: difficulty.nullable().optional() });
+
+const practiceRouter = t.router({
+  schemes: procedure.query(({ ctx }) => pr.schemes(ctx.app.prisma)),
+  saveScheme: procedure
+    .input(z.object({ id: id.optional(), name: z.string().max(100), plus: marks, minus: marks, blank: marks, questionCount: z.number().int().min(1).max(1000).nullable().optional(), maxMarks: z.number().min(0).max(10000).nullable().optional(), qualifyingPercent: z.number().min(0).max(100).nullable().optional() }))
+    .mutation(({ ctx, input }) => prCall(() => pr.saveScheme(ctx.app.prisma, input))),
+  deleteScheme: procedure.input(z.object({ id })).mutation(({ ctx, input }) => prCall(() => pr.deleteScheme(ctx.app.prisma, input.id))),
+  questionTypes: procedure.query(({ ctx }) => pr.questionTypes(ctx.app.prisma)),
+  addQuestionType: procedure.input(z.object({ name: z.string().max(100) })).mutation(({ ctx, input }) => prCall(() => pr.addQuestionType(ctx.app.prisma, input.name))),
+  setRules: procedure.input(z.object({ mcqWeakThreshold: z.number().int(), mcqWeakMinAttempts: z.number().int() })).mutation(({ ctx, input }) => prCall(() => pr.setRules(ctx.app.prisma, input))),
+  sets: procedure.input(z.object({ kind: z.enum(['PRACTICE', 'TEST']).nullable().optional(), status: z.enum(['SCHEDULED', 'DONE']).nullable().optional(), limit: z.number().int().min(1).max(1000).optional() })).query(({ ctx, input }) => prCall(() => pr.listSets(ctx.app.prisma, input))),
+  set: procedure.input(z.object({ id })).query(({ ctx, input }) => prCall(() => pr.getSet(ctx.app.prisma, input.id))),
+  saveSet: procedure.input(setInput.extend({ id: id.nullable().optional() })).mutation(({ ctx, input }) => {
+    const { id: sid, ...rest } = input;
+    return prCall(() => pr.saveSet(ctx.app.prisma, sid ?? null, rest));
+  }),
+  deleteSet: procedure.input(z.object({ id })).mutation(({ ctx, input }) => prCall(() => pr.deleteSet(ctx.app.prisma, input.id))),
+  questions: procedure
+    .input(z.object({ search: z.string().max(100).nullable().optional(), subjectId: id.nullable().optional(), nodeId: id.nullable().optional(), wrongOnly: z.boolean().optional(), repeatedOnly: z.boolean().optional(), limit: z.number().int().min(1).max(1000).optional() }))
+    .query(({ ctx, input }) => prCall(() => pr.listQuestions(ctx.app.prisma, input))),
+  question: procedure.input(z.object({ id })).query(({ ctx, input }) => prCall(() => pr.getQuestion(ctx.app.prisma, input.id))),
+  updateQuestion: procedure.input(questionFields.extend({ id })).mutation(({ ctx, input }) => {
+    const { id: qid, ...rest } = input;
+    return prCall(() => pr.updateQuestion(ctx.app.prisma, qid, rest));
+  }),
+  addAttempt: procedure
+    .input(z.object({ questionId: id, myAnswer: opt, result: result.nullable().optional(), mistake: mistake.nullable().optional(), confidence: confidence.nullable().optional(), date: day.nullable().optional() }))
+    .mutation(({ ctx, input }) => {
+      const { questionId, ...rest } = input;
+      return prCall(() => pr.addAttempt(ctx.app.prisma, questionId, rest));
+    }),
+  analytics: procedure.input(filter).query(({ ctx, input }) => prCall(() => pr.analytics(ctx.app.prisma, input))),
+  drill: procedure
+    .input(z.object({ filter, dim: z.enum(['all', 'subject', 'topic', 'difficulty', 'source', 'pyqYear', 'mistake', 'confidence', 'week', 'set']), key: z.string().max(100) }))
+    .query(({ ctx, input }) => prCall(() => pr.drill(ctx.app.prisma, input.filter, input.dim, input.key))),
+  retentionOffers: procedure.input(z.object({ setId: id })).query(({ ctx, input }) => prCall(() => pr.retentionOffers(ctx.app.prisma, input.setId))),
+  subjectSummary: procedure.input(z.object({ subjectId: id })).query(({ ctx, input }) => prCall(() => pr.subjectSummary(ctx.app.prisma, input.subjectId))),
+  glance: procedure.query(({ ctx }) => prCall(() => pr.glance(ctx.app.prisma))),
+  byDay: procedure.input(z.object({ from: day, to: day })).query(({ ctx, input }) => prCall(() => pr.byDay(ctx.app.prisma, input.from, input.to))),
+});
+
 const auditRouter = t.router({
   recent: procedure.input(z.object({ limit: z.number().int().min(1).max(200).default(50) })).query(({ ctx, input }) =>
     ctx.app.prisma.auditLog.findMany({ orderBy: { at: 'desc' }, take: input.limit }),
@@ -888,6 +989,7 @@ export const appRouter = t.router({
   time: timeRouter,
   planner: plannerRouter,
   revision: revisionRouter,
+  practice: practiceRouter,
 });
 
 export type AppRouter = typeof appRouter;

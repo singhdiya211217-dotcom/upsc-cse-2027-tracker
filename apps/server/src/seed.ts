@@ -1,3 +1,4 @@
+import { QUESTION_TYPE_PRESETS, UPSC_CSAT, UPSC_GS1 } from '@upsc/core';
 import type { PrismaClient } from '@upsc/db';
 
 /**
@@ -190,6 +191,16 @@ export async function seedStructure(prisma: PrismaClient): Promise<void> {
     // Default revision intervals (D-064); only when no set exists yet.
     if ((await tx.intervalSet.count()) === 0) {
       await tx.intervalSet.create({ data: { name: 'Standard', steps: [1, 3, 7, 15, 30, 60], isDefault: true } });
+    }
+
+    // UPSC marking schemes (D-076) and question-type presets (D-081); never overwrite edits.
+    for (const m of [UPSC_GS1, UPSC_CSAT]) {
+      if (!(await tx.markingScheme.findUnique({ where: { name: m.name } }))) {
+        await tx.markingScheme.create({ data: { name: m.name, plus: m.plus, minus: m.minus, blank: m.blank, questionCount: m.questionCount, maxMarks: m.maxMarks, qualifyingPercent: m.qualifyingPercent, isSystem: true } });
+      }
+    }
+    if ((await tx.questionType.count()) === 0) {
+      await tx.questionType.createMany({ data: QUESTION_TYPE_PRESETS.map((name, i) => ({ name, isSystem: true, sortOrder: i })) });
     }
   });
   await runSeedSteps(prisma);
