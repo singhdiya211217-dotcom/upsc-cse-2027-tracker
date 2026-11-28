@@ -11,11 +11,17 @@ import { ComingSoon } from './pages/ComingSoon';
 import { Dashboard } from './pages/Dashboard';
 import { ActivitySettings, AppearanceSettings, BackupSettings, ExamCycleSettings, RegionSettings, TargetsSettings } from './pages/settings';
 import { SyllabusSubjects } from './pages/Syllabus';
+import { ImportReview } from './pages/syllabus/ImportReview';
+import { OptionalPaper } from './pages/syllabus/OptionalPaper';
+import { BackendContext } from './lib/backendContext';
 
 /** Pages built so far, keyed by "module/slug". Everything else is an honest placeholder. */
 const BUILT: Record<string, ReactNode> = {
   'dashboard/': <Dashboard />,
   'syllabus/': <SyllabusSubjects />,
+  'syllabus/import': <ImportReview />,
+  'optional/': <OptionalPaper paper="I" />,
+  'optional/paper-2': <OptionalPaper paper="II" />,
   'settings/': <ExamCycleSettings />,
   'settings/targets': <TargetsSettings />,
   'settings/region': <RegionSettings />,
@@ -86,6 +92,7 @@ export function App() {
   if (status.state !== 'ready' || !trpcClient) return <Splash status={status} />;
 
   return (
+    <BackendContext.Provider value={status.info}>
     <QueryClientProvider client={queryClient}>
       <TRPCProvider trpcClient={trpcClient} queryClient={queryClient}>
         <ThemeSync />
@@ -108,5 +115,6 @@ export function App() {
         </HashRouter>
       </TRPCProvider>
     </QueryClientProvider>
+    </BackendContext.Provider>
   );
 }

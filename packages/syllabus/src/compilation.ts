@@ -128,7 +128,7 @@ export function parseCompilation(doc: ExtractedDoc): ImportFile {
             parentKey: null,
             kind: 'CHAPTER',
             title: mapped.chapter,
-            originalTitle: mapped.original ?? line.text,
+            originalTitle: (mapped.original ?? line.text) !== mapped.chapter ? (mapped.original ?? line.text) : null,
             sourcePage: line.page,
             sourceRef: `Page ${line.page} · section title`,
             rawText: line.text,

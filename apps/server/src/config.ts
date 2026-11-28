@@ -51,5 +51,7 @@ export function parseArgs(argv: string[]): CliArgs {
   if (!token || token.length < 8) throw new Error('A --token of at least 8 characters is required');
   const port = Number(get('--port') ?? '0');
   if (!Number.isInteger(port) || port < 0 || port > 65535) throw new Error('Invalid --port');
+  const backupDir = get('--backup-dir');
+  if (backupDir) process.env.UPSC_BACKUP_DIR = backupDir;
   return { port, token, dataDir: get('--data-dir') };
 }

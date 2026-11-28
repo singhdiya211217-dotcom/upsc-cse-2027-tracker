@@ -5,9 +5,32 @@ _Last updated: 2026-11-28_
 | Phase | Status |
 |---|---|
 | 0 — Discovery & planning | ✅ Approved 2026-11-27 |
-| 1 — Foundation & desktop shell | **Delivered — awaiting review and approval** |
-| 2A — Syllabus ingestion & import review | Next (plan to be presented) |
-| 2B–11 | Not started |
+| 1 — Foundation & desktop shell | ✅ Approved 2026-11-28 |
+| 2A — Syllabus ingestion & import review | **Delivered — awaiting your review and approval** |
+| 2B — Syllabus editor, mapping, weights, checklists, completion | Next (plan to be presented) |
+| 3–11 | Not started |
+
+## Phase 2A checklist
+
+- [x] Position-aware extraction with pdf.js; exact ligature decoding; band-aware two-column reading (D-037)
+- [x] Compilation parser: 3,104 rows across 13 subjects; 218 flagged (7%); zero source lines lost (tested)
+- [x] History Optional parser: Paper I 24 units, Paper II 27 units, 336 rows, 11 typo corrections with printed wording kept
+- [x] Official layer from the CSE 2026 notice: CSAT (7), Essay (1), GS-IV case studies (1) — re-verify in 2027 (D-034)
+- [x] Committed import files + line files in `syllabus-source/import/` (D-031); `npm run syllabus:extract` regenerates them
+- [x] Migration 0002: ImportBatch, ImportItem, SyllabusNode.sourceText
+- [x] Review API: load/re-load (keeps decisions), approve, bulk-approve clean rows (flagged skipped, D-036), flag with note, rename, reject (with children), merge with next, split, change level, undo, finalise check, finalise (backup first, one transaction)
+- [x] Import review screen: source cards with progress, subject list, review tree with filters and keyboard shortcuts, detail panel, **real PDF page with the row highlighted**, extracted-text panel, finalise bar
+- [x] Source PDFs copied to `%APPDATA%\UPSC-CSE-2027\sources` (D-032) + “Copy PDFs from Downloads” button
+- [x] History Optional Paper I / II pages and Syllabus → Subjects show the finalised tree with source details on every topic
+- [x] Tests: 56 passing (19 parser/tree, 12 import against a real database, 25 foundation)
+- [ ] **Your review of the real syllabus** — nothing has been loaded or decided in your real database; that is yours to do in the app
+
+### Phase 2A known limitations
+
+- The official-layer rows (from the notice) show the notice page but no line highlight, because only the two syllabus PDFs have line files.
+- When the "Label: a; b" rule groups phrases, a few groups may not match your reading (e.g. P-I Unit 5 "Expansions of Aryans in India"). Those groups are flagged so you check them, and **← Level up** fixes them.
+- Pages open fresh data only through this screen. If the database is changed some other way, reload the page.
+- Packaged installer still Phase 11 (run with `npm run dev`).
 
 ## Phase 1 checklist
 

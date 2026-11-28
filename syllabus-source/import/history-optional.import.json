@@ -3,16 +3,16 @@
  "version": 1,
  "source": "HISTORY_OPTIONAL",
  "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf",
- "generatedAt": "2026-11-28T05:05:48.838Z",
+ "generatedAt": "2026-11-28T05:20:40.886Z",
  "parserVersion": "2A.1",
  "stats": {
-  "items": 339,
+  "items": 336,
   "paper1Units": 24,
   "paper2Units": 27,
   "groups": 7,
-  "subtopics": 279,
+  "subtopics": 276,
   "typoCorrections": 11,
-  "flagged": 16
+  "flagged": 19
  },
  "items": [
   {
@@ -111,7 +111,12 @@
    "subjectKey": "history-optional",
    "key": "f7aba16903fce027",
    "order": 5,
-   "flags": [],
+   "flags": [
+    {
+     "code": "PSEUDO_HEADING",
+     "detail": "The phrases after the colon were grouped under this label — check the grouping matches your reading"
+    }
+   ],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
   },
@@ -268,29 +273,14 @@
   {
    "parentKey": "690c0fe4704568fe",
    "kind": "SUBTOPIC",
-   "title": "Distribution of pastoral and farming cultures outside the Indus, Development of community life",
+   "title": "Distribution of pastoral and farming cultures outside the Indus, Development of community life, Settlements, Development of agriculture, Crafts, Pottery, and Iron industry",
    "originalTitle": null,
    "sourcePage": 1,
    "sourceRef": "Paper I · Unit 4 · bullet 1",
-   "rawText": "Distribution of pastoral and farming cultures outside the Indus, Development of community life,",
+   "rawText": "Distribution of pastoral and farming cultures outside the Indus, Development of community life, Settlements, Development of agriculture, Crafts, Pottery, and Iron industry.",
    "subjectKey": "history-optional",
-   "key": "4fb10b60ec985ee7",
+   "key": "99c9905efac5ebc5",
    "order": 16,
-   "flags": [],
-   "source": "HISTORY_OPTIONAL",
-   "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
-  },
-  {
-   "parentKey": "690c0fe4704568fe",
-   "kind": "SUBTOPIC",
-   "title": "Settlements, Development of agriculture, Crafts, Pottery, and Iron industry",
-   "originalTitle": null,
-   "sourcePage": 1,
-   "sourceRef": "Paper I · Unit 4 · bullet 2",
-   "rawText": "Settlements, Development of agriculture, Crafts, Pottery, and Iron industry.",
-   "subjectKey": "history-optional",
-   "key": "3f57c4cc44ce69e6",
-   "order": 17,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -305,7 +295,7 @@
    "rawText": "5. Aryans and Vedic Period:",
    "subjectKey": "history-optional",
    "key": "5cbee385493b6884",
-   "order": 18,
+   "order": 17,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -320,7 +310,7 @@
    "rawText": "Expansions of Aryans in India:",
    "subjectKey": "history-optional",
    "key": "a4576440e0950f70",
-   "order": 19,
+   "order": 18,
    "flags": [
     {
      "code": "PSEUDO_HEADING",
@@ -340,8 +330,13 @@
    "rawText": "Vedic Period: Religious and philosophic literature; Transformation from Rig Vedic period to the later Vedic period; Political, social and economical life; Significance of the Vedic Age; Evolution of Monarchy and Varna system.",
    "subjectKey": "history-optional",
    "key": "7471027623f9656d",
-   "order": 20,
-   "flags": [],
+   "order": 19,
+   "flags": [
+    {
+     "code": "PSEUDO_HEADING",
+     "detail": "The phrases after the colon were grouped under this label — check the grouping matches your reading"
+    }
+   ],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
   },
@@ -355,7 +350,7 @@
    "rawText": "Vedic Period: Religious and philosophic literature; Transformation from Rig Vedic period to the later Vedic period; Political, social and economical life; Significance of the Vedic Age; Evolution of Monarchy and Varna system.",
    "subjectKey": "history-optional",
    "key": "e9af0333a361274a",
-   "order": 21,
+   "order": 20,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -370,7 +365,7 @@
    "rawText": "Vedic Period: Religious and philosophic literature; Transformation from Rig Vedic period to the later Vedic period; Political, social and economical life; Significance of the Vedic Age; Evolution of Monarchy and Varna system.",
    "subjectKey": "history-optional",
    "key": "81330518ddb11eaa",
-   "order": 22,
+   "order": 21,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -385,7 +380,7 @@
    "rawText": "Vedic Period: Religious and philosophic literature; Transformation from Rig Vedic period to the later Vedic period; Political, social and economical life; Significance of the Vedic Age; Evolution of Monarchy and Varna system.",
    "subjectKey": "history-optional",
    "key": "975301ba1e977e12",
-   "order": 23,
+   "order": 22,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -400,7 +395,7 @@
    "rawText": "Vedic Period: Religious and philosophic literature; Transformation from Rig Vedic period to the later Vedic period; Political, social and economical life; Significance of the Vedic Age; Evolution of Monarchy and Varna system.",
    "subjectKey": "history-optional",
    "key": "20b237de318e1141",
-   "order": 24,
+   "order": 23,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -415,7 +410,7 @@
    "rawText": "Vedic Period: Religious and philosophic literature; Transformation from Rig Vedic period to the later Vedic period; Political, social and economical life; Significance of the Vedic Age; Evolution of Monarchy and Varna system.",
    "subjectKey": "history-optional",
    "key": "e5e26cce397f1d7f",
-   "order": 25,
+   "order": 24,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -430,7 +425,7 @@
    "rawText": "6. Period of Mahajanapadas:",
    "subjectKey": "history-optional",
    "key": "cd0291166c95fc9e",
-   "order": 26,
+   "order": 25,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -442,100 +437,105 @@
    "originalTitle": null,
    "sourcePage": 1,
    "sourceRef": "Paper I · Unit 6 · bullet 1",
-   "rawText": "Formation of States (Mahajanapada): Republics and monarchies; Rise of urban centres; Trade routes;",
+   "rawText": "Formation of States (Mahajanapada): Republics and monarchies; Rise of urban centres; Trade routes; Economic growth; Introduction of coinage; Spread of Jainism and Buddism; Rise of Magadha and Nandas.",
    "subjectKey": "history-optional",
-   "key": "ead639fb911f744f",
+   "key": "732121c30ab83b82",
+   "order": 26,
+   "flags": [
+    {
+     "code": "PSEUDO_HEADING",
+     "detail": "The phrases after the colon were grouped under this label — check the grouping matches your reading"
+    }
+   ],
+   "source": "HISTORY_OPTIONAL",
+   "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
+  },
+  {
+   "parentKey": "732121c30ab83b82",
+   "kind": "SUBTOPIC",
+   "title": "Republics and monarchies",
+   "originalTitle": null,
+   "sourcePage": 1,
+   "sourceRef": "Paper I · Unit 6 · bullet 1",
+   "rawText": "Formation of States (Mahajanapada): Republics and monarchies; Rise of urban centres; Trade routes; Economic growth; Introduction of coinage; Spread of Jainism and Buddism; Rise of Magadha and Nandas.",
+   "subjectKey": "history-optional",
+   "key": "a16d0009c1796b8a",
    "order": 27,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
   },
   {
-   "parentKey": "ead639fb911f744f",
+   "parentKey": "732121c30ab83b82",
    "kind": "SUBTOPIC",
-   "title": "Republics and monarchies",
+   "title": "Rise of urban centres",
    "originalTitle": null,
    "sourcePage": 1,
    "sourceRef": "Paper I · Unit 6 · bullet 1",
-   "rawText": "Formation of States (Mahajanapada): Republics and monarchies; Rise of urban centres; Trade routes;",
+   "rawText": "Formation of States (Mahajanapada): Republics and monarchies; Rise of urban centres; Trade routes; Economic growth; Introduction of coinage; Spread of Jainism and Buddism; Rise of Magadha and Nandas.",
    "subjectKey": "history-optional",
-   "key": "a16d0009c1796b8a",
+   "key": "199fabcf20abf31d",
    "order": 28,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
   },
   {
-   "parentKey": "ead639fb911f744f",
+   "parentKey": "732121c30ab83b82",
    "kind": "SUBTOPIC",
-   "title": "Rise of urban centres",
+   "title": "Trade routes",
    "originalTitle": null,
    "sourcePage": 1,
    "sourceRef": "Paper I · Unit 6 · bullet 1",
-   "rawText": "Formation of States (Mahajanapada): Republics and monarchies; Rise of urban centres; Trade routes;",
+   "rawText": "Formation of States (Mahajanapada): Republics and monarchies; Rise of urban centres; Trade routes; Economic growth; Introduction of coinage; Spread of Jainism and Buddism; Rise of Magadha and Nandas.",
    "subjectKey": "history-optional",
-   "key": "199fabcf20abf31d",
+   "key": "861e2f06a1090033",
    "order": 29,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
   },
   {
-   "parentKey": "ead639fb911f744f",
+   "parentKey": "732121c30ab83b82",
    "kind": "SUBTOPIC",
-   "title": "Trade routes",
+   "title": "Economic growth",
    "originalTitle": null,
    "sourcePage": 1,
    "sourceRef": "Paper I · Unit 6 · bullet 1",
-   "rawText": "Formation of States (Mahajanapada): Republics and monarchies; Rise of urban centres; Trade routes;",
+   "rawText": "Formation of States (Mahajanapada): Republics and monarchies; Rise of urban centres; Trade routes; Economic growth; Introduction of coinage; Spread of Jainism and Buddism; Rise of Magadha and Nandas.",
    "subjectKey": "history-optional",
-   "key": "861e2f06a1090033",
+   "key": "440e54a16dce33be",
    "order": 30,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
   },
   {
-   "parentKey": "cd0291166c95fc9e",
+   "parentKey": "732121c30ab83b82",
    "kind": "SUBTOPIC",
-   "title": "Economic growth",
+   "title": "Introduction of coinage",
    "originalTitle": null,
    "sourcePage": 1,
-   "sourceRef": "Paper I · Unit 6 · bullet 2",
-   "rawText": "Economic growth; Introduction of coinage; Spread of Jainism and Buddism; Rise of Magadha and Nandas.",
+   "sourceRef": "Paper I · Unit 6 · bullet 1",
+   "rawText": "Formation of States (Mahajanapada): Republics and monarchies; Rise of urban centres; Trade routes; Economic growth; Introduction of coinage; Spread of Jainism and Buddism; Rise of Magadha and Nandas.",
    "subjectKey": "history-optional",
-   "key": "440e54a16dce33be",
+   "key": "ceea7800f8137fb5",
    "order": 31,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
   },
   {
-   "parentKey": "cd0291166c95fc9e",
-   "kind": "SUBTOPIC",
-   "title": "Introduction of coinage",
-   "originalTitle": null,
-   "sourcePage": 1,
-   "sourceRef": "Paper I · Unit 6 · bullet 2",
-   "rawText": "Economic growth; Introduction of coinage; Spread of Jainism and Buddism; Rise of Magadha and Nandas.",
-   "subjectKey": "history-optional",
-   "key": "ceea7800f8137fb5",
-   "order": 32,
-   "flags": [],
-   "source": "HISTORY_OPTIONAL",
-   "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
-  },
-  {
-   "parentKey": "cd0291166c95fc9e",
+   "parentKey": "732121c30ab83b82",
    "kind": "SUBTOPIC",
    "title": "Spread of Jainism and Buddhism",
    "originalTitle": "Spread of Jainism and Buddism",
    "sourcePage": 1,
-   "sourceRef": "Paper I · Unit 6 · bullet 2",
-   "rawText": "Economic growth; Introduction of coinage; Spread of Jainism and Buddism; Rise of Magadha and Nandas.",
+   "sourceRef": "Paper I · Unit 6 · bullet 1",
+   "rawText": "Formation of States (Mahajanapada): Republics and monarchies; Rise of urban centres; Trade routes; Economic growth; Introduction of coinage; Spread of Jainism and Buddism; Rise of Magadha and Nandas.",
    "subjectKey": "history-optional",
    "key": "b1dbd22e4686a7e3",
-   "order": 33,
+   "order": 32,
    "flags": [
     {
      "code": "TYPO_CORRECTED",
@@ -546,16 +546,16 @@
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
   },
   {
-   "parentKey": "cd0291166c95fc9e",
+   "parentKey": "732121c30ab83b82",
    "kind": "SUBTOPIC",
    "title": "Rise of Magadha and Nandas",
    "originalTitle": null,
    "sourcePage": 1,
-   "sourceRef": "Paper I · Unit 6 · bullet 2",
-   "rawText": "Economic growth; Introduction of coinage; Spread of Jainism and Buddism; Rise of Magadha and Nandas.",
+   "sourceRef": "Paper I · Unit 6 · bullet 1",
+   "rawText": "Formation of States (Mahajanapada): Republics and monarchies; Rise of urban centres; Trade routes; Economic growth; Introduction of coinage; Spread of Jainism and Buddism; Rise of Magadha and Nandas.",
    "subjectKey": "history-optional",
    "key": "71d05f08513b5bfe",
-   "order": 34,
+   "order": 33,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -566,11 +566,11 @@
    "title": "Iranian and Macedonian invasions and their impact",
    "originalTitle": "Iranian and Mecedonian invasions and their impact",
    "sourcePage": 1,
-   "sourceRef": "Paper I · Unit 6 · bullet 3",
+   "sourceRef": "Paper I · Unit 6 · bullet 2",
    "rawText": "Iranian and Mecedonian invasions and their impact.",
    "subjectKey": "history-optional",
    "key": "f94c44e6a783dac3",
-   "order": 35,
+   "order": 34,
    "flags": [
     {
      "code": "TYPO_CORRECTED",
@@ -590,7 +590,7 @@
    "rawText": "7. Mauryan Empire:",
    "subjectKey": "history-optional",
    "key": "2af7241d81806c87",
-   "order": 36,
+   "order": 35,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -602,10 +602,10 @@
    "originalTitle": null,
    "sourcePage": 1,
    "sourceRef": "Paper I · Unit 7 · bullet 1",
-   "rawText": "Foundation of the Mauryan Empire, Chandragupta, Kautilya and Arthashastra; Ashoka; Concept of",
+   "rawText": "Foundation of the Mauryan Empire, Chandragupta, Kautilya and Arthashastra; Ashoka; Concept of Dharma; Edicts; Polity, Administration, Economy; Art, architecture and sculpture; External contacts; Religion; Spread of religion; Literature.",
    "subjectKey": "history-optional",
    "key": "a6eb34c8bd10b78b",
-   "order": 37,
+   "order": 36,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -617,10 +617,10 @@
    "originalTitle": null,
    "sourcePage": 1,
    "sourceRef": "Paper I · Unit 7 · bullet 1",
-   "rawText": "Foundation of the Mauryan Empire, Chandragupta, Kautilya and Arthashastra; Ashoka; Concept of",
+   "rawText": "Foundation of the Mauryan Empire, Chandragupta, Kautilya and Arthashastra; Ashoka; Concept of Dharma; Edicts; Polity, Administration, Economy; Art, architecture and sculpture; External contacts; Religion; Spread of religion; Literature.",
    "subjectKey": "history-optional",
    "key": "f25d0e06f1e7e284",
-   "order": 38,
+   "order": 37,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -628,34 +628,14 @@
   {
    "parentKey": "2af7241d81806c87",
    "kind": "SUBTOPIC",
-   "title": "Concept of",
+   "title": "Concept of Dharma",
    "originalTitle": null,
    "sourcePage": 1,
    "sourceRef": "Paper I · Unit 7 · bullet 1",
-   "rawText": "Foundation of the Mauryan Empire, Chandragupta, Kautilya and Arthashastra; Ashoka; Concept of",
+   "rawText": "Foundation of the Mauryan Empire, Chandragupta, Kautilya and Arthashastra; Ashoka; Concept of Dharma; Edicts; Polity, Administration, Economy; Art, architecture and sculpture; External contacts; Religion; Spread of religion; Literature.",
    "subjectKey": "history-optional",
-   "key": "c3b2a590f8d1afae",
-   "order": 39,
-   "flags": [
-    {
-     "code": "TRUNCATED",
-     "detail": "Ends with a connecting word — may continue in the next row (merge?)"
-    }
-   ],
-   "source": "HISTORY_OPTIONAL",
-   "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
-  },
-  {
-   "parentKey": "2af7241d81806c87",
-   "kind": "SUBTOPIC",
-   "title": "Dharma",
-   "originalTitle": null,
-   "sourcePage": 1,
-   "sourceRef": "Paper I · Unit 7 · bullet 2",
-   "rawText": "Dharma; Edicts; Polity, Administration, Economy; Art, architecture and sculpture; External contacts;",
-   "subjectKey": "history-optional",
-   "key": "a4771d3791ec2fda",
-   "order": 40,
+   "key": "4164ce82130189b3",
+   "order": 38,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -666,11 +646,11 @@
    "title": "Edicts",
    "originalTitle": null,
    "sourcePage": 1,
-   "sourceRef": "Paper I · Unit 7 · bullet 2",
-   "rawText": "Dharma; Edicts; Polity, Administration, Economy; Art, architecture and sculpture; External contacts;",
+   "sourceRef": "Paper I · Unit 7 · bullet 1",
+   "rawText": "Foundation of the Mauryan Empire, Chandragupta, Kautilya and Arthashastra; Ashoka; Concept of Dharma; Edicts; Polity, Administration, Economy; Art, architecture and sculpture; External contacts; Religion; Spread of religion; Literature.",
    "subjectKey": "history-optional",
    "key": "9ed640c531cc6b93",
-   "order": 41,
+   "order": 39,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -681,11 +661,11 @@
    "title": "Polity, Administration, Economy",
    "originalTitle": null,
    "sourcePage": 1,
-   "sourceRef": "Paper I · Unit 7 · bullet 2",
-   "rawText": "Dharma; Edicts; Polity, Administration, Economy; Art, architecture and sculpture; External contacts;",
+   "sourceRef": "Paper I · Unit 7 · bullet 1",
+   "rawText": "Foundation of the Mauryan Empire, Chandragupta, Kautilya and Arthashastra; Ashoka; Concept of Dharma; Edicts; Polity, Administration, Economy; Art, architecture and sculpture; External contacts; Religion; Spread of religion; Literature.",
    "subjectKey": "history-optional",
    "key": "0ecb65b86829645f",
-   "order": 42,
+   "order": 40,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -696,11 +676,11 @@
    "title": "Art, architecture and sculpture",
    "originalTitle": null,
    "sourcePage": 1,
-   "sourceRef": "Paper I · Unit 7 · bullet 2",
-   "rawText": "Dharma; Edicts; Polity, Administration, Economy; Art, architecture and sculpture; External contacts;",
+   "sourceRef": "Paper I · Unit 7 · bullet 1",
+   "rawText": "Foundation of the Mauryan Empire, Chandragupta, Kautilya and Arthashastra; Ashoka; Concept of Dharma; Edicts; Polity, Administration, Economy; Art, architecture and sculpture; External contacts; Religion; Spread of religion; Literature.",
    "subjectKey": "history-optional",
    "key": "f7d7f1e8fcbc6eb0",
-   "order": 43,
+   "order": 41,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -711,11 +691,11 @@
    "title": "External contacts",
    "originalTitle": null,
    "sourcePage": 1,
-   "sourceRef": "Paper I · Unit 7 · bullet 2",
-   "rawText": "Dharma; Edicts; Polity, Administration, Economy; Art, architecture and sculpture; External contacts;",
+   "sourceRef": "Paper I · Unit 7 · bullet 1",
+   "rawText": "Foundation of the Mauryan Empire, Chandragupta, Kautilya and Arthashastra; Ashoka; Concept of Dharma; Edicts; Polity, Administration, Economy; Art, architecture and sculpture; External contacts; Religion; Spread of religion; Literature.",
    "subjectKey": "history-optional",
    "key": "d58fff06cb3f9127",
-   "order": 44,
+   "order": 42,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -726,11 +706,11 @@
    "title": "Religion",
    "originalTitle": null,
    "sourcePage": 1,
-   "sourceRef": "Paper I · Unit 7 · bullet 3",
-   "rawText": "Religion; Spread of religion; Literature.",
+   "sourceRef": "Paper I · Unit 7 · bullet 1",
+   "rawText": "Foundation of the Mauryan Empire, Chandragupta, Kautilya and Arthashastra; Ashoka; Concept of Dharma; Edicts; Polity, Administration, Economy; Art, architecture and sculpture; External contacts; Religion; Spread of religion; Literature.",
    "subjectKey": "history-optional",
    "key": "67ee1fedd5c877f9",
-   "order": 45,
+   "order": 43,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -741,11 +721,11 @@
    "title": "Spread of religion",
    "originalTitle": null,
    "sourcePage": 1,
-   "sourceRef": "Paper I · Unit 7 · bullet 3",
-   "rawText": "Religion; Spread of religion; Literature.",
+   "sourceRef": "Paper I · Unit 7 · bullet 1",
+   "rawText": "Foundation of the Mauryan Empire, Chandragupta, Kautilya and Arthashastra; Ashoka; Concept of Dharma; Edicts; Polity, Administration, Economy; Art, architecture and sculpture; External contacts; Religion; Spread of religion; Literature.",
    "subjectKey": "history-optional",
    "key": "893ee06359cf673b",
-   "order": 46,
+   "order": 44,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -756,11 +736,11 @@
    "title": "Literature",
    "originalTitle": null,
    "sourcePage": 1,
-   "sourceRef": "Paper I · Unit 7 · bullet 3",
-   "rawText": "Religion; Spread of religion; Literature.",
+   "sourceRef": "Paper I · Unit 7 · bullet 1",
+   "rawText": "Foundation of the Mauryan Empire, Chandragupta, Kautilya and Arthashastra; Ashoka; Concept of Dharma; Edicts; Polity, Administration, Economy; Art, architecture and sculpture; External contacts; Religion; Spread of religion; Literature.",
    "subjectKey": "history-optional",
    "key": "5e7e4e5a09634cff",
-   "order": 47,
+   "order": 45,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -771,11 +751,11 @@
    "title": "Disintegration of the empire",
    "originalTitle": null,
    "sourcePage": 1,
-   "sourceRef": "Paper I · Unit 7 · bullet 4",
+   "sourceRef": "Paper I · Unit 7 · bullet 2",
    "rawText": "Disintegration of the empire; sungas and Kanvas.",
    "subjectKey": "history-optional",
    "key": "c1cc1314d3e42751",
-   "order": 48,
+   "order": 46,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -786,11 +766,11 @@
    "title": "Sungas and Kanvas",
    "originalTitle": null,
    "sourcePage": 1,
-   "sourceRef": "Paper I · Unit 7 · bullet 4",
+   "sourceRef": "Paper I · Unit 7 · bullet 2",
    "rawText": "Disintegration of the empire; sungas and Kanvas.",
    "subjectKey": "history-optional",
    "key": "c7cfebd0e605d8a0",
-   "order": 49,
+   "order": 47,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -805,7 +785,7 @@
    "rawText": "8. Post-Mauryan Period (Indo-Greeks, Sakas, Kushanas, Western Kshatrapas):",
    "subjectKey": "history-optional",
    "key": "1fc8a71bdb89c965",
-   "order": 50,
+   "order": 48,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -817,10 +797,10 @@
    "originalTitle": null,
    "sourcePage": 1,
    "sourceRef": "Paper I · Unit 8 · bullet 1",
-   "rawText": "Contact with outside world; growth of urban centres, economy, coinage, development of religions,",
+   "rawText": "Contact with outside world; growth of urban centres, economy, coinage, development of religions, Mahayana, social conditions, art, architecture, culture, literature and science.",
    "subjectKey": "history-optional",
    "key": "2b0a0b94ecf9b605",
-   "order": 51,
+   "order": 49,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -828,29 +808,14 @@
   {
    "parentKey": "1fc8a71bdb89c965",
    "kind": "SUBTOPIC",
-   "title": "Growth of urban centres, economy, coinage, development of religions",
+   "title": "Growth of urban centres, economy, coinage, development of religions, Mahayana, social conditions, art, architecture, culture, literature and science",
    "originalTitle": null,
    "sourcePage": 1,
    "sourceRef": "Paper I · Unit 8 · bullet 1",
-   "rawText": "Contact with outside world; growth of urban centres, economy, coinage, development of religions,",
+   "rawText": "Contact with outside world; growth of urban centres, economy, coinage, development of religions, Mahayana, social conditions, art, architecture, culture, literature and science.",
    "subjectKey": "history-optional",
-   "key": "82a3966782e5ad72",
-   "order": 52,
-   "flags": [],
-   "source": "HISTORY_OPTIONAL",
-   "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
-  },
-  {
-   "parentKey": "1fc8a71bdb89c965",
-   "kind": "SUBTOPIC",
-   "title": "Mahayana, social conditions, art, architecture, culture, literature and science",
-   "originalTitle": null,
-   "sourcePage": 1,
-   "sourceRef": "Paper I · Unit 8 · bullet 2",
-   "rawText": "Mahayana, social conditions, art, architecture, culture, literature and science.",
-   "subjectKey": "history-optional",
-   "key": "90661838d0a529ab",
-   "order": 53,
+   "key": "9d66d218566927f1",
+   "order": 50,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -865,7 +830,7 @@
    "rawText": "9. Early State and Society in Eastern India, Deccan and South India:",
    "subjectKey": "history-optional",
    "key": "e6f208ddda1ef3b3",
-   "order": 54,
+   "order": 51,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -880,7 +845,7 @@
    "rawText": "Kharavela, The Satavahanas, Tamil States of the Sangam Age; Administration, Economy, land grants, coinage, trade guilds and urban centres; Buddhist centres; Sangam literature and culture; Art and architecture.",
    "subjectKey": "history-optional",
    "key": "7520cdaefdae5e51",
-   "order": 55,
+   "order": 52,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -895,7 +860,7 @@
    "rawText": "Kharavela, The Satavahanas, Tamil States of the Sangam Age; Administration, Economy, land grants, coinage, trade guilds and urban centres; Buddhist centres; Sangam literature and culture; Art and architecture.",
    "subjectKey": "history-optional",
    "key": "2b5563e0c11e9b65",
-   "order": 56,
+   "order": 53,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -910,7 +875,7 @@
    "rawText": "Kharavela, The Satavahanas, Tamil States of the Sangam Age; Administration, Economy, land grants, coinage, trade guilds and urban centres; Buddhist centres; Sangam literature and culture; Art and architecture.",
    "subjectKey": "history-optional",
    "key": "59886e5cf0cfc401",
-   "order": 57,
+   "order": 54,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -925,7 +890,7 @@
    "rawText": "Kharavela, The Satavahanas, Tamil States of the Sangam Age; Administration, Economy, land grants, coinage, trade guilds and urban centres; Buddhist centres; Sangam literature and culture; Art and architecture.",
    "subjectKey": "history-optional",
    "key": "d6bfb388faa72605",
-   "order": 58,
+   "order": 55,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -940,7 +905,7 @@
    "rawText": "Kharavela, The Satavahanas, Tamil States of the Sangam Age; Administration, Economy, land grants, coinage, trade guilds and urban centres; Buddhist centres; Sangam literature and culture; Art and architecture.",
    "subjectKey": "history-optional",
    "key": "d6e0eb680f728b93",
-   "order": 59,
+   "order": 56,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -955,7 +920,7 @@
    "rawText": "10. Guptas, Vakatakas and Vardhanas:",
    "subjectKey": "history-optional",
    "key": "003d233e0818f26e",
-   "order": 60,
+   "order": 57,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -970,7 +935,7 @@
    "rawText": "Polity and administration, Economic conditions, Coinage of the Guptas, Land grants, Decline of urban centres, Indian feudalism, Caste system, Position of women, Education and educational institutions; Nalanda, Vikramshila and Vallabhi, Literature, scientific literature, art and architecture.",
    "subjectKey": "history-optional",
    "key": "f2b0105e2d071c9f",
-   "order": 61,
+   "order": 58,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -985,7 +950,7 @@
    "rawText": "Polity and administration, Economic conditions, Coinage of the Guptas, Land grants, Decline of urban centres, Indian feudalism, Caste system, Position of women, Education and educational institutions; Nalanda, Vikramshila and Vallabhi, Literature, scientific literature, art and architecture.",
    "subjectKey": "history-optional",
    "key": "cfc36d16b132b495",
-   "order": 62,
+   "order": 59,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1000,7 +965,7 @@
    "rawText": "11. Regional States during Gupta Era:",
    "subjectKey": "history-optional",
    "key": "03e84cfeab122b4c",
-   "order": 63,
+   "order": 60,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1015,7 +980,7 @@
    "rawText": "The Kadambas, Pallavas, Chalukyas of Badami; Polity and Administration, Trade guilds, Literature; growth of Vaishnava and Saiva religions. Tamil Bhakit movement, Shankaracharya; Vedanta; Institutions of temple and temple architecture; Palas, Senas, Rashtrakutas, Paramaras, Polity and administration; Cultural aspects. Arab conquest of Sind; Alberuni, The Chaluky as of Kalyana, Cholas, Hoysalas, Pandyas; Polity and Administration; Local Government; Growth of art and architecture, religious sects, Institution of temple and Mathas, Agraharas, education and literature, economy and society.",
    "subjectKey": "history-optional",
    "key": "668d1ba24424454e",
-   "order": 64,
+   "order": 61,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1030,7 +995,7 @@
    "rawText": "The Kadambas, Pallavas, Chalukyas of Badami; Polity and Administration, Trade guilds, Literature; growth of Vaishnava and Saiva religions. Tamil Bhakit movement, Shankaracharya; Vedanta; Institutions of temple and temple architecture; Palas, Senas, Rashtrakutas, Paramaras, Polity and administration; Cultural aspects. Arab conquest of Sind; Alberuni, The Chaluky as of Kalyana, Cholas, Hoysalas, Pandyas; Polity and Administration; Local Government; Growth of art and architecture, religious sects, Institution of temple and Mathas, Agraharas, education and literature, economy and society.",
    "subjectKey": "history-optional",
    "key": "dbe1a3c4c48b3177",
-   "order": 65,
+   "order": 62,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1045,7 +1010,7 @@
    "rawText": "The Kadambas, Pallavas, Chalukyas of Badami; Polity and Administration, Trade guilds, Literature; growth of Vaishnava and Saiva religions. Tamil Bhakit movement, Shankaracharya; Vedanta; Institutions of temple and temple architecture; Palas, Senas, Rashtrakutas, Paramaras, Polity and administration; Cultural aspects. Arab conquest of Sind; Alberuni, The Chaluky as of Kalyana, Cholas, Hoysalas, Pandyas; Polity and Administration; Local Government; Growth of art and architecture, religious sects, Institution of temple and Mathas, Agraharas, education and literature, economy and society.",
    "subjectKey": "history-optional",
    "key": "c54635bdcab9ab4f",
-   "order": 66,
+   "order": 63,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1060,7 +1025,7 @@
    "rawText": "The Kadambas, Pallavas, Chalukyas of Badami; Polity and Administration, Trade guilds, Literature; growth of Vaishnava and Saiva religions. Tamil Bhakit movement, Shankaracharya; Vedanta; Institutions of temple and temple architecture; Palas, Senas, Rashtrakutas, Paramaras, Polity and administration; Cultural aspects. Arab conquest of Sind; Alberuni, The Chaluky as of Kalyana, Cholas, Hoysalas, Pandyas; Polity and Administration; Local Government; Growth of art and architecture, religious sects, Institution of temple and Mathas, Agraharas, education and literature, economy and society.",
    "subjectKey": "history-optional",
    "key": "8dcdf5d1726d9597",
-   "order": 67,
+   "order": 64,
    "flags": [
     {
      "code": "TYPO_CORRECTED",
@@ -1080,7 +1045,7 @@
    "rawText": "The Kadambas, Pallavas, Chalukyas of Badami; Polity and Administration, Trade guilds, Literature; growth of Vaishnava and Saiva religions. Tamil Bhakit movement, Shankaracharya; Vedanta; Institutions of temple and temple architecture; Palas, Senas, Rashtrakutas, Paramaras, Polity and administration; Cultural aspects. Arab conquest of Sind; Alberuni, The Chaluky as of Kalyana, Cholas, Hoysalas, Pandyas; Polity and Administration; Local Government; Growth of art and architecture, religious sects, Institution of temple and Mathas, Agraharas, education and literature, economy and society.",
    "subjectKey": "history-optional",
    "key": "a2521d49b0946167",
-   "order": 68,
+   "order": 65,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1095,7 +1060,7 @@
    "rawText": "The Kadambas, Pallavas, Chalukyas of Badami; Polity and Administration, Trade guilds, Literature; growth of Vaishnava and Saiva religions. Tamil Bhakit movement, Shankaracharya; Vedanta; Institutions of temple and temple architecture; Palas, Senas, Rashtrakutas, Paramaras, Polity and administration; Cultural aspects. Arab conquest of Sind; Alberuni, The Chaluky as of Kalyana, Cholas, Hoysalas, Pandyas; Polity and Administration; Local Government; Growth of art and architecture, religious sects, Institution of temple and Mathas, Agraharas, education and literature, economy and society.",
    "subjectKey": "history-optional",
    "key": "c56fdbfe3784844d",
-   "order": 69,
+   "order": 66,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1110,7 +1075,7 @@
    "rawText": "The Kadambas, Pallavas, Chalukyas of Badami; Polity and Administration, Trade guilds, Literature; growth of Vaishnava and Saiva religions. Tamil Bhakit movement, Shankaracharya; Vedanta; Institutions of temple and temple architecture; Palas, Senas, Rashtrakutas, Paramaras, Polity and administration; Cultural aspects. Arab conquest of Sind; Alberuni, The Chaluky as of Kalyana, Cholas, Hoysalas, Pandyas; Polity and Administration; Local Government; Growth of art and architecture, religious sects, Institution of temple and Mathas, Agraharas, education and literature, economy and society.",
    "subjectKey": "history-optional",
    "key": "d13b30c12b58febd",
-   "order": 70,
+   "order": 67,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1125,7 +1090,7 @@
    "rawText": "The Kadambas, Pallavas, Chalukyas of Badami; Polity and Administration, Trade guilds, Literature; growth of Vaishnava and Saiva religions. Tamil Bhakit movement, Shankaracharya; Vedanta; Institutions of temple and temple architecture; Palas, Senas, Rashtrakutas, Paramaras, Polity and administration; Cultural aspects. Arab conquest of Sind; Alberuni, The Chaluky as of Kalyana, Cholas, Hoysalas, Pandyas; Polity and Administration; Local Government; Growth of art and architecture, religious sects, Institution of temple and Mathas, Agraharas, education and literature, economy and society.",
    "subjectKey": "history-optional",
    "key": "96b422e845172a2a",
-   "order": 71,
+   "order": 68,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1140,7 +1105,7 @@
    "rawText": "The Kadambas, Pallavas, Chalukyas of Badami; Polity and Administration, Trade guilds, Literature; growth of Vaishnava and Saiva religions. Tamil Bhakit movement, Shankaracharya; Vedanta; Institutions of temple and temple architecture; Palas, Senas, Rashtrakutas, Paramaras, Polity and administration; Cultural aspects. Arab conquest of Sind; Alberuni, The Chaluky as of Kalyana, Cholas, Hoysalas, Pandyas; Polity and Administration; Local Government; Growth of art and architecture, religious sects, Institution of temple and Mathas, Agraharas, education and literature, economy and society.",
    "subjectKey": "history-optional",
    "key": "9e0583362f2448c0",
-   "order": 72,
+   "order": 69,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1155,7 +1120,7 @@
    "rawText": "The Kadambas, Pallavas, Chalukyas of Badami; Polity and Administration, Trade guilds, Literature; growth of Vaishnava and Saiva religions. Tamil Bhakit movement, Shankaracharya; Vedanta; Institutions of temple and temple architecture; Palas, Senas, Rashtrakutas, Paramaras, Polity and administration; Cultural aspects. Arab conquest of Sind; Alberuni, The Chaluky as of Kalyana, Cholas, Hoysalas, Pandyas; Polity and Administration; Local Government; Growth of art and architecture, religious sects, Institution of temple and Mathas, Agraharas, education and literature, economy and society.",
    "subjectKey": "history-optional",
    "key": "e474c68c04ced233",
-   "order": 73,
+   "order": 70,
    "flags": [
     {
      "code": "TYPO_CORRECTED",
@@ -1175,7 +1140,7 @@
    "rawText": "The Kadambas, Pallavas, Chalukyas of Badami; Polity and Administration, Trade guilds, Literature; growth of Vaishnava and Saiva religions. Tamil Bhakit movement, Shankaracharya; Vedanta; Institutions of temple and temple architecture; Palas, Senas, Rashtrakutas, Paramaras, Polity and administration; Cultural aspects. Arab conquest of Sind; Alberuni, The Chaluky as of Kalyana, Cholas, Hoysalas, Pandyas; Polity and Administration; Local Government; Growth of art and architecture, religious sects, Institution of temple and Mathas, Agraharas, education and literature, economy and society.",
    "subjectKey": "history-optional",
    "key": "9f57915acb93165a",
-   "order": 74,
+   "order": 71,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1190,7 +1155,7 @@
    "rawText": "The Kadambas, Pallavas, Chalukyas of Badami; Polity and Administration, Trade guilds, Literature; growth of Vaishnava and Saiva religions. Tamil Bhakit movement, Shankaracharya; Vedanta; Institutions of temple and temple architecture; Palas, Senas, Rashtrakutas, Paramaras, Polity and administration; Cultural aspects. Arab conquest of Sind; Alberuni, The Chaluky as of Kalyana, Cholas, Hoysalas, Pandyas; Polity and Administration; Local Government; Growth of art and architecture, religious sects, Institution of temple and Mathas, Agraharas, education and literature, economy and society.",
    "subjectKey": "history-optional",
    "key": "5cef82c67e55ce5e",
-   "order": 75,
+   "order": 72,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1205,7 +1170,7 @@
    "rawText": "The Kadambas, Pallavas, Chalukyas of Badami; Polity and Administration, Trade guilds, Literature; growth of Vaishnava and Saiva religions. Tamil Bhakit movement, Shankaracharya; Vedanta; Institutions of temple and temple architecture; Palas, Senas, Rashtrakutas, Paramaras, Polity and administration; Cultural aspects. Arab conquest of Sind; Alberuni, The Chaluky as of Kalyana, Cholas, Hoysalas, Pandyas; Polity and Administration; Local Government; Growth of art and architecture, religious sects, Institution of temple and Mathas, Agraharas, education and literature, economy and society.",
    "subjectKey": "history-optional",
    "key": "f3fda84578bcbdf1",
-   "order": 76,
+   "order": 73,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1220,7 +1185,7 @@
    "rawText": "12. Themes in Early Indian Cultural History:",
    "subjectKey": "history-optional",
    "key": "c4d4c559f74d6a29",
-   "order": 77,
+   "order": 74,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1235,7 +1200,7 @@
    "rawText": "Languages and texts, major stages in the evolution of art and architecture, major philosophical thinkers and schools, ideas in Science and Mathematics.",
    "subjectKey": "history-optional",
    "key": "99d3d08b70bcb543",
-   "order": 78,
+   "order": 75,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1250,7 +1215,7 @@
    "rawText": "13. Early Medieval India, 750-1200:",
    "subjectKey": "history-optional",
    "key": "7c635ff3f7aa99a9",
-   "order": 79,
+   "order": 76,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1265,7 +1230,7 @@
    "rawText": "Polity: Major political developments in Northern India and the peninsula, origin and the rise of Rajputs.",
    "subjectKey": "history-optional",
    "key": "b9978e1528ca676e",
-   "order": 80,
+   "order": 77,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1280,7 +1245,7 @@
    "rawText": "The Cholas: administration, village economy and society “Indian Feudalism”.",
    "subjectKey": "history-optional",
    "key": "e417b1a0ddeb6136",
-   "order": 81,
+   "order": 78,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1295,7 +1260,7 @@
    "rawText": "Agrarian economy and urban settlements.",
    "subjectKey": "history-optional",
    "key": "457e20b2971b6b24",
-   "order": 82,
+   "order": 79,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1310,7 +1275,7 @@
    "rawText": "Trade and commerce.",
    "subjectKey": "history-optional",
    "key": "bd3cff0c13541fda",
-   "order": 83,
+   "order": 80,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1325,7 +1290,7 @@
    "rawText": "Society: the status of the Brahman and the new social order.",
    "subjectKey": "history-optional",
    "key": "27a9c7c9827bf85c",
-   "order": 84,
+   "order": 81,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1340,7 +1305,7 @@
    "rawText": "Condition of women.",
    "subjectKey": "history-optional",
    "key": "628bbf1a849d8a92",
-   "order": 85,
+   "order": 82,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1355,7 +1320,7 @@
    "rawText": "Indian science and technology.",
    "subjectKey": "history-optional",
    "key": "bb178ba9da2f2277",
-   "order": 86,
+   "order": 83,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1370,7 +1335,7 @@
    "rawText": "14. Cultural Traditions in India, 750-1200:",
    "subjectKey": "history-optional",
    "key": "a5185a0f2a70fee7",
-   "order": 87,
+   "order": 84,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1385,7 +1350,7 @@
    "rawText": "Philosophy: Skankaracharya and Vedanta, Ramanuja and Vishishtadvaita, Madhva and Brahma Mimansa.",
    "subjectKey": "history-optional",
    "key": "f6bb704046070470",
-   "order": 88,
+   "order": 85,
    "flags": [
     {
      "code": "TYPO_CORRECTED",
@@ -1405,7 +1370,7 @@
    "rawText": "Religion: Forms and features of religion, Tamil devotional cult, growth of Bhakti, Islam and its arrival in India, Sufism.",
    "subjectKey": "history-optional",
    "key": "2e5b042d7983c709",
-   "order": 89,
+   "order": 86,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1420,7 +1385,7 @@
    "rawText": "Literature: Literature in Sanskrit, growth of Tamil literature, literature in the newly developing languages, Kalhan's Rajtarangini, Alberuni's India.",
    "subjectKey": "history-optional",
    "key": "a4f4efad068a6f3b",
-   "order": 90,
+   "order": 87,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1435,7 +1400,7 @@
    "rawText": "Art and Architecture: Temple architecture, sculpture, painting.",
    "subjectKey": "history-optional",
    "key": "ba557a7a2c7670f5",
-   "order": 91,
+   "order": 88,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1450,7 +1415,7 @@
    "rawText": "15. The Thirteenth Century:",
    "subjectKey": "history-optional",
    "key": "84642f480222ece5",
-   "order": 92,
+   "order": 89,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1465,7 +1430,7 @@
    "rawText": "Establishment of the Delhi Sultanate: The Ghurian invasions - factors behind Ghurian success.",
    "subjectKey": "history-optional",
    "key": "26dae78d824ef2bd",
-   "order": 93,
+   "order": 90,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1480,7 +1445,7 @@
    "rawText": "Economic, Social and cultural consequences.",
    "subjectKey": "history-optional",
    "key": "b0509466e48dc779",
-   "order": 94,
+   "order": 91,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1495,7 +1460,7 @@
    "rawText": "Foundation of Delhi Sultanate and early Turkish Sultans.",
    "subjectKey": "history-optional",
    "key": "8b9ddb4e36cd5fea",
-   "order": 95,
+   "order": 92,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1510,7 +1475,7 @@
    "rawText": "Consolidation: The rule of Iltutmish and Balban.",
    "subjectKey": "history-optional",
    "key": "8a0ec55512c7d40c",
-   "order": 96,
+   "order": 93,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1525,7 +1490,7 @@
    "rawText": "16. The Fourteenth Century:",
    "subjectKey": "history-optional",
    "key": "1d2198f37260c7a6",
-   "order": 97,
+   "order": 94,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1540,7 +1505,7 @@
    "rawText": "“The Khalji Revolution”.",
    "subjectKey": "history-optional",
    "key": "908c381aba38160d",
-   "order": 98,
+   "order": 95,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1555,7 +1520,7 @@
    "rawText": "Alauddin Khalji: Conquests and territorial expansion, agrarian and economic measure.",
    "subjectKey": "history-optional",
    "key": "1bed14e498488a0c",
-   "order": 99,
+   "order": 96,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1570,7 +1535,7 @@
    "rawText": "Muhammad Tughluq: Major projects, agrarian measures, bureaucracy of Muhammad Tughluq.",
    "subjectKey": "history-optional",
    "key": "6747565cb14f1c0d",
-   "order": 100,
+   "order": 97,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1585,7 +1550,7 @@
    "rawText": "Firuz Tugluq: Agrarian measures, achievements in civil engineering and public works, decline of the Sultanate, foreign contacts and Ibn Battuta's account.",
    "subjectKey": "history-optional",
    "key": "d95f60f4f5b38af2",
-   "order": 101,
+   "order": 98,
    "flags": [
     {
      "code": "TYPO_CORRECTED",
@@ -1605,7 +1570,7 @@
    "rawText": "17. Society, Culture and Economy in the Thirteenth and Fourteenth Centuries:",
    "subjectKey": "history-optional",
    "key": "0ab31c0b8d883ca9",
-   "order": 102,
+   "order": 99,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1620,7 +1585,7 @@
    "rawText": "Society: composition of rural society, ruling classes, town dwellers, women, religious classes, caste and slavery under the Sultanate, Bhakti movement, Sufi movement.",
    "subjectKey": "history-optional",
    "key": "11ecbc7a71ec774c",
-   "order": 103,
+   "order": 100,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1635,7 +1600,7 @@
    "rawText": "Culture: Persian literature, literature in the regional languages of North India, literaute in the languages of South India, Sultanate architecture and new structural forms, painting, evolution of a composite culture.",
    "subjectKey": "history-optional",
    "key": "e9e8677aca6a4e36",
-   "order": 104,
+   "order": 101,
    "flags": [
     {
      "code": "TYPO_CORRECTED",
@@ -1655,7 +1620,7 @@
    "rawText": "Economy: Agricultural Production, rise of urban economy and non-agricultural production, trade and commerce.",
    "subjectKey": "history-optional",
    "key": "8caa589bfb1317bb",
-   "order": 105,
+   "order": 102,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1670,7 +1635,7 @@
    "rawText": "18. The Fifteenth and Early Sixteenth Century-Political Developments and Economy:",
    "subjectKey": "history-optional",
    "key": "1a23adadd00d01d0",
-   "order": 106,
+   "order": 103,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1685,7 +1650,7 @@
    "rawText": "Rise of Provincial Dynasties: Bengal, Kashmir (Zainul Abedin), Gujarat.",
    "subjectKey": "history-optional",
    "key": "2b0dc57775e3689c",
-   "order": 107,
+   "order": 104,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1700,7 +1665,7 @@
    "rawText": "Malwa, Bahmanids.",
    "subjectKey": "history-optional",
    "key": "a8bd89391273610e",
-   "order": 108,
+   "order": 105,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1715,7 +1680,7 @@
    "rawText": "The Vijayanagara Empire.",
    "subjectKey": "history-optional",
    "key": "a709d6c238bffb26",
-   "order": 109,
+   "order": 106,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1730,7 +1695,7 @@
    "rawText": "Lodis.",
    "subjectKey": "history-optional",
    "key": "fc2bf6eb40eba7bc",
-   "order": 110,
+   "order": 107,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1745,7 +1710,7 @@
    "rawText": "Mughal Empire, first phase: Babur, Humayun.",
    "subjectKey": "history-optional",
    "key": "670dbe4cddde9352",
-   "order": 111,
+   "order": 108,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1760,7 +1725,7 @@
    "rawText": "The Sur Empire: Sher Shah’s administration.",
    "subjectKey": "history-optional",
    "key": "f316aeba02f34b03",
-   "order": 112,
+   "order": 109,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1775,7 +1740,7 @@
    "rawText": "Portuguese colonial enterprise, Bhakti and Sufi Movements.",
    "subjectKey": "history-optional",
    "key": "b0d4e03f1269ad9d",
-   "order": 113,
+   "order": 110,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1790,7 +1755,7 @@
    "rawText": "19. The Fifteenth and Early Sixteenth Century- Society and culture:",
    "subjectKey": "history-optional",
    "key": "ab99d11acb271576",
-   "order": 114,
+   "order": 111,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1805,7 +1770,7 @@
    "rawText": "Regional cultures specificities.",
    "subjectKey": "history-optional",
    "key": "831a6fd5ac32ad2c",
-   "order": 115,
+   "order": 112,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1820,7 +1785,7 @@
    "rawText": "Literary traditions.",
    "subjectKey": "history-optional",
    "key": "b00712491113b011",
-   "order": 116,
+   "order": 113,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1835,7 +1800,7 @@
    "rawText": "Provincial architectural.",
    "subjectKey": "history-optional",
    "key": "319689f372ffa3bf",
-   "order": 117,
+   "order": 114,
    "flags": [
     {
      "code": "TYPO_CORRECTED",
@@ -1855,7 +1820,7 @@
    "rawText": "Society, culture, literature and the arts in Vijayanagara Empire.",
    "subjectKey": "history-optional",
    "key": "1c0564852d517001",
-   "order": 118,
+   "order": 115,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1870,7 +1835,7 @@
    "rawText": "20. Akbar:",
    "subjectKey": "history-optional",
    "key": "55394e10e1286870",
-   "order": 119,
+   "order": 116,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1885,7 +1850,7 @@
    "rawText": "Conquests and consolidation of empire.",
    "subjectKey": "history-optional",
    "key": "9b14c986783bc35e",
-   "order": 120,
+   "order": 117,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1900,7 +1865,7 @@
    "rawText": "Establishment of jagir and mansab systems.",
    "subjectKey": "history-optional",
    "key": "fb18ae9ec9a5f144",
-   "order": 121,
+   "order": 118,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1915,7 +1880,7 @@
    "rawText": "Rajput policy.",
    "subjectKey": "history-optional",
    "key": "29db3cf3ca5b3e09",
-   "order": 122,
+   "order": 119,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1930,7 +1895,7 @@
    "rawText": "Evolution of religious and social outlook. Theory of Sulh-i-kul and religious policy.",
    "subjectKey": "history-optional",
    "key": "8a3b67b7f6699997",
-   "order": 123,
+   "order": 120,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1945,7 +1910,7 @@
    "rawText": "Evolution of religious and social outlook. Theory of Sulh-i-kul and religious policy.",
    "subjectKey": "history-optional",
    "key": "02fce0ad69779085",
-   "order": 124,
+   "order": 121,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1960,7 +1925,7 @@
    "rawText": "Court patronage of art and technology.",
    "subjectKey": "history-optional",
    "key": "42c2902c85c637f2",
-   "order": 125,
+   "order": 122,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1975,7 +1940,7 @@
    "rawText": "21. Mughal Empire in the Seventeenth Century:",
    "subjectKey": "history-optional",
    "key": "1233e063e3fe0725",
-   "order": 126,
+   "order": 123,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -1990,7 +1955,7 @@
    "rawText": "Major administrative policies of Jahangir, Shahjahan and Aurangzeb.",
    "subjectKey": "history-optional",
    "key": "36fe5cf54221eafd",
-   "order": 127,
+   "order": 124,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2005,7 +1970,7 @@
    "rawText": "The Empire and the Zamindars.",
    "subjectKey": "history-optional",
    "key": "5da018524fe15e2d",
-   "order": 128,
+   "order": 125,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2020,7 +1985,7 @@
    "rawText": "Religious policies of Jahangir, Shahjahan and Aurangzeb.",
    "subjectKey": "history-optional",
    "key": "2f342bd762125483",
-   "order": 129,
+   "order": 126,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2035,7 +2000,7 @@
    "rawText": "Nature of the Mughal State.",
    "subjectKey": "history-optional",
    "key": "14472dd5b55dcd0d",
-   "order": 130,
+   "order": 127,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2050,7 +2015,7 @@
    "rawText": "Late Seventeenth Century crisis and the revolts.",
    "subjectKey": "history-optional",
    "key": "60ee01c3e2386210",
-   "order": 131,
+   "order": 128,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2065,7 +2030,7 @@
    "rawText": "The Ahom kingdom.",
    "subjectKey": "history-optional",
    "key": "ad8ccc99e878caa7",
-   "order": 132,
+   "order": 129,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2080,7 +2045,7 @@
    "rawText": "Shivaji and the early Maratha Kingdom.",
    "subjectKey": "history-optional",
    "key": "16eb3ea48235af16",
-   "order": 133,
+   "order": 130,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2095,7 +2060,7 @@
    "rawText": "22. Economy and society, in the 16th and 17th Centuries:",
    "subjectKey": "history-optional",
    "key": "dc60263dd3004d04",
-   "order": 134,
+   "order": 131,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2110,7 +2075,7 @@
    "rawText": "Population Agricultural and craft production.",
    "subjectKey": "history-optional",
    "key": "1dfb26aa00c4f8c3",
-   "order": 135,
+   "order": 132,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2125,7 +2090,7 @@
    "rawText": "Towns, commerce with Europe through Dutch, English and French companies : a trade revolution.",
    "subjectKey": "history-optional",
    "key": "c38b00b0fbfde1c1",
-   "order": 136,
+   "order": 133,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2140,7 +2105,7 @@
    "rawText": "Indian mercantile classes. Banking, insurance and credit systems.",
    "subjectKey": "history-optional",
    "key": "605ffac414c5ddba",
-   "order": 137,
+   "order": 134,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2155,7 +2120,7 @@
    "rawText": "Indian mercantile classes. Banking, insurance and credit systems.",
    "subjectKey": "history-optional",
    "key": "af94a51ee8d56e37",
-   "order": 138,
+   "order": 135,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2170,7 +2135,7 @@
    "rawText": "Conditions of peasants, Condition of Women.",
    "subjectKey": "history-optional",
    "key": "fa3c64a37d775cd9",
-   "order": 139,
+   "order": 136,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2185,7 +2150,7 @@
    "rawText": "Evolution of the Sikh community and the Khalsa Panth.",
    "subjectKey": "history-optional",
    "key": "74f7189930036bba",
-   "order": 140,
+   "order": 137,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2200,7 +2165,7 @@
    "rawText": "23. Culture during Mughal Empire:",
    "subjectKey": "history-optional",
    "key": "1c3466e40971396b",
-   "order": 141,
+   "order": 138,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2215,7 +2180,7 @@
    "rawText": "Persian histories and other literature.",
    "subjectKey": "history-optional",
    "key": "901ff170e489c7f9",
-   "order": 142,
+   "order": 139,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2230,7 +2195,7 @@
    "rawText": "Hindi and religious literatures.",
    "subjectKey": "history-optional",
    "key": "d71599f272ab6f2c",
-   "order": 143,
+   "order": 140,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2245,7 +2210,7 @@
    "rawText": "Mughal architecture.",
    "subjectKey": "history-optional",
    "key": "f0250bf7a41c7be1",
-   "order": 144,
+   "order": 141,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2260,7 +2225,7 @@
    "rawText": "Mughal painting.",
    "subjectKey": "history-optional",
    "key": "35be2aba143e1853",
-   "order": 145,
+   "order": 142,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2275,7 +2240,7 @@
    "rawText": "Provincial architecture and painting.",
    "subjectKey": "history-optional",
    "key": "f6b99872062d6f60",
-   "order": 146,
+   "order": 143,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2290,7 +2255,7 @@
    "rawText": "Classical music.",
    "subjectKey": "history-optional",
    "key": "ad93921ea037b37e",
-   "order": 147,
+   "order": 144,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2305,7 +2270,7 @@
    "rawText": "Science and technology.",
    "subjectKey": "history-optional",
    "key": "081c621086849ca3",
-   "order": 148,
+   "order": 145,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2320,7 +2285,7 @@
    "rawText": "24. The Eighteenth Century:",
    "subjectKey": "history-optional",
    "key": "b0f061b48b194016",
-   "order": 149,
+   "order": 146,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2335,7 +2300,7 @@
    "rawText": "Factors for the decline of the Mughal Empire.",
    "subjectKey": "history-optional",
    "key": "4dbb14d70d9c4176",
-   "order": 150,
+   "order": 147,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2350,7 +2315,7 @@
    "rawText": "The regional principalities: Nizam’s Deccan, Bengal, Awadh.",
    "subjectKey": "history-optional",
    "key": "f08edeaf52a3a75a",
-   "order": 151,
+   "order": 148,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2365,7 +2330,7 @@
    "rawText": "Maratha ascendancy under the Peshwas.",
    "subjectKey": "history-optional",
    "key": "e96e92494ed21807",
-   "order": 152,
+   "order": 149,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2380,7 +2345,7 @@
    "rawText": "The Maratha fiscal and financial system.",
    "subjectKey": "history-optional",
    "key": "ac2b679335c8ccfd",
-   "order": 153,
+   "order": 150,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2395,7 +2360,7 @@
    "rawText": "Emergence of Afghan power Battle of Panipat, 1761.",
    "subjectKey": "history-optional",
    "key": "b3eda0e9b0e95d99",
-   "order": 154,
+   "order": 151,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2410,7 +2375,7 @@
    "rawText": "State of, political, cultural and economic, on eve of the British conquest.",
    "subjectKey": "history-optional",
    "key": "7bd3d93e9ed3ddde",
-   "order": 155,
+   "order": 152,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2425,7 +2390,7 @@
    "rawText": "PAPER – II",
    "subjectKey": "history-optional",
    "key": "f3e6c31543419f9a",
-   "order": 156,
+   "order": 153,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2440,7 +2405,7 @@
    "rawText": "1. European Penetration into India:",
    "subjectKey": "history-optional",
    "key": "15a22a8a1def82d9",
-   "order": 157,
+   "order": 154,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2455,7 +2420,7 @@
    "rawText": "The Early European Settlements; The Portuguese and the Dutch; The English and the French East India Companies; Their struggle for supremacy; Carnatic Wars; Bengal-The conflict between the English and the Nawabs of Bengal; Siraj and the English; The Battle of Plassey; Significance of Plassey.",
    "subjectKey": "history-optional",
    "key": "efb6a39307719c4f",
-   "order": 158,
+   "order": 155,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2470,7 +2435,7 @@
    "rawText": "The Early European Settlements; The Portuguese and the Dutch; The English and the French East India Companies; Their struggle for supremacy; Carnatic Wars; Bengal-The conflict between the English and the Nawabs of Bengal; Siraj and the English; The Battle of Plassey; Significance of Plassey.",
    "subjectKey": "history-optional",
    "key": "ad1afc71365bddd5",
-   "order": 159,
+   "order": 156,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2485,7 +2450,7 @@
    "rawText": "The Early European Settlements; The Portuguese and the Dutch; The English and the French East India Companies; Their struggle for supremacy; Carnatic Wars; Bengal-The conflict between the English and the Nawabs of Bengal; Siraj and the English; The Battle of Plassey; Significance of Plassey.",
    "subjectKey": "history-optional",
    "key": "1949e3532ce3b7c1",
-   "order": 160,
+   "order": 157,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2500,7 +2465,7 @@
    "rawText": "The Early European Settlements; The Portuguese and the Dutch; The English and the French East India Companies; Their struggle for supremacy; Carnatic Wars; Bengal-The conflict between the English and the Nawabs of Bengal; Siraj and the English; The Battle of Plassey; Significance of Plassey.",
    "subjectKey": "history-optional",
    "key": "e9926ffcf9139920",
-   "order": 161,
+   "order": 158,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2515,7 +2480,7 @@
    "rawText": "The Early European Settlements; The Portuguese and the Dutch; The English and the French East India Companies; Their struggle for supremacy; Carnatic Wars; Bengal-The conflict between the English and the Nawabs of Bengal; Siraj and the English; The Battle of Plassey; Significance of Plassey.",
    "subjectKey": "history-optional",
    "key": "41e9fa94a639db81",
-   "order": 162,
+   "order": 159,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2530,7 +2495,7 @@
    "rawText": "The Early European Settlements; The Portuguese and the Dutch; The English and the French East India Companies; Their struggle for supremacy; Carnatic Wars; Bengal-The conflict between the English and the Nawabs of Bengal; Siraj and the English; The Battle of Plassey; Significance of Plassey.",
    "subjectKey": "history-optional",
    "key": "d7265094c6b50013",
-   "order": 163,
+   "order": 160,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2545,7 +2510,7 @@
    "rawText": "The Early European Settlements; The Portuguese and the Dutch; The English and the French East India Companies; Their struggle for supremacy; Carnatic Wars; Bengal-The conflict between the English and the Nawabs of Bengal; Siraj and the English; The Battle of Plassey; Significance of Plassey.",
    "subjectKey": "history-optional",
    "key": "2ff85cb7298d41d0",
-   "order": 164,
+   "order": 161,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2560,7 +2525,7 @@
    "rawText": "The Early European Settlements; The Portuguese and the Dutch; The English and the French East India Companies; Their struggle for supremacy; Carnatic Wars; Bengal-The conflict between the English and the Nawabs of Bengal; Siraj and the English; The Battle of Plassey; Significance of Plassey.",
    "subjectKey": "history-optional",
    "key": "e607382320659d5c",
-   "order": 165,
+   "order": 162,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2575,7 +2540,7 @@
    "rawText": "The Early European Settlements; The Portuguese and the Dutch; The English and the French East India Companies; Their struggle for supremacy; Carnatic Wars; Bengal-The conflict between the English and the Nawabs of Bengal; Siraj and the English; The Battle of Plassey; Significance of Plassey.",
    "subjectKey": "history-optional",
    "key": "cb46631511725dd6",
-   "order": 166,
+   "order": 163,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2590,7 +2555,7 @@
    "rawText": "2. British Expansion in India:",
    "subjectKey": "history-optional",
    "key": "4e63a5b4995723ff",
-   "order": 167,
+   "order": 164,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2605,7 +2570,7 @@
    "rawText": "Bengal-Mir Jafar and Mir Kasim; The Battle of Buxar; Mysore; The Marathas; The three Anglo-Maratha Wars; The Punjab.",
    "subjectKey": "history-optional",
    "key": "930d338013e2a323",
-   "order": 168,
+   "order": 165,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2620,7 +2585,7 @@
    "rawText": "Bengal-Mir Jafar and Mir Kasim; The Battle of Buxar; Mysore; The Marathas; The three Anglo-Maratha Wars; The Punjab.",
    "subjectKey": "history-optional",
    "key": "43bbb97b46b9b196",
-   "order": 169,
+   "order": 166,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2635,7 +2600,7 @@
    "rawText": "Bengal-Mir Jafar and Mir Kasim; The Battle of Buxar; Mysore; The Marathas; The three Anglo-Maratha Wars; The Punjab.",
    "subjectKey": "history-optional",
    "key": "a675e9d71ccdecb8",
-   "order": 170,
+   "order": 167,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2650,7 +2615,7 @@
    "rawText": "Bengal-Mir Jafar and Mir Kasim; The Battle of Buxar; Mysore; The Marathas; The three Anglo-Maratha Wars; The Punjab.",
    "subjectKey": "history-optional",
    "key": "7011ae99336625fc",
-   "order": 171,
+   "order": 168,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2665,7 +2630,7 @@
    "rawText": "Bengal-Mir Jafar and Mir Kasim; The Battle of Buxar; Mysore; The Marathas; The three Anglo-Maratha Wars; The Punjab.",
    "subjectKey": "history-optional",
    "key": "c53a740f8efe9547",
-   "order": 172,
+   "order": 169,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2680,7 +2645,7 @@
    "rawText": "Bengal-Mir Jafar and Mir Kasim; The Battle of Buxar; Mysore; The Marathas; The three Anglo-Maratha Wars; The Punjab.",
    "subjectKey": "history-optional",
    "key": "7107e76a51b99561",
-   "order": 173,
+   "order": 170,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2695,7 +2660,7 @@
    "rawText": "3. Early Structure of the British Raj:",
    "subjectKey": "history-optional",
    "key": "dcbed6195df72dd3",
-   "order": 174,
+   "order": 171,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2710,7 +2675,7 @@
    "rawText": "The Early administrative structure; From diarchy to direct contol; The Regulating Act (1773); The Pitt's India Act (1784); The Charter Act (1833); The Voice of free trade and the changing character of British colonial rule; The English utilitarian and India.",
    "subjectKey": "history-optional",
    "key": "dcc470b73780c676",
-   "order": 175,
+   "order": 172,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2725,7 +2690,7 @@
    "rawText": "The Early administrative structure; From diarchy to direct contol; The Regulating Act (1773); The Pitt's India Act (1784); The Charter Act (1833); The Voice of free trade and the changing character of British colonial rule; The English utilitarian and India.",
    "subjectKey": "history-optional",
    "key": "a84439cd05ac0076",
-   "order": 176,
+   "order": 173,
    "flags": [
     {
      "code": "TYPO_CORRECTED",
@@ -2745,7 +2710,7 @@
    "rawText": "The Early administrative structure; From diarchy to direct contol; The Regulating Act (1773); The Pitt's India Act (1784); The Charter Act (1833); The Voice of free trade and the changing character of British colonial rule; The English utilitarian and India.",
    "subjectKey": "history-optional",
    "key": "e7daa6e2001c597f",
-   "order": 177,
+   "order": 174,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2760,7 +2725,7 @@
    "rawText": "The Early administrative structure; From diarchy to direct contol; The Regulating Act (1773); The Pitt's India Act (1784); The Charter Act (1833); The Voice of free trade and the changing character of British colonial rule; The English utilitarian and India.",
    "subjectKey": "history-optional",
    "key": "0600dae9761121b6",
-   "order": 178,
+   "order": 175,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2775,7 +2740,7 @@
    "rawText": "The Early administrative structure; From diarchy to direct contol; The Regulating Act (1773); The Pitt's India Act (1784); The Charter Act (1833); The Voice of free trade and the changing character of British colonial rule; The English utilitarian and India.",
    "subjectKey": "history-optional",
    "key": "24ad45e60606be26",
-   "order": 179,
+   "order": 176,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2790,7 +2755,7 @@
    "rawText": "The Early administrative structure; From diarchy to direct contol; The Regulating Act (1773); The Pitt's India Act (1784); The Charter Act (1833); The Voice of free trade and the changing character of British colonial rule; The English utilitarian and India.",
    "subjectKey": "history-optional",
    "key": "3e8ea50317d2f8cd",
-   "order": 180,
+   "order": 177,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2805,7 +2770,7 @@
    "rawText": "The Early administrative structure; From diarchy to direct contol; The Regulating Act (1773); The Pitt's India Act (1784); The Charter Act (1833); The Voice of free trade and the changing character of British colonial rule; The English utilitarian and India.",
    "subjectKey": "history-optional",
    "key": "7442ddb95e681a35",
-   "order": 181,
+   "order": 178,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2820,7 +2785,7 @@
    "rawText": "4. Economic Impact of British Colonial Rule:",
    "subjectKey": "history-optional",
    "key": "fe58a78b6357b459",
-   "order": 182,
+   "order": 179,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2835,7 +2800,7 @@
    "rawText": "(a) Land revenue settlements in British India; The Permanent Settlement; Ryotwari Settlement; Mahalwari Settlement; Economic impact of the revenue arrangements; Commercialization of agriculture; Rise of landless agrarian labourers; Impoverishment of the rural society.",
    "subjectKey": "history-optional",
    "key": "22c247add7de7e93",
-   "order": 183,
+   "order": 180,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2850,7 +2815,7 @@
    "rawText": "(a) Land revenue settlements in British India; The Permanent Settlement; Ryotwari Settlement; Mahalwari Settlement; Economic impact of the revenue arrangements; Commercialization of agriculture; Rise of landless agrarian labourers; Impoverishment of the rural society.",
    "subjectKey": "history-optional",
    "key": "4a89a6cf76bb31b2",
-   "order": 184,
+   "order": 181,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2865,7 +2830,7 @@
    "rawText": "(a) Land revenue settlements in British India; The Permanent Settlement; Ryotwari Settlement; Mahalwari Settlement; Economic impact of the revenue arrangements; Commercialization of agriculture; Rise of landless agrarian labourers; Impoverishment of the rural society.",
    "subjectKey": "history-optional",
    "key": "62e0e838f35efabe",
-   "order": 185,
+   "order": 182,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2880,7 +2845,7 @@
    "rawText": "(a) Land revenue settlements in British India; The Permanent Settlement; Ryotwari Settlement; Mahalwari Settlement; Economic impact of the revenue arrangements; Commercialization of agriculture; Rise of landless agrarian labourers; Impoverishment of the rural society.",
    "subjectKey": "history-optional",
    "key": "28ac8f00ffc2660f",
-   "order": 186,
+   "order": 183,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2895,7 +2860,7 @@
    "rawText": "(a) Land revenue settlements in British India; The Permanent Settlement; Ryotwari Settlement; Mahalwari Settlement; Economic impact of the revenue arrangements; Commercialization of agriculture; Rise of landless agrarian labourers; Impoverishment of the rural society.",
    "subjectKey": "history-optional",
    "key": "0922f4a2d65685a6",
-   "order": 187,
+   "order": 184,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2910,7 +2875,7 @@
    "rawText": "(a) Land revenue settlements in British India; The Permanent Settlement; Ryotwari Settlement; Mahalwari Settlement; Economic impact of the revenue arrangements; Commercialization of agriculture; Rise of landless agrarian labourers; Impoverishment of the rural society.",
    "subjectKey": "history-optional",
    "key": "ecd41e3409585cc4",
-   "order": 188,
+   "order": 185,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2925,7 +2890,7 @@
    "rawText": "(a) Land revenue settlements in British India; The Permanent Settlement; Ryotwari Settlement; Mahalwari Settlement; Economic impact of the revenue arrangements; Commercialization of agriculture; Rise of landless agrarian labourers; Impoverishment of the rural society.",
    "subjectKey": "history-optional",
    "key": "c9c7e8b6f08a5346",
-   "order": 189,
+   "order": 186,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2940,7 +2905,7 @@
    "rawText": "(a) Land revenue settlements in British India; The Permanent Settlement; Ryotwari Settlement; Mahalwari Settlement; Economic impact of the revenue arrangements; Commercialization of agriculture; Rise of landless agrarian labourers; Impoverishment of the rural society.",
    "subjectKey": "history-optional",
    "key": "efab4a6401e7b780",
-   "order": 190,
+   "order": 187,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2955,7 +2920,7 @@
    "rawText": "(b) Dislocation of traditional trade and commerce; De-industrialisation; Decline of traditional crafts; Drain of wealth; Economic transformation of India; Railroad and communication network including telegraph and postal services; Famine and poverty in the rural interior; European business enterprise and its limitations.",
    "subjectKey": "history-optional",
    "key": "538987cfb4cbbdb7",
-   "order": 191,
+   "order": 188,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2970,7 +2935,7 @@
    "rawText": "(b) Dislocation of traditional trade and commerce; De-industrialisation; Decline of traditional crafts; Drain of wealth; Economic transformation of India; Railroad and communication network including telegraph and postal services; Famine and poverty in the rural interior; European business enterprise and its limitations.",
    "subjectKey": "history-optional",
    "key": "64bb98e104ab53a3",
-   "order": 192,
+   "order": 189,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -2985,7 +2950,7 @@
    "rawText": "(b) Dislocation of traditional trade and commerce; De-industrialisation; Decline of traditional crafts; Drain of wealth; Economic transformation of India; Railroad and communication network including telegraph and postal services; Famine and poverty in the rural interior; European business enterprise and its limitations.",
    "subjectKey": "history-optional",
    "key": "41c1deee1277ddab",
-   "order": 193,
+   "order": 190,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3000,7 +2965,7 @@
    "rawText": "(b) Dislocation of traditional trade and commerce; De-industrialisation; Decline of traditional crafts; Drain of wealth; Economic transformation of India; Railroad and communication network including telegraph and postal services; Famine and poverty in the rural interior; European business enterprise and its limitations.",
    "subjectKey": "history-optional",
    "key": "f0283251ee4628d0",
-   "order": 194,
+   "order": 191,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3015,7 +2980,7 @@
    "rawText": "(b) Dislocation of traditional trade and commerce; De-industrialisation; Decline of traditional crafts; Drain of wealth; Economic transformation of India; Railroad and communication network including telegraph and postal services; Famine and poverty in the rural interior; European business enterprise and its limitations.",
    "subjectKey": "history-optional",
    "key": "857111030edecb23",
-   "order": 195,
+   "order": 192,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3030,7 +2995,7 @@
    "rawText": "(b) Dislocation of traditional trade and commerce; De-industrialisation; Decline of traditional crafts; Drain of wealth; Economic transformation of India; Railroad and communication network including telegraph and postal services; Famine and poverty in the rural interior; European business enterprise and its limitations.",
    "subjectKey": "history-optional",
    "key": "f072f0938445ee3c",
-   "order": 196,
+   "order": 193,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3045,7 +3010,7 @@
    "rawText": "(b) Dislocation of traditional trade and commerce; De-industrialisation; Decline of traditional crafts; Drain of wealth; Economic transformation of India; Railroad and communication network including telegraph and postal services; Famine and poverty in the rural interior; European business enterprise and its limitations.",
    "subjectKey": "history-optional",
    "key": "876f4ae80899e525",
-   "order": 197,
+   "order": 194,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3060,7 +3025,7 @@
    "rawText": "(b) Dislocation of traditional trade and commerce; De-industrialisation; Decline of traditional crafts; Drain of wealth; Economic transformation of India; Railroad and communication network including telegraph and postal services; Famine and poverty in the rural interior; European business enterprise and its limitations.",
    "subjectKey": "history-optional",
    "key": "164e1a34084c6dc6",
-   "order": 198,
+   "order": 195,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3075,7 +3040,7 @@
    "rawText": "5. Social and Cultural Developments:",
    "subjectKey": "history-optional",
    "key": "ec27ff937e124491",
-   "order": 199,
+   "order": 196,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3090,7 +3055,7 @@
    "rawText": "The state of indigenous education, its dislocation; Orientalist-Anglicist controversy, The introduction of western education in India; The rise of press, literature and public opinion; The rise of modern vernacular literature; Progress of Science; Christian missionary activities in India",
    "subjectKey": "history-optional",
    "key": "83599e9818f6398d",
-   "order": 200,
+   "order": 197,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3105,7 +3070,7 @@
    "rawText": "The state of indigenous education, its dislocation; Orientalist-Anglicist controversy, The introduction of western education in India; The rise of press, literature and public opinion; The rise of modern vernacular literature; Progress of Science; Christian missionary activities in India",
    "subjectKey": "history-optional",
    "key": "f3ff494b8996b952",
-   "order": 201,
+   "order": 198,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3120,7 +3085,7 @@
    "rawText": "The state of indigenous education, its dislocation; Orientalist-Anglicist controversy, The introduction of western education in India; The rise of press, literature and public opinion; The rise of modern vernacular literature; Progress of Science; Christian missionary activities in India",
    "subjectKey": "history-optional",
    "key": "f1fee878b4b1a6bb",
-   "order": 202,
+   "order": 199,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3135,7 +3100,7 @@
    "rawText": "The state of indigenous education, its dislocation; Orientalist-Anglicist controversy, The introduction of western education in India; The rise of press, literature and public opinion; The rise of modern vernacular literature; Progress of Science; Christian missionary activities in India",
    "subjectKey": "history-optional",
    "key": "4f5bcc92be5923e7",
-   "order": 203,
+   "order": 200,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3150,7 +3115,7 @@
    "rawText": "The state of indigenous education, its dislocation; Orientalist-Anglicist controversy, The introduction of western education in India; The rise of press, literature and public opinion; The rise of modern vernacular literature; Progress of Science; Christian missionary activities in India",
    "subjectKey": "history-optional",
    "key": "e66c49458d432712",
-   "order": 204,
+   "order": 201,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3165,7 +3130,7 @@
    "rawText": "The state of indigenous education, its dislocation; Orientalist-Anglicist controversy, The introduction of western education in India; The rise of press, literature and public opinion; The rise of modern vernacular literature; Progress of Science; Christian missionary activities in India",
    "subjectKey": "history-optional",
    "key": "f2b7b44a7b0e4744",
-   "order": 205,
+   "order": 202,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3180,7 +3145,7 @@
    "rawText": "6. Social and Religious Reform Movements in Bengal and Other Areas:",
    "subjectKey": "history-optional",
    "key": "95e542f770236dee",
-   "order": 206,
+   "order": 203,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3195,7 +3160,7 @@
    "rawText": "Ram Mohan Roy, The Brahmo Movement; Devendranath Tagore; Iswarchandra Vidyasagar; The Young Bengal Movement; Dayanada Saraswati; The social reform movements in India including Sati, widow remarriage, child marriage etc.; The contribution of Indian renaissance to the growth of modern India; Islamic revivalism-the Feraizi and Wahabi Movements.",
    "subjectKey": "history-optional",
    "key": "e6b021c9283325c3",
-   "order": 207,
+   "order": 204,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3210,7 +3175,7 @@
    "rawText": "Ram Mohan Roy, The Brahmo Movement; Devendranath Tagore; Iswarchandra Vidyasagar; The Young Bengal Movement; Dayanada Saraswati; The social reform movements in India including Sati, widow remarriage, child marriage etc.; The contribution of Indian renaissance to the growth of modern India; Islamic revivalism-the Feraizi and Wahabi Movements.",
    "subjectKey": "history-optional",
    "key": "ca9d75381cdb1325",
-   "order": 208,
+   "order": 205,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3225,7 +3190,7 @@
    "rawText": "Ram Mohan Roy, The Brahmo Movement; Devendranath Tagore; Iswarchandra Vidyasagar; The Young Bengal Movement; Dayanada Saraswati; The social reform movements in India including Sati, widow remarriage, child marriage etc.; The contribution of Indian renaissance to the growth of modern India; Islamic revivalism-the Feraizi and Wahabi Movements.",
    "subjectKey": "history-optional",
    "key": "477c052a875e86ed",
-   "order": 209,
+   "order": 206,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3240,7 +3205,7 @@
    "rawText": "Ram Mohan Roy, The Brahmo Movement; Devendranath Tagore; Iswarchandra Vidyasagar; The Young Bengal Movement; Dayanada Saraswati; The social reform movements in India including Sati, widow remarriage, child marriage etc.; The contribution of Indian renaissance to the growth of modern India; Islamic revivalism-the Feraizi and Wahabi Movements.",
    "subjectKey": "history-optional",
    "key": "f211c90a7c7bf39b",
-   "order": 210,
+   "order": 207,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3255,7 +3220,7 @@
    "rawText": "Ram Mohan Roy, The Brahmo Movement; Devendranath Tagore; Iswarchandra Vidyasagar; The Young Bengal Movement; Dayanada Saraswati; The social reform movements in India including Sati, widow remarriage, child marriage etc.; The contribution of Indian renaissance to the growth of modern India; Islamic revivalism-the Feraizi and Wahabi Movements.",
    "subjectKey": "history-optional",
    "key": "50bdf295024d38fa",
-   "order": 211,
+   "order": 208,
    "flags": [
     {
      "code": "TYPO_CORRECTED",
@@ -3275,7 +3240,7 @@
    "rawText": "Ram Mohan Roy, The Brahmo Movement; Devendranath Tagore; Iswarchandra Vidyasagar; The Young Bengal Movement; Dayanada Saraswati; The social reform movements in India including Sati, widow remarriage, child marriage etc.; The contribution of Indian renaissance to the growth of modern India; Islamic revivalism-the Feraizi and Wahabi Movements.",
    "subjectKey": "history-optional",
    "key": "e7c160468738d652",
-   "order": 212,
+   "order": 209,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3290,7 +3255,7 @@
    "rawText": "Ram Mohan Roy, The Brahmo Movement; Devendranath Tagore; Iswarchandra Vidyasagar; The Young Bengal Movement; Dayanada Saraswati; The social reform movements in India including Sati, widow remarriage, child marriage etc.; The contribution of Indian renaissance to the growth of modern India; Islamic revivalism-the Feraizi and Wahabi Movements.",
    "subjectKey": "history-optional",
    "key": "1fd0f6b8b14c6212",
-   "order": 213,
+   "order": 210,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3305,7 +3270,7 @@
    "rawText": "Ram Mohan Roy, The Brahmo Movement; Devendranath Tagore; Iswarchandra Vidyasagar; The Young Bengal Movement; Dayanada Saraswati; The social reform movements in India including Sati, widow remarriage, child marriage etc.; The contribution of Indian renaissance to the growth of modern India; Islamic revivalism-the Feraizi and Wahabi Movements.",
    "subjectKey": "history-optional",
    "key": "f1320dbdf6689695",
-   "order": 214,
+   "order": 211,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3320,7 +3285,7 @@
    "rawText": "7. Indian Response to British Rule:",
    "subjectKey": "history-optional",
    "key": "85b8512fe2ed70c8",
-   "order": 215,
+   "order": 212,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3335,7 +3300,7 @@
    "rawText": "Peasant movement and tribal uprisings in the 18th and 19th centuries including the Rangpur Dhing (1783), the Kol Rebellion (1832), the Mopla Rebellion in Malabar (1841-1920), the Santal Hul (1855), Indigo Rebellion (1859-60), Deccan Uprising (1875) and the Munda Ulgulan (1899-1900); The Great Revolt of 1857 — Origin, character, casuses of failure, the consequences; The shift in the character of peasant uprisings in the post-1857 period; the peasant movements of the 1920s and 1930s.",
    "subjectKey": "history-optional",
    "key": "93fb2afa9095bba8",
-   "order": 216,
+   "order": 213,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3350,7 +3315,7 @@
    "rawText": "Peasant movement and tribal uprisings in the 18th and 19th centuries including the Rangpur Dhing (1783), the Kol Rebellion (1832), the Mopla Rebellion in Malabar (1841-1920), the Santal Hul (1855), Indigo Rebellion (1859-60), Deccan Uprising (1875) and the Munda Ulgulan (1899-1900); The Great Revolt of 1857 — Origin, character, casuses of failure, the consequences; The shift in the character of peasant uprisings in the post-1857 period; the peasant movements of the 1920s and 1930s.",
    "subjectKey": "history-optional",
    "key": "e9938be9c354b108",
-   "order": 217,
+   "order": 214,
    "flags": [
     {
      "code": "TYPO_CORRECTED",
@@ -3370,7 +3335,7 @@
    "rawText": "Peasant movement and tribal uprisings in the 18th and 19th centuries including the Rangpur Dhing (1783), the Kol Rebellion (1832), the Mopla Rebellion in Malabar (1841-1920), the Santal Hul (1855), Indigo Rebellion (1859-60), Deccan Uprising (1875) and the Munda Ulgulan (1899-1900); The Great Revolt of 1857 — Origin, character, casuses of failure, the consequences; The shift in the character of peasant uprisings in the post-1857 period; the peasant movements of the 1920s and 1930s.",
    "subjectKey": "history-optional",
    "key": "8df318f98d6df933",
-   "order": 218,
+   "order": 215,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3385,7 +3350,7 @@
    "rawText": "Peasant movement and tribal uprisings in the 18th and 19th centuries including the Rangpur Dhing (1783), the Kol Rebellion (1832), the Mopla Rebellion in Malabar (1841-1920), the Santal Hul (1855), Indigo Rebellion (1859-60), Deccan Uprising (1875) and the Munda Ulgulan (1899-1900); The Great Revolt of 1857 — Origin, character, casuses of failure, the consequences; The shift in the character of peasant uprisings in the post-1857 period; the peasant movements of the 1920s and 1930s.",
    "subjectKey": "history-optional",
    "key": "edab1ec1cb7826dd",
-   "order": 219,
+   "order": 216,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3400,7 +3365,7 @@
    "rawText": "8. Factors leading to the birth of Indian Nationalism; Politics of Association; The Foundation of the Indian National Congress; The Safety-valve thesis relating to the",
    "subjectKey": "history-optional",
    "key": "65e407496457176c",
-   "order": 220,
+   "order": 217,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3415,7 +3380,7 @@
    "rawText": "Factors leading to the birth of Indian Nationalism;",
    "subjectKey": "history-optional",
    "key": "88b444fc4e272e12",
-   "order": 221,
+   "order": 218,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3430,7 +3395,7 @@
    "rawText": "Politics of Association; The Foundation of the Indian National Congress; The Safety-valve thesis relating to the birth of the Congress; Programme and objectives of Early Congress; the social composition of early Congress leadership; the Moderates and Extremists; The Partition of Bengal (1905); The Swadeshi Movement in Bengal; the economic and political aspects of Swadeshi Movement; The beginning of revolutionary extremism in India.",
    "subjectKey": "history-optional",
    "key": "74b93b869468f62d",
-   "order": 222,
+   "order": 219,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3445,7 +3410,7 @@
    "rawText": "Politics of Association; The Foundation of the Indian National Congress; The Safety-valve thesis relating to the birth of the Congress; Programme and objectives of Early Congress; the social composition of early Congress leadership; the Moderates and Extremists; The Partition of Bengal (1905); The Swadeshi Movement in Bengal; the economic and political aspects of Swadeshi Movement; The beginning of revolutionary extremism in India.",
    "subjectKey": "history-optional",
    "key": "9a856b12e56df65e",
-   "order": 223,
+   "order": 220,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3460,7 +3425,7 @@
    "rawText": "Politics of Association; The Foundation of the Indian National Congress; The Safety-valve thesis relating to the birth of the Congress; Programme and objectives of Early Congress; the social composition of early Congress leadership; the Moderates and Extremists; The Partition of Bengal (1905); The Swadeshi Movement in Bengal; the economic and political aspects of Swadeshi Movement; The beginning of revolutionary extremism in India.",
    "subjectKey": "history-optional",
    "key": "4ecc87e97819749a",
-   "order": 224,
+   "order": 221,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3475,7 +3440,7 @@
    "rawText": "Politics of Association; The Foundation of the Indian National Congress; The Safety-valve thesis relating to the birth of the Congress; Programme and objectives of Early Congress; the social composition of early Congress leadership; the Moderates and Extremists; The Partition of Bengal (1905); The Swadeshi Movement in Bengal; the economic and political aspects of Swadeshi Movement; The beginning of revolutionary extremism in India.",
    "subjectKey": "history-optional",
    "key": "fc1e90caa53c2b22",
-   "order": 225,
+   "order": 222,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3490,7 +3455,7 @@
    "rawText": "Politics of Association; The Foundation of the Indian National Congress; The Safety-valve thesis relating to the birth of the Congress; Programme and objectives of Early Congress; the social composition of early Congress leadership; the Moderates and Extremists; The Partition of Bengal (1905); The Swadeshi Movement in Bengal; the economic and political aspects of Swadeshi Movement; The beginning of revolutionary extremism in India.",
    "subjectKey": "history-optional",
    "key": "e1c59e001d144d4b",
-   "order": 226,
+   "order": 223,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3505,7 +3470,7 @@
    "rawText": "Politics of Association; The Foundation of the Indian National Congress; The Safety-valve thesis relating to the birth of the Congress; Programme and objectives of Early Congress; the social composition of early Congress leadership; the Moderates and Extremists; The Partition of Bengal (1905); The Swadeshi Movement in Bengal; the economic and political aspects of Swadeshi Movement; The beginning of revolutionary extremism in India.",
    "subjectKey": "history-optional",
    "key": "6f80731245a1b8ba",
-   "order": 227,
+   "order": 224,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3520,7 +3485,7 @@
    "rawText": "Politics of Association; The Foundation of the Indian National Congress; The Safety-valve thesis relating to the birth of the Congress; Programme and objectives of Early Congress; the social composition of early Congress leadership; the Moderates and Extremists; The Partition of Bengal (1905); The Swadeshi Movement in Bengal; the economic and political aspects of Swadeshi Movement; The beginning of revolutionary extremism in India.",
    "subjectKey": "history-optional",
    "key": "c6a4cca30d1343e1",
-   "order": 228,
+   "order": 225,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3535,7 +3500,7 @@
    "rawText": "Politics of Association; The Foundation of the Indian National Congress; The Safety-valve thesis relating to the birth of the Congress; Programme and objectives of Early Congress; the social composition of early Congress leadership; the Moderates and Extremists; The Partition of Bengal (1905); The Swadeshi Movement in Bengal; the economic and political aspects of Swadeshi Movement; The beginning of revolutionary extremism in India.",
    "subjectKey": "history-optional",
    "key": "709b15dd55c3f2cd",
-   "order": 229,
+   "order": 226,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3550,7 +3515,7 @@
    "rawText": "Politics of Association; The Foundation of the Indian National Congress; The Safety-valve thesis relating to the birth of the Congress; Programme and objectives of Early Congress; the social composition of early Congress leadership; the Moderates and Extremists; The Partition of Bengal (1905); The Swadeshi Movement in Bengal; the economic and political aspects of Swadeshi Movement; The beginning of revolutionary extremism in India.",
    "subjectKey": "history-optional",
    "key": "b9ea3a13e3159e55",
-   "order": 230,
+   "order": 227,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3565,7 +3530,7 @@
    "rawText": "Politics of Association; The Foundation of the Indian National Congress; The Safety-valve thesis relating to the birth of the Congress; Programme and objectives of Early Congress; the social composition of early Congress leadership; the Moderates and Extremists; The Partition of Bengal (1905); The Swadeshi Movement in Bengal; the economic and political aspects of Swadeshi Movement; The beginning of revolutionary extremism in India.",
    "subjectKey": "history-optional",
    "key": "66b7eca2772a3915",
-   "order": 231,
+   "order": 228,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3580,7 +3545,7 @@
    "rawText": "9. Rise of Gandhi; Character of Gandhian nationalism; Gandhi's popular appeal; Rowlatt Satyagraha; the Khilafat Movement; the Non-cooperation Movement;",
    "subjectKey": "history-optional",
    "key": "8f3512d69b8adb0f",
-   "order": 232,
+   "order": 229,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3595,7 +3560,7 @@
    "rawText": "Rise of Gandhi; Character of Gandhian nationalism;",
    "subjectKey": "history-optional",
    "key": "eabacfcdb54790fb",
-   "order": 233,
+   "order": 230,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3610,7 +3575,7 @@
    "rawText": "Rise of Gandhi; Character of Gandhian nationalism;",
    "subjectKey": "history-optional",
    "key": "ada6911ffb55ea98",
-   "order": 234,
+   "order": 231,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3625,7 +3590,7 @@
    "rawText": "Gandhi's popular appeal; Rowlatt Satyagraha; the Khilafat Movement; the Non-cooperation Movement; National politics from the end of the Non-cooperation movement to the beginning of the Civil Disobedience Movement; the two phases of the Civil Disobedience Movement; Simon Commission; The Nehru Report; the Round Table Conferences; Nationalism and the Peasant Movements; Nationalism and Working class movements; Women and Indian youth and students in Indian politics (1885-1947); the election of 1937 and the formation of ministries; Cripps Mission; the Quit India Movement; the Wavell Plan; The Cabinet Mission.",
    "subjectKey": "history-optional",
    "key": "7b15ca81ac0a54d4",
-   "order": 235,
+   "order": 232,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3640,7 +3605,7 @@
    "rawText": "Gandhi's popular appeal; Rowlatt Satyagraha; the Khilafat Movement; the Non-cooperation Movement; National politics from the end of the Non-cooperation movement to the beginning of the Civil Disobedience Movement; the two phases of the Civil Disobedience Movement; Simon Commission; The Nehru Report; the Round Table Conferences; Nationalism and the Peasant Movements; Nationalism and Working class movements; Women and Indian youth and students in Indian politics (1885-1947); the election of 1937 and the formation of ministries; Cripps Mission; the Quit India Movement; the Wavell Plan; The Cabinet Mission.",
    "subjectKey": "history-optional",
    "key": "70f4ec8204f36c4b",
-   "order": 236,
+   "order": 233,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3655,7 +3620,7 @@
    "rawText": "Gandhi's popular appeal; Rowlatt Satyagraha; the Khilafat Movement; the Non-cooperation Movement; National politics from the end of the Non-cooperation movement to the beginning of the Civil Disobedience Movement; the two phases of the Civil Disobedience Movement; Simon Commission; The Nehru Report; the Round Table Conferences; Nationalism and the Peasant Movements; Nationalism and Working class movements; Women and Indian youth and students in Indian politics (1885-1947); the election of 1937 and the formation of ministries; Cripps Mission; the Quit India Movement; the Wavell Plan; The Cabinet Mission.",
    "subjectKey": "history-optional",
    "key": "358ec33d0c1e4e45",
-   "order": 237,
+   "order": 234,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3670,7 +3635,7 @@
    "rawText": "Gandhi's popular appeal; Rowlatt Satyagraha; the Khilafat Movement; the Non-cooperation Movement; National politics from the end of the Non-cooperation movement to the beginning of the Civil Disobedience Movement; the two phases of the Civil Disobedience Movement; Simon Commission; The Nehru Report; the Round Table Conferences; Nationalism and the Peasant Movements; Nationalism and Working class movements; Women and Indian youth and students in Indian politics (1885-1947); the election of 1937 and the formation of ministries; Cripps Mission; the Quit India Movement; the Wavell Plan; The Cabinet Mission.",
    "subjectKey": "history-optional",
    "key": "8ef51ac8101ed681",
-   "order": 238,
+   "order": 235,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3685,7 +3650,7 @@
    "rawText": "Gandhi's popular appeal; Rowlatt Satyagraha; the Khilafat Movement; the Non-cooperation Movement; National politics from the end of the Non-cooperation movement to the beginning of the Civil Disobedience Movement; the two phases of the Civil Disobedience Movement; Simon Commission; The Nehru Report; the Round Table Conferences; Nationalism and the Peasant Movements; Nationalism and Working class movements; Women and Indian youth and students in Indian politics (1885-1947); the election of 1937 and the formation of ministries; Cripps Mission; the Quit India Movement; the Wavell Plan; The Cabinet Mission.",
    "subjectKey": "history-optional",
    "key": "c18f959dea7a558a",
-   "order": 239,
+   "order": 236,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3700,7 +3665,7 @@
    "rawText": "Gandhi's popular appeal; Rowlatt Satyagraha; the Khilafat Movement; the Non-cooperation Movement; National politics from the end of the Non-cooperation movement to the beginning of the Civil Disobedience Movement; the two phases of the Civil Disobedience Movement; Simon Commission; The Nehru Report; the Round Table Conferences; Nationalism and the Peasant Movements; Nationalism and Working class movements; Women and Indian youth and students in Indian politics (1885-1947); the election of 1937 and the formation of ministries; Cripps Mission; the Quit India Movement; the Wavell Plan; The Cabinet Mission.",
    "subjectKey": "history-optional",
    "key": "c42a87da3d6a33a5",
-   "order": 240,
+   "order": 237,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3715,7 +3680,7 @@
    "rawText": "Gandhi's popular appeal; Rowlatt Satyagraha; the Khilafat Movement; the Non-cooperation Movement; National politics from the end of the Non-cooperation movement to the beginning of the Civil Disobedience Movement; the two phases of the Civil Disobedience Movement; Simon Commission; The Nehru Report; the Round Table Conferences; Nationalism and the Peasant Movements; Nationalism and Working class movements; Women and Indian youth and students in Indian politics (1885-1947); the election of 1937 and the formation of ministries; Cripps Mission; the Quit India Movement; the Wavell Plan; The Cabinet Mission.",
    "subjectKey": "history-optional",
    "key": "5fa49c4a404e64ba",
-   "order": 241,
+   "order": 238,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3730,7 +3695,7 @@
    "rawText": "Gandhi's popular appeal; Rowlatt Satyagraha; the Khilafat Movement; the Non-cooperation Movement; National politics from the end of the Non-cooperation movement to the beginning of the Civil Disobedience Movement; the two phases of the Civil Disobedience Movement; Simon Commission; The Nehru Report; the Round Table Conferences; Nationalism and the Peasant Movements; Nationalism and Working class movements; Women and Indian youth and students in Indian politics (1885-1947); the election of 1937 and the formation of ministries; Cripps Mission; the Quit India Movement; the Wavell Plan; The Cabinet Mission.",
    "subjectKey": "history-optional",
    "key": "8f85ef86574be24b",
-   "order": 242,
+   "order": 239,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3745,7 +3710,7 @@
    "rawText": "Gandhi's popular appeal; Rowlatt Satyagraha; the Khilafat Movement; the Non-cooperation Movement; National politics from the end of the Non-cooperation movement to the beginning of the Civil Disobedience Movement; the two phases of the Civil Disobedience Movement; Simon Commission; The Nehru Report; the Round Table Conferences; Nationalism and the Peasant Movements; Nationalism and Working class movements; Women and Indian youth and students in Indian politics (1885-1947); the election of 1937 and the formation of ministries; Cripps Mission; the Quit India Movement; the Wavell Plan; The Cabinet Mission.",
    "subjectKey": "history-optional",
    "key": "340c218902286de7",
-   "order": 243,
+   "order": 240,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3760,7 +3725,7 @@
    "rawText": "Gandhi's popular appeal; Rowlatt Satyagraha; the Khilafat Movement; the Non-cooperation Movement; National politics from the end of the Non-cooperation movement to the beginning of the Civil Disobedience Movement; the two phases of the Civil Disobedience Movement; Simon Commission; The Nehru Report; the Round Table Conferences; Nationalism and the Peasant Movements; Nationalism and Working class movements; Women and Indian youth and students in Indian politics (1885-1947); the election of 1937 and the formation of ministries; Cripps Mission; the Quit India Movement; the Wavell Plan; The Cabinet Mission.",
    "subjectKey": "history-optional",
    "key": "f5a22c879375d746",
-   "order": 244,
+   "order": 241,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3775,7 +3740,7 @@
    "rawText": "Gandhi's popular appeal; Rowlatt Satyagraha; the Khilafat Movement; the Non-cooperation Movement; National politics from the end of the Non-cooperation movement to the beginning of the Civil Disobedience Movement; the two phases of the Civil Disobedience Movement; Simon Commission; The Nehru Report; the Round Table Conferences; Nationalism and the Peasant Movements; Nationalism and Working class movements; Women and Indian youth and students in Indian politics (1885-1947); the election of 1937 and the formation of ministries; Cripps Mission; the Quit India Movement; the Wavell Plan; The Cabinet Mission.",
    "subjectKey": "history-optional",
    "key": "f654a19c209b0636",
-   "order": 245,
+   "order": 242,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3790,7 +3755,7 @@
    "rawText": "Gandhi's popular appeal; Rowlatt Satyagraha; the Khilafat Movement; the Non-cooperation Movement; National politics from the end of the Non-cooperation movement to the beginning of the Civil Disobedience Movement; the two phases of the Civil Disobedience Movement; Simon Commission; The Nehru Report; the Round Table Conferences; Nationalism and the Peasant Movements; Nationalism and Working class movements; Women and Indian youth and students in Indian politics (1885-1947); the election of 1937 and the formation of ministries; Cripps Mission; the Quit India Movement; the Wavell Plan; The Cabinet Mission.",
    "subjectKey": "history-optional",
    "key": "82e6735a1b02ae28",
-   "order": 246,
+   "order": 243,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3805,7 +3770,7 @@
    "rawText": "Gandhi's popular appeal; Rowlatt Satyagraha; the Khilafat Movement; the Non-cooperation Movement; National politics from the end of the Non-cooperation movement to the beginning of the Civil Disobedience Movement; the two phases of the Civil Disobedience Movement; Simon Commission; The Nehru Report; the Round Table Conferences; Nationalism and the Peasant Movements; Nationalism and Working class movements; Women and Indian youth and students in Indian politics (1885-1947); the election of 1937 and the formation of ministries; Cripps Mission; the Quit India Movement; the Wavell Plan; The Cabinet Mission.",
    "subjectKey": "history-optional",
    "key": "cc5d7637aeb43ead",
-   "order": 247,
+   "order": 244,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3820,7 +3785,7 @@
    "rawText": "Gandhi's popular appeal; Rowlatt Satyagraha; the Khilafat Movement; the Non-cooperation Movement; National politics from the end of the Non-cooperation movement to the beginning of the Civil Disobedience Movement; the two phases of the Civil Disobedience Movement; Simon Commission; The Nehru Report; the Round Table Conferences; Nationalism and the Peasant Movements; Nationalism and Working class movements; Women and Indian youth and students in Indian politics (1885-1947); the election of 1937 and the formation of ministries; Cripps Mission; the Quit India Movement; the Wavell Plan; The Cabinet Mission.",
    "subjectKey": "history-optional",
    "key": "030fe75746b67fc1",
-   "order": 248,
+   "order": 245,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3835,7 +3800,7 @@
    "rawText": "Gandhi's popular appeal; Rowlatt Satyagraha; the Khilafat Movement; the Non-cooperation Movement; National politics from the end of the Non-cooperation movement to the beginning of the Civil Disobedience Movement; the two phases of the Civil Disobedience Movement; Simon Commission; The Nehru Report; the Round Table Conferences; Nationalism and the Peasant Movements; Nationalism and Working class movements; Women and Indian youth and students in Indian politics (1885-1947); the election of 1937 and the formation of ministries; Cripps Mission; the Quit India Movement; the Wavell Plan; The Cabinet Mission.",
    "subjectKey": "history-optional",
    "key": "35235c0278bc9875",
-   "order": 249,
+   "order": 246,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3850,7 +3815,7 @@
    "rawText": "Gandhi's popular appeal; Rowlatt Satyagraha; the Khilafat Movement; the Non-cooperation Movement; National politics from the end of the Non-cooperation movement to the beginning of the Civil Disobedience Movement; the two phases of the Civil Disobedience Movement; Simon Commission; The Nehru Report; the Round Table Conferences; Nationalism and the Peasant Movements; Nationalism and Working class movements; Women and Indian youth and students in Indian politics (1885-1947); the election of 1937 and the formation of ministries; Cripps Mission; the Quit India Movement; the Wavell Plan; The Cabinet Mission.",
    "subjectKey": "history-optional",
    "key": "ff4620f77243e4a7",
-   "order": 250,
+   "order": 247,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3865,7 +3830,7 @@
    "rawText": "Gandhi's popular appeal; Rowlatt Satyagraha; the Khilafat Movement; the Non-cooperation Movement; National politics from the end of the Non-cooperation movement to the beginning of the Civil Disobedience Movement; the two phases of the Civil Disobedience Movement; Simon Commission; The Nehru Report; the Round Table Conferences; Nationalism and the Peasant Movements; Nationalism and Working class movements; Women and Indian youth and students in Indian politics (1885-1947); the election of 1937 and the formation of ministries; Cripps Mission; the Quit India Movement; the Wavell Plan; The Cabinet Mission.",
    "subjectKey": "history-optional",
    "key": "b08f93f8fb4132a9",
-   "order": 251,
+   "order": 248,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3880,7 +3845,7 @@
    "rawText": "10. Constitutional Developments in the Colonial India between 1858 and 1935.",
    "subjectKey": "history-optional",
    "key": "d9b604999be70d1f",
-   "order": 252,
+   "order": 249,
    "flags": [
     {
      "code": "EMPTY_HEADING",
@@ -3900,7 +3865,7 @@
    "rawText": "11. Other strands in the National Movement.",
    "subjectKey": "history-optional",
    "key": "17cffdb1adeb36ab",
-   "order": 253,
+   "order": 250,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3915,8 +3880,13 @@
    "rawText": "The Revolutionaries: Bengal, the Punjab, Maharashtra, U.P. the Madras Presidency, Outside India. The Left; The Left within the Congress: Jawaharlal Nehru, Subhas Chandra Bose, the Congress Socialist Party; the Communist Party of India, other left parties.",
    "subjectKey": "history-optional",
    "key": "e78bba9d21da3f8c",
-   "order": 254,
-   "flags": [],
+   "order": 251,
+   "flags": [
+    {
+     "code": "PSEUDO_HEADING",
+     "detail": "The phrases after the colon were grouped under this label — check the grouping matches your reading"
+    }
+   ],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
   },
@@ -3930,7 +3900,7 @@
    "rawText": "The Revolutionaries: Bengal, the Punjab, Maharashtra, U.P. the Madras Presidency, Outside India. The Left; The Left within the Congress: Jawaharlal Nehru, Subhas Chandra Bose, the Congress Socialist Party; the Communist Party of India, other left parties.",
    "subjectKey": "history-optional",
    "key": "e7930743f0d1b8c2",
-   "order": 255,
+   "order": 252,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3945,7 +3915,7 @@
    "rawText": "The Revolutionaries: Bengal, the Punjab, Maharashtra, U.P. the Madras Presidency, Outside India. The Left; The Left within the Congress: Jawaharlal Nehru, Subhas Chandra Bose, the Congress Socialist Party; the Communist Party of India, other left parties.",
    "subjectKey": "history-optional",
    "key": "80500cba52afbbdb",
-   "order": 256,
+   "order": 253,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3960,7 +3930,7 @@
    "rawText": "The Revolutionaries: Bengal, the Punjab, Maharashtra, U.P. the Madras Presidency, Outside India. The Left; The Left within the Congress: Jawaharlal Nehru, Subhas Chandra Bose, the Congress Socialist Party; the Communist Party of India, other left parties.",
    "subjectKey": "history-optional",
    "key": "be0bac6041397082",
-   "order": 257,
+   "order": 254,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3975,7 +3945,7 @@
    "rawText": "The Revolutionaries: Bengal, the Punjab, Maharashtra, U.P. the Madras Presidency, Outside India. The Left; The Left within the Congress: Jawaharlal Nehru, Subhas Chandra Bose, the Congress Socialist Party; the Communist Party of India, other left parties.",
    "subjectKey": "history-optional",
    "key": "0afe8c512adc0154",
-   "order": 258,
+   "order": 255,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -3990,7 +3960,7 @@
    "rawText": "12. Politics of Separatism; the Muslim League; the Hindu Mahasabha; Communalism and the politics of partition; Transfer of power; Independence.",
    "subjectKey": "history-optional",
    "key": "86205240c7fe2106",
-   "order": 259,
+   "order": 256,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4005,7 +3975,7 @@
    "rawText": "Politics of Separatism; the Muslim League; the Hindu Mahasabha;",
    "subjectKey": "history-optional",
    "key": "5d413439fb5ddbd3",
-   "order": 260,
+   "order": 257,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4020,7 +3990,7 @@
    "rawText": "Politics of Separatism; the Muslim League; the Hindu Mahasabha;",
    "subjectKey": "history-optional",
    "key": "e37a3e11f8aeff31",
-   "order": 261,
+   "order": 258,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4035,7 +4005,7 @@
    "rawText": "Politics of Separatism; the Muslim League; the Hindu Mahasabha;",
    "subjectKey": "history-optional",
    "key": "c6034abe1b126502",
-   "order": 262,
+   "order": 259,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4050,7 +4020,7 @@
    "rawText": "Communalism and the politics of partition; Transfer of power; Independence.",
    "subjectKey": "history-optional",
    "key": "3b6375375ca5fa58",
-   "order": 263,
+   "order": 260,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4065,7 +4035,7 @@
    "rawText": "Communalism and the politics of partition; Transfer of power; Independence.",
    "subjectKey": "history-optional",
    "key": "625b5dd3b239a11f",
-   "order": 264,
+   "order": 261,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4080,7 +4050,7 @@
    "rawText": "Communalism and the politics of partition; Transfer of power; Independence.",
    "subjectKey": "history-optional",
    "key": "5ad2c1daf2f7a0dd",
-   "order": 265,
+   "order": 262,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4095,7 +4065,7 @@
    "rawText": "13. Consolidation as a Nation; Nehru's Foreign Policy; India and her neighbours (1947-1964); The linguistic reorganisation of States (1935-1947); Regionalism and",
    "subjectKey": "history-optional",
    "key": "9864cc58351a6df3",
-   "order": 266,
+   "order": 263,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4110,7 +4080,7 @@
    "rawText": "Consolidation as a Nation;",
    "subjectKey": "history-optional",
    "key": "33def2eb865777db",
-   "order": 267,
+   "order": 264,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4125,7 +4095,7 @@
    "rawText": "Nehru's Foreign Policy; India and her neighbours (1947-1964); The linguistic reorganisation of States (1935-1947); Regionalism and regional inequality; Integration of Princely States; Princes in electoral politics; the Question of National Language.",
    "subjectKey": "history-optional",
    "key": "7dac108d774134b3",
-   "order": 268,
+   "order": 265,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4140,7 +4110,7 @@
    "rawText": "Nehru's Foreign Policy; India and her neighbours (1947-1964); The linguistic reorganisation of States (1935-1947); Regionalism and regional inequality; Integration of Princely States; Princes in electoral politics; the Question of National Language.",
    "subjectKey": "history-optional",
    "key": "e1eeb9548c5c0fa1",
-   "order": 269,
+   "order": 266,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4155,7 +4125,7 @@
    "rawText": "Nehru's Foreign Policy; India and her neighbours (1947-1964); The linguistic reorganisation of States (1935-1947); Regionalism and regional inequality; Integration of Princely States; Princes in electoral politics; the Question of National Language.",
    "subjectKey": "history-optional",
    "key": "b96c5a4a85c4f5ba",
-   "order": 270,
+   "order": 267,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4170,7 +4140,7 @@
    "rawText": "Nehru's Foreign Policy; India and her neighbours (1947-1964); The linguistic reorganisation of States (1935-1947); Regionalism and regional inequality; Integration of Princely States; Princes in electoral politics; the Question of National Language.",
    "subjectKey": "history-optional",
    "key": "19e2b7f3298ae2d5",
-   "order": 271,
+   "order": 268,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4185,7 +4155,7 @@
    "rawText": "Nehru's Foreign Policy; India and her neighbours (1947-1964); The linguistic reorganisation of States (1935-1947); Regionalism and regional inequality; Integration of Princely States; Princes in electoral politics; the Question of National Language.",
    "subjectKey": "history-optional",
    "key": "e891e54c56d60783",
-   "order": 272,
+   "order": 269,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4200,7 +4170,7 @@
    "rawText": "Nehru's Foreign Policy; India and her neighbours (1947-1964); The linguistic reorganisation of States (1935-1947); Regionalism and regional inequality; Integration of Princely States; Princes in electoral politics; the Question of National Language.",
    "subjectKey": "history-optional",
    "key": "374c54fbcd16e279",
-   "order": 273,
+   "order": 270,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4215,7 +4185,7 @@
    "rawText": "Nehru's Foreign Policy; India and her neighbours (1947-1964); The linguistic reorganisation of States (1935-1947); Regionalism and regional inequality; Integration of Princely States; Princes in electoral politics; the Question of National Language.",
    "subjectKey": "history-optional",
    "key": "d9e7d4b2a3aeaf80",
-   "order": 274,
+   "order": 271,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4230,7 +4200,7 @@
    "rawText": "14. Caste and Ethnicity after 1947; Backward Castes and Tribes in post-colonial electoral politics; Dalit movements.",
    "subjectKey": "history-optional",
    "key": "b2afad3a60924739",
-   "order": 275,
+   "order": 272,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4245,7 +4215,7 @@
    "rawText": "Caste and Ethnicity after 1947;",
    "subjectKey": "history-optional",
    "key": "9ecb7e49ff6bd8ca",
-   "order": 276,
+   "order": 273,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4260,7 +4230,7 @@
    "rawText": "Backward Castes and Tribes in post-colonial electoral politics; Dalit movements.",
    "subjectKey": "history-optional",
    "key": "3ce4b06a504ae7b3",
-   "order": 277,
+   "order": 274,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4275,7 +4245,7 @@
    "rawText": "Backward Castes and Tribes in post-colonial electoral politics; Dalit movements.",
    "subjectKey": "history-optional",
    "key": "fe9198a097604a78",
-   "order": 278,
+   "order": 275,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4290,7 +4260,7 @@
    "rawText": "15. Economic development and political change; Land reforms; the politics of planning and rural reconstruction; Ecology and environmental policy in post-colonial",
    "subjectKey": "history-optional",
    "key": "4209e3853fc8b4c1",
-   "order": 279,
+   "order": 276,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4305,7 +4275,7 @@
    "rawText": "Economic development and political change;",
    "subjectKey": "history-optional",
    "key": "3f6efe206f77c85c",
-   "order": 280,
+   "order": 277,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4320,7 +4290,7 @@
    "rawText": "Land reforms; the politics of planning and rural reconstruction; Ecology and environmental policy in post-colonial India; Progress of Science.",
    "subjectKey": "history-optional",
    "key": "3acf885ad724fd6e",
-   "order": 281,
+   "order": 278,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4335,7 +4305,7 @@
    "rawText": "Land reforms; the politics of planning and rural reconstruction; Ecology and environmental policy in post-colonial India; Progress of Science.",
    "subjectKey": "history-optional",
    "key": "cde17d6941d89bfb",
-   "order": 282,
+   "order": 279,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4350,7 +4320,7 @@
    "rawText": "Land reforms; the politics of planning and rural reconstruction; Ecology and environmental policy in post-colonial India; Progress of Science.",
    "subjectKey": "history-optional",
    "key": "af32a268db77c4da",
-   "order": 283,
+   "order": 280,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4365,7 +4335,7 @@
    "rawText": "Land reforms; the politics of planning and rural reconstruction; Ecology and environmental policy in post-colonial India; Progress of Science.",
    "subjectKey": "history-optional",
    "key": "2f1ec9e8e15cd9d0",
-   "order": 284,
+   "order": 281,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4380,7 +4350,7 @@
    "rawText": "16. Enlightenment and Modern ideas:",
    "subjectKey": "history-optional",
    "key": "a220144c95dd58f4",
-   "order": 285,
+   "order": 282,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4395,7 +4365,7 @@
    "rawText": "(i) Major Ideas of Enlightenment: Kant, Rousseau.",
    "subjectKey": "history-optional",
    "key": "9d02948df6353295",
-   "order": 286,
+   "order": 283,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4410,7 +4380,7 @@
    "rawText": "(ii) Spread of Enlightenment in the colonies.",
    "subjectKey": "history-optional",
    "key": "5d8c59f83716528c",
-   "order": 287,
+   "order": 284,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4425,7 +4395,7 @@
    "rawText": "(iii) Rise of socialist ideas (up to Marx); spread of Marxian Socialism.",
    "subjectKey": "history-optional",
    "key": "7cabd4a5eda9a099",
-   "order": 288,
+   "order": 285,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4440,7 +4410,7 @@
    "rawText": "(iii) Rise of socialist ideas (up to Marx); spread of Marxian Socialism.",
    "subjectKey": "history-optional",
    "key": "3310d0b782d2b062",
-   "order": 289,
+   "order": 286,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4455,7 +4425,7 @@
    "rawText": "17. Origins of Modern Politics:",
    "subjectKey": "history-optional",
    "key": "1838c6c3456cb2f3",
-   "order": 290,
+   "order": 287,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4470,7 +4440,7 @@
    "rawText": "(i) European States System.",
    "subjectKey": "history-optional",
    "key": "fc73bb5de3e65e6f",
-   "order": 291,
+   "order": 288,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4485,7 +4455,7 @@
    "rawText": "(ii) American Revolution and the Constitution.",
    "subjectKey": "history-optional",
    "key": "56d7b894e4becb9b",
-   "order": 292,
+   "order": 289,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4500,7 +4470,7 @@
    "rawText": "(iii) French Revolution and Aftermath, 1789-1815.",
    "subjectKey": "history-optional",
    "key": "498f54298bb130a3",
-   "order": 293,
+   "order": 290,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4515,7 +4485,7 @@
    "rawText": "(iv) American Civil War with reference to Abraham Lincoln and the abolition of slavery.",
    "subjectKey": "history-optional",
    "key": "26ee9920dfb978ee",
-   "order": 294,
+   "order": 291,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4530,7 +4500,7 @@
    "rawText": "(v) British Democratic politics, 1815-1850: Parliamentary Reformers, Free Traders, Chartists.",
    "subjectKey": "history-optional",
    "key": "7deff42eb4a5b188",
-   "order": 295,
+   "order": 292,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4545,7 +4515,7 @@
    "rawText": "18. Industrialization:",
    "subjectKey": "history-optional",
    "key": "4bf014bff3120c61",
-   "order": 296,
+   "order": 293,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4560,7 +4530,7 @@
    "rawText": "(i) English Industrial Revolution: Causes and Impact on Society.",
    "subjectKey": "history-optional",
    "key": "b145f8b37b8b304e",
-   "order": 297,
+   "order": 294,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4575,7 +4545,7 @@
    "rawText": "(ii) Industrialization in other countries: USA, Germany, Russia, Japan.",
    "subjectKey": "history-optional",
    "key": "8bfbe0fbeccfbba5",
-   "order": 298,
+   "order": 295,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4590,7 +4560,7 @@
    "rawText": "(iii) Industrialization and Globalization.",
    "subjectKey": "history-optional",
    "key": "9f1fac24decd306e",
-   "order": 299,
+   "order": 296,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4605,7 +4575,7 @@
    "rawText": "19. Nation-State System:",
    "subjectKey": "history-optional",
    "key": "cfe0bee81d59f51e",
-   "order": 300,
+   "order": 297,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4620,7 +4590,7 @@
    "rawText": "(i) Rise of Nationalism in 19th century.",
    "subjectKey": "history-optional",
    "key": "950fbfc673994a51",
-   "order": 301,
+   "order": 298,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4635,7 +4605,7 @@
    "rawText": "(ii) Nationalism: State-building in Germany and Italy.",
    "subjectKey": "history-optional",
    "key": "676617370664647a",
-   "order": 302,
+   "order": 299,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4650,7 +4620,7 @@
    "rawText": "(iii) Disintegration of Empires in the face of the emergence of nationalities across the World.",
    "subjectKey": "history-optional",
    "key": "d196a4ce42b3be48",
-   "order": 303,
+   "order": 300,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4665,7 +4635,7 @@
    "rawText": "20. Imperialism and Colonialism:",
    "subjectKey": "history-optional",
    "key": "31191cfdd1e68a37",
-   "order": 304,
+   "order": 301,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4680,7 +4650,7 @@
    "rawText": "(i) South and South-East Asia.",
    "subjectKey": "history-optional",
    "key": "3be8dc4f18e475d2",
-   "order": 305,
+   "order": 302,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4695,7 +4665,7 @@
    "rawText": "(ii) Latin America and South Africa.",
    "subjectKey": "history-optional",
    "key": "80f44d8536ad4daf",
-   "order": 306,
+   "order": 303,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4710,7 +4680,7 @@
    "rawText": "(iii) Australia.",
    "subjectKey": "history-optional",
    "key": "c214ac02045f964b",
-   "order": 307,
+   "order": 304,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4725,7 +4695,7 @@
    "rawText": "(iv) Imperialism and free trade: Rise of neo-imperialism.",
    "subjectKey": "history-optional",
    "key": "c1640cbd527fac52",
-   "order": 308,
+   "order": 305,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4740,7 +4710,7 @@
    "rawText": "21. Revolution and Counter-Revolution:",
    "subjectKey": "history-optional",
    "key": "fc6daa33afa3c618",
-   "order": 309,
+   "order": 306,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4755,7 +4725,7 @@
    "rawText": "(i) 19th Century European revolutions.",
    "subjectKey": "history-optional",
    "key": "71f53fa8a3baa789",
-   "order": 310,
+   "order": 307,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4770,7 +4740,7 @@
    "rawText": "(ii) The Russian Revolution of 1917-1921.",
    "subjectKey": "history-optional",
    "key": "158649bda33c9b42",
-   "order": 311,
+   "order": 308,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4785,7 +4755,7 @@
    "rawText": "(iii) Fascist Counter-Revolution, Italy and Germany.",
    "subjectKey": "history-optional",
    "key": "20a189a2d4fc9668",
-   "order": 312,
+   "order": 309,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4800,7 +4770,7 @@
    "rawText": "(iv) The Chinese Revolution of 1949.",
    "subjectKey": "history-optional",
    "key": "8ea574459a7f3d2b",
-   "order": 313,
+   "order": 310,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4815,7 +4785,7 @@
    "rawText": "22. World War:",
    "subjectKey": "history-optional",
    "key": "3db89edf454d3934",
-   "order": 314,
+   "order": 311,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4830,7 +4800,7 @@
    "rawText": "(i) 1st and 2nd World Wars as Total Wars: Societal implications.",
    "subjectKey": "history-optional",
    "key": "8c9cb1ef6bda4ea5",
-   "order": 315,
+   "order": 312,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4845,7 +4815,7 @@
    "rawText": "(ii) World War I: Causes and Consequences.",
    "subjectKey": "history-optional",
    "key": "3ac4219e77656282",
-   "order": 316,
+   "order": 313,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4860,7 +4830,7 @@
    "rawText": "(iii) World War II: Causes and Consequences.",
    "subjectKey": "history-optional",
    "key": "5f9b36627ecf18cc",
-   "order": 317,
+   "order": 314,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4875,7 +4845,7 @@
    "rawText": "23. The World after World War II:",
    "subjectKey": "history-optional",
    "key": "2007355ee435080a",
-   "order": 318,
+   "order": 315,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4890,7 +4860,7 @@
    "rawText": "(i) Emergence of Two power blocs.",
    "subjectKey": "history-optional",
    "key": "12cdd393cad5f547",
-   "order": 319,
+   "order": 316,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4905,7 +4875,7 @@
    "rawText": "(ii) Emergence of Third World and non-alignment.",
    "subjectKey": "history-optional",
    "key": "a18d383d2425f6eb",
-   "order": 320,
+   "order": 317,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4920,7 +4890,7 @@
    "rawText": "(iii) UNO and the global disputes.",
    "subjectKey": "history-optional",
    "key": "174e9cfdabc5db6d",
-   "order": 321,
+   "order": 318,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4935,7 +4905,7 @@
    "rawText": "24. Liberation from Colonial Rule:",
    "subjectKey": "history-optional",
    "key": "4859f59ef1da3a1e",
-   "order": 322,
+   "order": 319,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4950,7 +4920,7 @@
    "rawText": "(i) Latin America-Bolivar.",
    "subjectKey": "history-optional",
    "key": "1261f9dd1cf3550d",
-   "order": 323,
+   "order": 320,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4965,7 +4935,7 @@
    "rawText": "(ii) Arab World-Egypt.",
    "subjectKey": "history-optional",
    "key": "59168075bd08d927",
-   "order": 324,
+   "order": 321,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4980,7 +4950,7 @@
    "rawText": "(iii) Africa-Apartheid to Democracy.",
    "subjectKey": "history-optional",
    "key": "044ba2c6bfd69941",
-   "order": 325,
+   "order": 322,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -4995,7 +4965,7 @@
    "rawText": "(iv) South-East Asia-Vietnam.",
    "subjectKey": "history-optional",
    "key": "73ffed44ab147590",
-   "order": 326,
+   "order": 323,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -5010,7 +4980,7 @@
    "rawText": "25. Decolonization and Underdevelopment:",
    "subjectKey": "history-optional",
    "key": "b82b1638b554c1d4",
-   "order": 327,
+   "order": 324,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -5025,7 +4995,7 @@
    "rawText": "(i) Factors constraining Development; Latin America, Africa.",
    "subjectKey": "history-optional",
    "key": "face2f535cc381b9",
-   "order": 328,
+   "order": 325,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -5040,7 +5010,7 @@
    "rawText": "(i) Factors constraining Development; Latin America, Africa.",
    "subjectKey": "history-optional",
    "key": "cacef7e563c7da9a",
-   "order": 329,
+   "order": 326,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -5055,7 +5025,7 @@
    "rawText": "26. Unification of Europe:",
    "subjectKey": "history-optional",
    "key": "49122a18b842ab94",
-   "order": 330,
+   "order": 327,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -5070,7 +5040,7 @@
    "rawText": "(i) Post War Foundations; NATO and European Community.",
    "subjectKey": "history-optional",
    "key": "5bfc7ee05a2e23c6",
-   "order": 331,
+   "order": 328,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -5085,7 +5055,7 @@
    "rawText": "(i) Post War Foundations; NATO and European Community.",
    "subjectKey": "history-optional",
    "key": "3ca04099e237c3cd",
-   "order": 332,
+   "order": 329,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -5100,7 +5070,7 @@
    "rawText": "(ii) Consolidation and Expansion of European Community",
    "subjectKey": "history-optional",
    "key": "5c3f90254ff55918",
-   "order": 333,
+   "order": 330,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -5115,7 +5085,7 @@
    "rawText": "(iii) European Union.",
    "subjectKey": "history-optional",
    "key": "57b640a26a820ee5",
-   "order": 334,
+   "order": 331,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -5130,7 +5100,7 @@
    "rawText": "27. Disintegration of Soviet Union and the Rise of the Unipolar World:",
    "subjectKey": "history-optional",
    "key": "22bac42f74f2a197",
-   "order": 335,
+   "order": 332,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -5145,7 +5115,7 @@
    "rawText": "(i) Factors leading to the collapse of Soviet Communism and Soviet Union, 1985-1991.",
    "subjectKey": "history-optional",
    "key": "2b8402630945f879",
-   "order": 336,
+   "order": 333,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -5160,7 +5130,7 @@
    "rawText": "(ii) Political Changes in East Europe 1989-2001.",
    "subjectKey": "history-optional",
    "key": "7c470ec682d9fb06",
-   "order": 337,
+   "order": 334,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"
@@ -5175,7 +5145,7 @@
    "rawText": "(iii) End of the Cold War and US Ascendancy in the World as the lone superpower.",
    "subjectKey": "history-optional",
    "key": "0cf066e21f76c483",
-   "order": 338,
+   "order": 335,
    "flags": [],
    "source": "HISTORY_OPTIONAL",
    "sourceFile": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf"

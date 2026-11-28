@@ -3,7 +3,7 @@
  "version": 1,
  "source": "COMPILATION",
  "sourceFile": "SYLLABUS-COMPILATION-book-complete.pdf",
- "generatedAt": "2026-11-28T05:05:48.708Z",
+ "generatedAt": "2026-11-28T05:20:40.768Z",
  "parserVersion": "2A.1",
  "stats": {
   "items": 3104,
@@ -21,7 +21,7 @@
    "parentKey": null,
    "kind": "CHAPTER",
    "title": "Ancient History",
-   "originalTitle": "Ancient History",
+   "originalTitle": null,
    "sourcePage": 2,
    "sourceRef": "Page 2 · section title",
    "rawText": "Ancient History",

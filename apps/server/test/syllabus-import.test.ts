@@ -196,7 +196,7 @@ describe('real History Optional file', () => {
     const repoImport = resolve(__dirname, '..', '..', '..', 'syllabus-source', 'import');
     copyFileSync(join(repoImport, 'history-optional.import.json'), join(importDir, 'history-optional.import.json'));
     const loaded = await api().syllabusImport.load({ source: 'HISTORY_OPTIONAL' });
-    expect(loaded.created).toBe(339);
+    expect(loaded.created).toBe(336);
     const subj = await api().syllabusImport.subjects({ source: 'HISTORY_OPTIONAL' });
     expect(subj).toHaveLength(1);
     const bulk = await api().syllabusImport.approveClean({ source: 'HISTORY_OPTIONAL', subjectKey: 'history-optional', rootKey: null });
@@ -204,7 +204,7 @@ describe('real History Optional file', () => {
     const list = (await api().syllabusImport.rows({ source: 'HISTORY_OPTIONAL', subjectKey: 'history-optional' })).rows;
     await api().syllabusImport.approve({ source: 'HISTORY_OPTIONAL', keys: list.filter((r) => r.decision === 'PENDING').map((r) => r.key) });
     const f = await api().syllabusImport.finalise({ source: 'HISTORY_OPTIONAL' });
-    expect(f.created).toBe(339);
+    expect(f.created).toBe(336);
     const papers = await app.prisma.syllabusNode.findMany({ where: { subject: { key: 'history-optional' }, parentId: null }, include: { children: true } });
     expect(papers.map((p) => [p.title, p.children.length])).toEqual([['Paper I', 24], ['Paper II', 27]]);
     const typo = await app.prisma.syllabusNode.findFirst({ where: { title: 'Spread of Jainism and Buddhism' } });

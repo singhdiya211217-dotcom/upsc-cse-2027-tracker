@@ -22,7 +22,7 @@ Every phase follows this cycle: **inspect → plan → ask → recommend → sho
 
 ---
 
-## Phase 2A — Syllabus ingestion & import review (proposed; awaiting approval)
+## Phase 2A — Syllabus ingestion & import review (✅ delivered 2026-11-28 — awaiting your review)
 
 ### Objective
 

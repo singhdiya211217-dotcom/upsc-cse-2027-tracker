@@ -113,6 +113,7 @@ export function parseHistoryOptional(doc: ExtractedDoc): ImportFile {
           { parentKey: parent, kind: 'GROUP', title: tidy(labelled[1]!), originalTitle: null, sourcePage: b.page, sourceRef: ref(`bullet ${bi + 1}`), rawText: raw },
           [paper, u.num, 'lg', raw],
         );
+        g.flags.push({ code: 'PSEUDO_HEADING', detail: 'The phrases after the colon were grouped under this label — check the grouping matches your reading' });
         for (const ph of splitPhrases(labelled[2]!)) {
           add({ parentKey: g.key, kind: 'SUBTOPIC', title: tidy(ph), originalTitle: null, sourcePage: b.page, sourceRef: ref(`bullet ${bi + 1}`), rawText: raw }, [paper, u.num, 's', ph]);
         }
@@ -166,6 +167,13 @@ export function parseHistoryOptional(doc: ExtractedDoc): ImportFile {
       continue;
     }
     if (line.marker === 'arrow') {
+      // The PDF sometimes starts a wrapped line with its own arrow ("…; Concept of" / "Dharma; Edicts; …").
+      // A bullet that has not ended its sentence ('.' or a ':' label) continues on the next arrow line.
+      const prevB = unit.bullets.at(-1);
+      if (prevB && prevB.marker === 'arrow' && !/[.:]$/.test(prevB.text.trim())) {
+        prevB.text += ' ' + line.text;
+        continue;
+      }
       unit.bullets.push({ text: line.text, page: line.page, marker: 'arrow' });
       continue;
     }

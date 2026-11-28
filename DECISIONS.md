@@ -39,4 +39,10 @@ Approved decisions are not re-asked. To change one, add a new entry that superse
 | D-034 | 2026-11-28 | **Official layer waits for the CSE 2027 notification (expected Feb 2027)**, except for **CSAT, Essay and GS-IV case studies**, which use the CSE 2026 notification now, labelled "re-verify against 2027" | Supersedes part of D-017. The History Optional official cross-check is deferred until 2027. |
 | D-035 | 2026-11-28 | Comma lists imported as one item, with a one-click Split action | |
 | D-036 | 2026-11-28 | Review: unflagged items can be bulk-approved per section; flagged items must be decided individually | |
+| D-037 | 2026-11-28 | Extraction uses **pdf.js with glyph positions**; ligatures decoded from glyph widths (exact, verified against Phase 0 counts); two-column pages read in bands between full-width titles | Replaces the Phase 0 PowerShell extractor for imports. |
+| D-038 | 2026-11-28 | History Optional splits at semicolons **and** at sentence breaks (". " before a capital); a bold run-in unit title ending in ";" also contributes subtopics; "Label: a; b" bullets become a labelled group (flagged for your check) | Extends D-014. |
+| D-039 | 2026-11-28 | Bold lines without a bullet are headings; short "Barchans,"-style list entries lose the trailing comma; continuation lines are joined only within the same column and page | Compilation parser rules. |
+| D-040 | 2026-11-28 | Re-loading an import file keeps your decisions; rows that vanish are marked stale and excluded; a finalised source cannot be reloaded or changed in 2A | Changes after finalising happen in the 2B editor. |
+| D-041 | 2026-11-28 | Finalise creates a **pre-import backup** first, runs in one transaction, and records every node's source file, page, reference and original text | |
+| D-042 | 2026-11-28 | `npm run dev:sandbox` runs the server on a throwaway database in `.sandbox/` for testing, so your real data is never touched by tests or demos | |
 | D-030 | 2026-11-28 | Fonts bundled offline: Mukta and Baloo 2 (Ek Type), Poppins (Indian Type Foundry), Yatra One | Indian type foundries suit the requested direction. |

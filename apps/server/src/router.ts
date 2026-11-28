@@ -310,6 +310,20 @@ const syllabusImportRouter = t.router({
   installPdfs: procedure.mutation(({ ctx }) => imp.installSourcePdfs(ctx.app.paths.dataDir)),
 });
 
+const syllabusRouter = t.router({
+  /** All live nodes of a subject (read-only in 2A; the editor arrives in 2B). */
+  tree: procedure.input(z.object({ subjectKey: z.string().min(1).max(60) })).query(async ({ ctx, input }) => {
+    const subject = await ctx.app.prisma.subject.findUnique({ where: { key: input.subjectKey } });
+    if (!subject) throw new TRPCError({ code: 'NOT_FOUND', message: 'Unknown subject' });
+    const nodes = await ctx.app.prisma.syllabusNode.findMany({
+      where: { subjectId: subject.id, deletedAt: null },
+      orderBy: { sortOrder: 'asc' },
+      select: { id: true, parentId: true, kind: true, title: true, originalTitle: true, sourceKind: true, sourceFile: true, sourcePage: true, sourceRef: true, sourceText: true, reviewStatus: true, notes: true },
+    });
+    return { subject: { key: subject.key, name: subject.name }, nodes };
+  }),
+});
+
 const auditRouter = t.router({
   recent: procedure.input(z.object({ limit: z.number().int().min(1).max(200).default(50) })).query(({ ctx, input }) =>
     ctx.app.prisma.auditLog.findMany({ orderBy: { at: 'desc' }, take: input.limit }),
@@ -332,6 +346,7 @@ export const appRouter = t.router({
   backup: backupRouter,
   audit: auditRouter,
   syllabusImport: syllabusImportRouter,
+  syllabus: syllabusRouter,
 });
 
 export type AppRouter = typeof appRouter;

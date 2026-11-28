@@ -18,7 +18,8 @@
     "db:new-migration": "npm -w @upsc/db run new-migration",
     "test": "vitest run",
     "typecheck": "npm -w @upsc/core run typecheck && npm -w @upsc/db run typecheck && npm -w @upsc/syllabus run typecheck && npm -w @upsc/server run typecheck && npm -w @upsc/desktop run typecheck",
-    "syllabus:extract": "npm -w @upsc/syllabus run extract --"
+    "syllabus:extract": "npm -w @upsc/syllabus run extract --",
+    "dev:sandbox": "npm -w @upsc/server run dev:sandbox"
   },
   "devDependencies": {
     "typescript": "7.0.2",

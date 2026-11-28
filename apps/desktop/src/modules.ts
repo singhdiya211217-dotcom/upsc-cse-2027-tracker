@@ -31,7 +31,7 @@ export const MODULES: ModuleDef[] = [
     key: 'syllabus', label: 'Syllabus', path: '/syllabus', illustration: 'BookStack',
     sidebar: [
       { slug: '', label: 'Subjects' },
-      { slug: 'import', label: 'Import review', phase: '2A', description: 'Review every entry extracted from both PDFs, with source file and page, repair split words, and approve or flag items before they become your syllabus.' },
+      { slug: 'import', label: 'Import review' },
       { slug: 'tree', label: 'Syllabus tree', phase: '2B', description: 'Add, rename, move and reorder chapters, topics and subtopics with drag-and-drop, without losing history.' },
       { slug: 'mapping', label: 'Stage mapping', phase: '2B', description: 'Link each topic to Prelims and Mains papers without duplicating progress.' },
       { slug: 'weights', label: 'Weights', phase: '2B', description: 'Set subject, chapter and topic weights used in coverage calculations.' },
@@ -83,8 +83,8 @@ export const MODULES: ModuleDef[] = [
   {
     key: 'optional', label: 'History Optional', path: '/optional', illustration: 'Lotus',
     sidebar: [
-      { slug: '', label: 'Paper I', phase: '2A', description: 'All 24 units of Paper I with subtopics, progress, resources and answers.' },
-      { slug: 'paper-2', label: 'Paper II', phase: '2A', description: 'All 27 units of Paper II with subtopics, progress, resources and answers.' },
+      { slug: '', label: 'Paper I' },
+      { slug: 'paper-2', label: 'Paper II' },
     ],
   },
   {

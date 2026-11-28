@@ -5,7 +5,7 @@ import { isTauri } from '../../lib/backend';
 import { errorMessage } from '../../lib/cn';
 import { useTRPC } from '../../lib/trpc';
 
-const REASON_LABEL: Record<string, string> = { manual: 'Manual', 'pre-migration': 'Before update', 'pre-restore': 'Before restore', scheduled: 'Scheduled' };
+const REASON_LABEL: Record<string, string> = { manual: 'Manual', 'pre-migration': 'Before update', 'pre-restore': 'Before restore', 'pre-import': 'Before syllabus import', scheduled: 'Scheduled' };
 
 const kb = (n: number) => (n < 1024 * 1024 ? `${(n / 1024).toFixed(1)} KB` : `${(n / 1024 / 1024).toFixed(1)} MB`);
 const total = (counts: Record<string, number>) => Object.values(counts).reduce((a, b) => a + b, 0);
