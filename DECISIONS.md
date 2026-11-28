@@ -45,4 +45,9 @@ Approved decisions are not re-asked. To change one, add a new entry that superse
 | D-040 | 2026-11-28 | Re-loading an import file keeps your decisions; rows that vanish are marked stale and excluded; a finalised source cannot be reloaded or changed in 2A | Changes after finalising happen in the 2B editor. |
 | D-041 | 2026-11-28 | Finalise creates a **pre-import backup** first, runs in one transaction, and records every node's source file, page, reference and original text | |
 | D-042 | 2026-11-28 | `npm run dev:sandbox` runs the server on a throwaway database in `.sandbox/` for testing, so your real data is never touched by tests or demos | |
+| D-043 | 2026-11-28 | **Stage mapping is inherited**: papers set at any level flow down the tree; any node can add or exclude papers | D-012 default applied on first use. |
+| D-044 | 2026-11-28 | **Mandatory checklist items**: Read standard book, Make notes, Understand concept, Complete PYQs (all topics); **Write a Mains answer** (Mains-mapped topics); **Complete MCQ practice** (Prelims-mapped topics). Optional: Read coaching notes, Complete first revision | A topic mapped to both stages needs both stage items. |
+| D-045 | 2026-11-28 | Stage-specific items: MCQ practice → Prelims only; Mains answer → Mains only | |
+| D-046 | 2026-11-28 | **Default weights: every leaf topic counts equally** (a node's default weight = number of leaves under it); you can override any weight | No invented UPSC importance. |
+| D-047 | 2026-11-28 | **Linked GS ↔ History Optional topics keep separate progress**; overall coverage counts the pair once, complete when **either** is complete | Supersedes the "shared progress" option. |
 | D-030 | 2026-11-28 | Fonts bundled offline: Mukta and Baloo 2 (Ek Type), Poppins (Indian Type Foundry), Yatra One | Indian type foundries suit the requested direction. |

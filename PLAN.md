@@ -22,7 +22,7 @@ Every phase follows this cycle: **inspect → plan → ask → recommend → sho
 
 ---
 
-## Phase 2B — Syllabus editor, mapping, weights, checklists, completion (proposed; awaiting approval)
+## Phase 2B — Syllabus editor, mapping, weights, checklists, completion (decisions D-043…D-047; awaiting go-ahead)
 
 ### Objective
 
@@ -40,12 +40,12 @@ Make the finalised syllabus a living, editable structure, and make **coverage nu
    - The default rule D-012 is applied on first use; you can override it at any level (see Q1).
    - The view shows each node's effective papers, where they come from (inherited or set here), and bulk change for a selection.
    - **One topic, one progress record**, however many papers it maps to.
-3. **Equivalence links:** link a GS topic and a History Optional topic as "the same topic" (D-016), and unlink them. Linked topics are counted once in overall coverage (see Q4).
+3. **Equivalence links:** link a GS topic and a History Optional topic as "the same topic" (D-016), and unlink them. Linked topics keep separate progress; overall coverage counts the pair once, complete when either is complete (D-047).
 4. **Weights** (Syllabus → Weights)
    - Weights can be set at subject, chapter and topic level, and are normalised within each parent.
-   - Suggested defaults are shown (see Q3). You can edit or reset them; no official UPSC importance is invented.
+   - Default: every leaf topic counts equally (D-046). You can edit or reset them; no official UPSC importance is invented.
 5. **Checklists** (Syllabus → Checklists)
-   - Edit the template: items, mandatory flags, order, and which stage an item applies to (see Q2).
+   - Edit the template: items, mandatory flags, order, and which stage an item applies to. Mandatory: Read standard book, Make notes, Understand concept, Complete PYQs; plus Write a Mains answer (Mains-mapped) and Complete MCQ practice (Prelims-mapped) (D-044, D-045).
    - Per-topic additions and removals. Ticking items with dates.
    - Partial progress (all items) is shown separately from binary completion (mandatory items).
 6. **Completion engine** (`packages/core`, pure and unit-tested):
@@ -72,7 +72,7 @@ Make the finalised syllabus a living, editable structure, and make **coverage nu
 - `TopicStageLink`: `inherited` vs `explicit` semantics, plus an `excluded` flag so a child can opt out of an inherited paper.
 - `TopicChecklistItem`: created lazily, only when you tick or customise. The template applies to every leaf topic without writing about 25k rows.
 - `ChecklistTemplateItem`: `appliesTo` (all / prelims / mains).
-- `NodeEquivalence`: shared-progress semantics, depending on Q4.
+- `NodeEquivalence`: unchanged (separate progress, counted once — D-047).
 
 ### Calculation rules (to be documented in SPEC.md and tested)
 
@@ -83,7 +83,7 @@ Make the finalised syllabus a living, editable structure, and make **coverage nu
 | Syllabus completion | Σ(effective leaf weight × complete) / Σ(effective leaf weight). The effective weight is the product of normalised weights down the path. |
 | Partial progress | The same formula with the checklist fraction instead of 0/1 |
 | Stage / paper coverage | The same formula restricted to leaves mapped to that stage/paper |
-| Shared topics | An equivalence group counts once overall |
+| Shared topics | An equivalence group counts once overall, complete when any member is complete (D-047) |
 
 ### Tests
 
