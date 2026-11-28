@@ -186,6 +186,11 @@ export async function seedStructure(prisma: PrismaClient): Promise<void> {
         },
       });
     }
+
+    // Default revision intervals (D-064); only when no set exists yet.
+    if ((await tx.intervalSet.count()) === 0) {
+      await tx.intervalSet.create({ data: { name: 'Standard', steps: [1, 3, 7, 15, 30, 60], isDefault: true } });
+    }
   });
   await runSeedSteps(prisma);
   await ensureOptionalPaperLinks(prisma);

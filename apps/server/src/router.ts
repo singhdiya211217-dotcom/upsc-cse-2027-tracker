@@ -13,6 +13,7 @@ import * as ed from './syllabusEditor.js';
 import * as res from './resources.js';
 import * as st from './studyTime.js';
 import * as pl from './planner.js';
+import * as rv from './revision.js';
 import { loadSnapshot, pathOf } from './syllabusData.js';
 
 export interface TrpcContext {
@@ -88,6 +89,7 @@ const settingsRouter = t.router({
       coachingInstitute: p.coachingInstitute,
       streakMinutes: p.streakMinutes,
       longSessionMinutes: p.longSessionMinutes,
+      revisionRules: { revisionGraceDays: p.revisionGraceDays, poorScoreThreshold: p.poorScoreThreshold, weakStreak: p.weakStreak },
       cycle: cycle && {
         id: cycle.id,
         name: cycle.name,
@@ -713,6 +715,7 @@ const sessionLinks = z.object({
   resourceId: id.nullable().optional(),
   unitId: id.nullable().optional(),
   taskId: id.nullable().optional(),
+  revisionId: id.nullable().optional(),
   description: z.string().max(500).nullable().optional(),
   notes: z.string().max(5000).nullable().optional(),
 });
@@ -798,6 +801,64 @@ const plannerRouter = t.router({
   glance: procedure.query(({ ctx }) => pl.glance(ctx.app.prisma)),
 });
 
+// ───────────────────────── Revision & retention (Phase 5) ─────────────────────────
+
+async function revCall<T>(fn: () => Promise<T>): Promise<T> {
+  try {
+    return await fn();
+  } catch (err) {
+    if (err instanceof rv.RevisionError || err instanceof st.TimeError) throw new TRPCError({ code: 'BAD_REQUEST', message: err.message });
+    throw err;
+  }
+}
+
+const rating = z.number().int().min(1).max(5);
+const count = z.number().int().min(0).max(100000);
+const check = z.discriminatedUnion('method', [
+  z.object({ method: z.literal('RECALL'), rating }),
+  z.object({ method: z.literal('MANUAL'), rating }),
+  z.object({ method: z.literal('MCQ'), correct: count, incorrect: count, skipped: count.optional() }),
+  z.object({ method: z.literal('FLASHCARDS'), recalled: count, reviewed: count }),
+]);
+
+const revisionRouter = t.router({
+  due: procedure.query(({ ctx }) => revCall(() => rv.due(ctx.app.prisma))),
+  overview: procedure.query(({ ctx }) => revCall(() => rv.overview(ctx.app.prisma))),
+  glance: procedure.query(({ ctx }) => revCall(() => rv.glance(ctx.app.prisma))),
+  node: procedure.input(z.object({ nodeId: id })).query(({ ctx, input }) => revCall(() => rv.nodeHistory(ctx.app.prisma, input.nodeId))),
+  byDay: procedure.input(z.object({ from: day, to: day })).query(({ ctx, input }) => revCall(() => rv.byDay(ctx.app.prisma, input.from, input.to))),
+  checks: procedure.input(z.object({ limit: z.number().int().min(1).max(1000).optional(), method: z.enum(['RECALL', 'MCQ', 'FLASHCARDS', 'MANUAL']).nullable().optional() })).query(({ ctx, input }) => revCall(() => rv.checks(ctx.app.prisma, input))),
+  intervalSets: procedure.query(({ ctx }) => rv.intervalSets(ctx.app.prisma)),
+  saveIntervalSet: procedure
+    .input(z.object({ id: id.optional(), name: z.string().max(100), steps: z.array(z.number().int()).max(20), isDefault: z.boolean().optional() }))
+    .mutation(({ ctx, input }) => revCall(() => rv.saveIntervalSet(ctx.app.prisma, input))),
+  deleteIntervalSet: procedure.input(z.object({ id })).mutation(({ ctx, input }) => revCall(() => rv.deleteIntervalSet(ctx.app.prisma, input.id))),
+  setSubjectIntervalSet: procedure.input(z.object({ subjectId: id, intervalSetId: id.nullable() })).mutation(({ ctx, input }) => revCall(() => rv.setSubjectIntervalSet(ctx.app.prisma, input.subjectId, input.intervalSetId))),
+  setRules: procedure
+    .input(z.object({ revisionGraceDays: z.number().int().nullable(), poorScoreThreshold: z.number().int(), weakStreak: z.number().int() }))
+    .mutation(({ ctx, input }) => revCall(() => rv.setRules(ctx.app.prisma, input))),
+  startTrack: procedure
+    .input(z.object({ nodeId: id, firstStudyDate: day.nullable().optional(), intervalSetId: id.nullable().optional(), notes: z.string().max(5000).nullable().optional() }))
+    .mutation(({ ctx, input }) => revCall(() => rv.startTrack(ctx.app.prisma, input))),
+  setTrackState: procedure.input(z.object({ trackId: id, state: z.enum(['ACTIVE', 'PAUSED', 'STOPPED']) })).mutation(({ ctx, input }) => revCall(() => rv.setTrackState(ctx.app.prisma, input.trackId, input.state))),
+  setTrackIntervalSet: procedure.input(z.object({ trackId: id, intervalSetId: id.nullable() })).mutation(({ ctx, input }) => revCall(() => rv.setTrackIntervalSet(ctx.app.prisma, input.trackId, input.intervalSetId))),
+  deleteTrack: procedure.input(z.object({ trackId: id })).mutation(({ ctx, input }) => revCall(() => rv.deleteTrack(ctx.app.prisma, input.trackId))),
+  reschedule: procedure.input(z.object({ id, date: day, reason: z.string().max(500).nullable().optional() })).mutation(({ ctx, input }) => revCall(() => rv.reschedule(ctx.app.prisma, input.id, input.date, input.reason ?? null))),
+  accept: procedure.input(z.object({ id, date: day.nullable().optional() })).mutation(({ ctx, input }) => revCall(() => rv.acceptProposal(ctx.app.prisma, input.id, input.date ?? null))),
+  markMissed: procedure.input(z.object({ id })).mutation(({ ctx, input }) => revCall(() => rv.markMissed(ctx.app.prisma, input.id))),
+  preview: procedure.input(z.object({ id, check, date: day.nullable().optional() })).query(({ ctx, input }) => revCall(() => rv.preview(ctx.app.prisma, input.id, input.check, input.date ?? null))),
+  complete: procedure
+    .input(z.object({ id, check, notes: z.string().max(5000).nullable().optional(), durationMin: z.number().int().min(1).max(16 * 60).nullable().optional(), date: day.nullable().optional(), nextDate: day.nullable().optional() }))
+    .mutation(({ ctx, input }) => {
+      const { id: rid, ...rest } = input;
+      return revCall(() => rv.complete(ctx.app.prisma, rid, rest));
+    }),
+  addCheck: procedure
+    .input(z.object({ nodeId: id, check, date: day.nullable().optional(), notes: z.string().max(5000).nullable().optional() }))
+    .mutation(({ ctx, input }) => revCall(() => rv.addCheck(ctx.app.prisma, input))),
+  deleteCheck: procedure.input(z.object({ id })).mutation(({ ctx, input }) => revCall(() => rv.deleteCheck(ctx.app.prisma, input.id))),
+});
+
 const auditRouter = t.router({
   recent: procedure.input(z.object({ limit: z.number().int().min(1).max(200).default(50) })).query(({ ctx, input }) =>
     ctx.app.prisma.auditLog.findMany({ orderBy: { at: 'desc' }, take: input.limit }),
@@ -825,6 +886,7 @@ export const appRouter = t.router({
   resources: resourcesRouter,
   time: timeRouter,
   planner: plannerRouter,
+  revision: revisionRouter,
 });
 
 export type AppRouter = typeof appRouter;

@@ -33,6 +33,8 @@ export interface SessionLinks {
   resourceId?: string | null;
   unitId?: string | null;
   taskId?: string | null;
+  /** The revision this time is spent on (Phase 5) */
+  revisionId?: string | null;
   description?: string | null;
   notes?: string | null;
 }
@@ -69,6 +71,14 @@ async function resolveLinks(t: Tx, l: SessionLinks): Promise<SessionLinks> {
     out.unitId = out.unitId ?? task.unitId;
     out.activityType = out.activityType ?? task.activityType ?? undefined;
   }
+  if (l.revisionId) {
+    const r = await t.revision.findUnique({ where: { id: l.revisionId }, include: { track: { include: { node: true } } } });
+    if (!r) throw new TimeError('Revision not found.');
+    if (r.status !== 'SCHEDULED') throw new TimeError('That revision is already closed.');
+    out.nodeId = out.nodeId ?? r.track.nodeId;
+    out.subjectId = out.subjectId ?? r.track.node.subjectId;
+    out.activityType = out.activityType ?? 'REVISION';
+  }
   return out;
 }
 
@@ -80,6 +90,7 @@ const linkData = (l: SessionLinks) => ({
   resourceId: l.resourceId ?? null,
   unitId: l.unitId ?? null,
   taskId: l.taskId ?? null,
+  revisionId: l.revisionId ?? null,
   description: l.description ?? null,
   notes: l.notes ?? null,
 });
@@ -118,6 +129,7 @@ export async function current(prisma: PrismaClient, now = new Date()) {
     topic: node?.title ?? null,
     resource: resource?.name ?? null,
     task: task?.title ?? null,
+    revisionId: s.revisionId,
     confirm: needsConfirmation(active, s.crossedAppClose, p.longSessionMinutes),
   };
 }
@@ -208,7 +220,7 @@ export function stop(prisma: PrismaClient, opts: { confirm?: boolean; trimToMinu
     }
     await t.studySession.update({ where: { id: s.id }, data: { state: 'STOPPED', endedAt, activeSeconds: Math.round(active) } });
     await audit(t, s.id, opts.trimToMinutes !== undefined ? 'timer-stop-trimmed' : 'timer-stop', { activeSeconds: Math.round(active), confirmedLong: check.required });
-    return { stopped: true as const, discarded: false, activeSeconds: Math.round(active) };
+    return { stopped: true as const, discarded: false, activeSeconds: Math.round(active), revisionId: s.revisionId };
   });
 }
 
@@ -249,7 +261,12 @@ function interval(input: ManualInput, tz: string, now: Date): { start: Date; end
 }
 
 export function addManual(prisma: PrismaClient, input: ManualInput, now = new Date()) {
-  return tx(prisma, async (t) => {
+  return tx(prisma, (t) => addManualTx(t, input, now));
+}
+
+/** Manual entry inside an existing transaction (used when completing a revision). */
+export async function addManualTx(t: Tx, input: ManualInput, now = new Date()) {
+  {
     const p = await profile(t);
     const { start, end, untimed } = interval(input, p.timezone, now);
     const l = await resolveLinks(t, input);
@@ -259,7 +276,7 @@ export function addManual(prisma: PrismaClient, input: ManualInput, now = new Da
     await t.studySegment.create({ data: { sessionId: s.id, startedAt: start, endedAt: end } });
     await audit(t, s.id, 'session-add', { date: input.date, minutes: Math.round((end.getTime() - start.getTime()) / 60000), untimed });
     return { id: s.id };
-  });
+  }
 }
 
 /**

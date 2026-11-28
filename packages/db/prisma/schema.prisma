@@ -30,6 +30,12 @@ model Profile {
   streakMinutes               Int      @default(60)
   /// Sessions longer than this must be confirmed before saving (D-059)
   longSessionMinutes          Int      @default(180)
+  /// Overdue days before a revision is marked missed; null = never automatic (D-069)
+  revisionGraceDays           Int?     @default(3)
+  /// Below this score (0–100) a result is poor (D-070)
+  poorScoreThreshold          Int      @default(60)
+  /// This many poor results in a row = repeatedly weak (D-070)
+  weakStreak                  Int      @default(2)
   createdAt                   DateTime @default(now()) @db.Timestamptz(3)
   updatedAt                   DateTime @updatedAt @db.Timestamptz(3)
 }
@@ -114,6 +120,9 @@ model Subject {
   sessions    StudySession[]
   tasks       StudyTask[]
   weeklyTargets WeeklyTarget[]
+  /// Revision interval set for this subject; null = the default set
+  intervalSetId String?        @db.Uuid
+  intervalSet   IntervalSet?   @relation(fields: [intervalSetId], references: [id], onDelete: SetNull)
   createdAt   DateTime       @default(now()) @db.Timestamptz(3)
   updatedAt   DateTime       @updatedAt @db.Timestamptz(3)
 }
@@ -176,6 +185,8 @@ model SyllabusNode {
   resourceLinks  ResourceTopicLink[]
   sessions       StudySession[]
   tasks          StudyTask[]
+  revisionTrack  RevisionTrack?
+  retentionChecks RetentionCheck[]
   reviewStatus   ReviewStatus         @default(APPROVED)
   deletedAt      DateTime?            @db.Timestamptz(3)
   stageLinks     TopicStageLink[]
@@ -583,6 +594,9 @@ model StudySession {
   unit            ResourceUnit?  @relation(fields: [unitId], references: [id], onDelete: SetNull)
   taskId          String?        @db.Uuid
   task            StudyTask?     @relation(fields: [taskId], references: [id], onDelete: SetNull)
+  /// The revision this time was spent on (Phase 5)
+  revisionId      String?        @db.Uuid
+  revision        Revision?      @relation(fields: [revisionId], references: [id], onDelete: SetNull)
   description     String?
   notes           String?
   segments        StudySegment[]
@@ -592,6 +606,7 @@ model StudySession {
   @@index([startedAt])
   @@index([state])
   @@index([taskId])
+  @@index([revisionId])
 }
 
 /// One stretch of active time. Pauses are the gaps between segments.
@@ -679,6 +694,112 @@ model StudyTask {
 
   @@index([plannedDate])
   @@index([originalDate])
+}
+
+// ───────────────────────── Revision & retention (Phase 5) ─────────────────────────
+
+/// Named revision intervals in days (D-064). After the last step the last gap repeats.
+model IntervalSet {
+  id        String          @id @default(uuid()) @db.Uuid
+  name      String          @unique
+  steps     Int[]
+  isDefault Boolean         @default(false)
+  subjects  Subject[]
+  tracks    RevisionTrack[]
+  createdAt DateTime        @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime        @updatedAt @db.Timestamptz(3)
+}
+
+enum TrackState {
+  ACTIVE
+  PAUSED
+  STOPPED
+}
+
+/// Revision schedule for one syllabus node (leaf or parent, D-071).
+model RevisionTrack {
+  id             String        @id @default(uuid()) @db.Uuid
+  nodeId         String        @unique @db.Uuid
+  node           SyllabusNode  @relation(fields: [nodeId], references: [id], onDelete: Cascade)
+  /// null = the subject's set, else the default set
+  intervalSetId  String?       @db.Uuid
+  intervalSet    IntervalSet?  @relation(fields: [intervalSetId], references: [id], onDelete: SetNull)
+  firstStudyDate DateTime      @db.Date
+  state          TrackState    @default(ACTIVE)
+  notes          String?
+  revisions      Revision[]
+  createdAt      DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt      DateTime      @updatedAt @db.Timestamptz(3)
+}
+
+enum RevisionStatus {
+  SCHEDULED
+  DONE
+  MISSED
+  SKIPPED
+}
+
+/// One revision. Never overwritten: a miss or a reschedule keeps this record (D-069).
+model Revision {
+  id                   String           @id @default(uuid()) @db.Uuid
+  trackId              String           @db.Uuid
+  track                RevisionTrack    @relation(fields: [trackId], references: [id], onDelete: Cascade)
+  /// Revision number (1, 2, 3 …)
+  seq                  Int
+  /// Index into the interval steps this revision belongs to
+  stepIndex            Int
+  scheduledFor         DateTime         @db.Date
+  originalScheduledFor DateTime         @db.Date
+  status               RevisionStatus   @default(SCHEDULED)
+  /// Created by the app (e.g. after a miss) and waiting for your OK
+  proposed             Boolean          @default(false)
+  /// Why this date was chosen
+  reason               String?
+  completedAt          DateTime?        @db.Timestamptz(3)
+  completedOn          DateTime?        @db.Date
+  /// Performance 0–100
+  score                Float?
+  notes                String?
+  /// The missed revision this one replaces
+  replacesId           String?          @db.Uuid
+  sessions             StudySession[]
+  checks               RetentionCheck[]
+  createdAt            DateTime         @default(now()) @db.Timestamptz(3)
+  updatedAt            DateTime         @updatedAt @db.Timestamptz(3)
+
+  @@index([trackId])
+  @@index([status, scheduledFor])
+}
+
+enum RetentionMethod {
+  RECALL
+  MCQ
+  FLASHCARDS
+  MANUAL
+}
+
+/// One retention assessment, kept for history (§10).
+model RetentionCheck {
+  id         String          @id @default(uuid()) @db.Uuid
+  nodeId     String          @db.Uuid
+  node       SyllabusNode    @relation(fields: [nodeId], references: [id], onDelete: Cascade)
+  revisionId String?         @db.Uuid
+  revision   Revision?       @relation(fields: [revisionId], references: [id], onDelete: SetNull)
+  method     RetentionMethod
+  takenOn    DateTime        @db.Date
+  rating     Int?
+  correct    Int?
+  incorrect  Int?
+  skipped    Int?
+  recalled   Int?
+  reviewed   Int?
+  /// 0–100; null when nothing was attempted
+  score      Float?
+  notes      String?
+  createdAt  DateTime        @default(now()) @db.Timestamptz(3)
+
+  @@index([nodeId, takenOn])
+  @@index([revisionId])
 }
 
 // ───────────────────────── Audit ─────────────────────────
