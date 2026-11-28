@@ -6,6 +6,7 @@
   "workspaces": [
     "packages/core",
     "packages/db",
+    "packages/syllabus",
     "apps/server",
     "apps/desktop"
   ],
@@ -16,7 +17,8 @@
     "db:generate": "npm -w @upsc/db run generate",
     "db:new-migration": "npm -w @upsc/db run new-migration",
     "test": "vitest run",
-    "typecheck": "npm -w @upsc/core run typecheck && npm -w @upsc/db run typecheck && npm -w @upsc/server run typecheck && npm -w @upsc/desktop run typecheck"
+    "typecheck": "npm -w @upsc/core run typecheck && npm -w @upsc/db run typecheck && npm -w @upsc/syllabus run typecheck && npm -w @upsc/server run typecheck && npm -w @upsc/desktop run typecheck",
+    "syllabus:extract": "npm -w @upsc/syllabus run extract --"
   },
   "devDependencies": {
     "typescript": "7.0.2",

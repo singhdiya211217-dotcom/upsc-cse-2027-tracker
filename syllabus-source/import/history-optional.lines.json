@@ -1,0 +1,3583 @@
+{
+ "file": "upsc-history-optional-syllabus-pdf-1737722676876 (1).pdf",
+ "pages": 3,
+ "lines": [
+  {
+   "page": 1,
+   "col": 0,
+   "x": 252.5,
+   "y": 1083,
+   "size": 26,
+   "bold": true,
+   "segments": [
+    {
+     "text": "HISTORY OPTIONAL SYLLABUS",
+     "bold": true
+    }
+   ],
+   "text": "HISTORY OPTIONAL SYLLABUS",
+   "marker": null
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 386.4,
+   "y": 1061.8,
+   "size": 14,
+   "bold": true,
+   "segments": [
+    {
+     "text": "PAPER – I",
+     "bold": true
+    }
+   ],
+   "text": "PAPER – I",
+   "marker": null
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 45,
+   "y": 1040,
+   "size": 11,
+   "bold": true,
+   "segments": [
+    {
+     "text": "1. Sources:",
+     "bold": true
+    }
+   ],
+   "text": "1. Sources:",
+   "marker": null
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 72,
+   "y": 1025.6,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Archaeological sources:",
+     "bold": false
+    }
+   ],
+   "text": "Archaeological sources:",
+   "marker": "arrow"
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 72,
+   "y": 1011.4,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Exploration, excavation, epigraphy, numismatics, monuments.",
+     "bold": false
+    }
+   ],
+   "text": "Exploration, excavation, epigraphy, numismatics, monuments.",
+   "marker": "arrow"
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 72,
+   "y": 997,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Literary sources:",
+     "bold": false
+    }
+   ],
+   "text": "Literary sources:",
+   "marker": "arrow"
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 72,
+   "y": 982.7,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Indigenous: Primary and secondary; poetry, scientific literature, literature, literature in regional languages, religious literature.",
+     "bold": false
+    }
+   ],
+   "text": "Indigenous: Primary and secondary; poetry, scientific literature, literature, literature in regional languages, religious literature.",
+   "marker": "arrow"
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 72,
+   "y": 968.3,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Foreign account: Greek, Chinese and Arab writers.",
+     "bold": false
+    }
+   ],
+   "text": "Foreign account: Greek, Chinese and Arab writers.",
+   "marker": "arrow"
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 45,
+   "y": 954,
+   "size": 11,
+   "bold": true,
+   "segments": [
+    {
+     "text": "2. Pre-history and Proto-history:",
+     "bold": true
+    }
+   ],
+   "text": "2. Pre-history and Proto-history:",
+   "marker": null
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 72,
+   "y": 939.8,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Geographical factors; hunting and gathering (paleolithic and mesolithic); Beginning of agriculture (Neolithic and chalcolithic).",
+     "bold": false
+    }
+   ],
+   "text": "Geographical factors; hunting and gathering (paleolithic and mesolithic); Beginning of agriculture (Neolithic and chalcolithic).",
+   "marker": "arrow"
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 45,
+   "y": 925.4,
+   "size": 11,
+   "bold": true,
+   "segments": [
+    {
+     "text": "3. Indus Valley Civilization:",
+     "bold": true
+    }
+   ],
+   "text": "3. Indus Valley Civilization:",
+   "marker": null
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 72,
+   "y": 911.1,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Origin, date, extent, characteristics-decline, survival and significance, art and architecture.",
+     "bold": false
+    }
+   ],
+   "text": "Origin, date, extent, characteristics-decline, survival and significance, art and architecture.",
+   "marker": "arrow"
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 45,
+   "y": 896.7,
+   "size": 11,
+   "bold": true,
+   "segments": [
+    {
+     "text": "4. Megalithic Cultures:",
+     "bold": true
+    }
+   ],
+   "text": "4. Megalithic Cultures:",
+   "marker": null
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 72,
+   "y": 882.4,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Distribution of pastoral and farming cultures outside the Indus, Development of community life,",
+     "bold": false
+    }
+   ],
+   "text": "Distribution of pastoral and farming cultures outside the Indus, Development of community life,",
+   "marker": "arrow"
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 72,
+   "y": 868.1,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Settlements, Development of agriculture, Crafts, Pottery, and Iron industry.",
+     "bold": false
+    }
+   ],
+   "text": "Settlements, Development of agriculture, Crafts, Pottery, and Iron industry.",
+   "marker": "arrow"
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 45,
+   "y": 853.7,
+   "size": 11,
+   "bold": true,
+   "segments": [
+    {
+     "text": "5. Aryans and Vedic Period:",
+     "bold": true
+    }
+   ],
+   "text": "5. Aryans and Vedic Period:",
+   "marker": null
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 72,
+   "y": 839.5,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Expansions of Aryans in India:",
+     "bold": false
+    }
+   ],
+   "text": "Expansions of Aryans in India:",
+   "marker": "arrow"
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 72,
+   "y": 825.1,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Vedic Period: Religious and philosophic literature; Transformation from Rig Vedic period to the later Vedic period; Political, social and economical life;",
+     "bold": false
+    }
+   ],
+   "text": "Vedic Period: Religious and philosophic literature; Transformation from Rig Vedic period to the later Vedic period; Political, social and economical life;",
+   "marker": "arrow"
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 94.5,
+   "y": 811.7,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "Significance of the Vedic Age; Evolution of Monarchy and Varna system.",
+     "bold": false
+    }
+   ],
+   "text": "Significance of the Vedic Age; Evolution of Monarchy and Varna system.",
+   "marker": null
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 45,
+   "y": 797.3,
+   "size": 11,
+   "bold": true,
+   "segments": [
+    {
+     "text": "6. Period of Mahajanapadas:",
+     "bold": true
+    }
+   ],
+   "text": "6. Period of Mahajanapadas:",
+   "marker": null
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 72,
+   "y": 783.1,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Formation of States (Mahajanapada): Republics and monarchies; Rise of urban centres; Trade routes;",
+     "bold": false
+    }
+   ],
+   "text": "Formation of States (Mahajanapada): Republics and monarchies; Rise of urban centres; Trade routes;",
+   "marker": "arrow"
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 72,
+   "y": 768.7,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Economic growth; Introduction of coinage; Spread of Jainism and Buddism; Rise of Magadha and Nandas.",
+     "bold": false
+    }
+   ],
+   "text": "Economic growth; Introduction of coinage; Spread of Jainism and Buddism; Rise of Magadha and Nandas.",
+   "marker": "arrow"
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 72,
+   "y": 754.4,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Iranian and Mecedonian invasions and their impact.",
+     "bold": false
+    }
+   ],
+   "text": "Iranian and Mecedonian invasions and their impact.",
+   "marker": "arrow"
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 45,
+   "y": 740.1,
+   "size": 11,
+   "bold": true,
+   "segments": [
+    {
+     "text": "7. Mauryan Empire:",
+     "bold": true
+    }
+   ],
+   "text": "7. Mauryan Empire:",
+   "marker": null
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 72,
+   "y": 725.7,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Foundation of the Mauryan Empire, Chandragupta, Kautilya and Arthashastra; Ashoka; Concept of",
+     "bold": false
+    }
+   ],
+   "text": "Foundation of the Mauryan Empire, Chandragupta, Kautilya and Arthashastra; Ashoka; Concept of",
+   "marker": "arrow"
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 72,
+   "y": 711.5,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Dharma; Edicts; Polity, Administration, Economy; Art, architecture and sculpture; External contacts;",
+     "bold": false
+    }
+   ],
+   "text": "Dharma; Edicts; Polity, Administration, Economy; Art, architecture and sculpture; External contacts;",
+   "marker": "arrow"
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 72,
+   "y": 697.1,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Religion; Spread of religion; Literature.",
+     "bold": false
+    }
+   ],
+   "text": "Religion; Spread of religion; Literature.",
+   "marker": "arrow"
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 72,
+   "y": 682.8,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Disintegration of the empire; sungas and Kanvas.",
+     "bold": false
+    }
+   ],
+   "text": "Disintegration of the empire; sungas and Kanvas.",
+   "marker": "arrow"
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 44.9,
+   "y": 668.5,
+   "size": 11,
+   "bold": true,
+   "segments": [
+    {
+     "text": "8. Post-Mauryan Period (Indo-Greeks, Sakas, Kushanas, Western Kshatrapas):",
+     "bold": true
+    }
+   ],
+   "text": "8. Post-Mauryan Period (Indo-Greeks, Sakas, Kushanas, Western Kshatrapas):",
+   "marker": null
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 71.9,
+   "y": 654.1,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Contact with outside world; growth of urban centres, economy, coinage, development of religions,",
+     "bold": false
+    }
+   ],
+   "text": "Contact with outside world; growth of urban centres, economy, coinage, development of religions,",
+   "marker": "arrow"
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 71.9,
+   "y": 639.8,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Mahayana, social conditions, art, architecture, culture, literature and science.",
+     "bold": false
+    }
+   ],
+   "text": "Mahayana, social conditions, art, architecture, culture, literature and science.",
+   "marker": "arrow"
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 44.9,
+   "y": 625.4,
+   "size": 11,
+   "bold": true,
+   "segments": [
+    {
+     "text": "9. Early State and Society in Eastern India, Deccan and South India:",
+     "bold": true
+    }
+   ],
+   "text": "9. Early State and Society in Eastern India, Deccan and South India:",
+   "marker": null
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 71.9,
+   "y": 611.2,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Kharavela, The Satavahanas, Tamil States of the Sangam Age; Administration, Economy, land grants, coinage, trade guilds and urban centres; Buddhist",
+     "bold": false
+    }
+   ],
+   "text": "Kharavela, The Satavahanas, Tamil States of the Sangam Age; Administration, Economy, land grants, coinage, trade guilds and urban centres; Buddhist",
+   "marker": "arrow"
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 94.5,
+   "y": 597.8,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "centres; Sangam literature and culture; Art and architecture.",
+     "bold": false
+    }
+   ],
+   "text": "centres; Sangam literature and culture; Art and architecture.",
+   "marker": null
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 44.9,
+   "y": 583.4,
+   "size": 11,
+   "bold": true,
+   "segments": [
+    {
+     "text": "10. Guptas, Vakatakas and Vardhanas:",
+     "bold": true
+    }
+   ],
+   "text": "10. Guptas, Vakatakas and Vardhanas:",
+   "marker": null
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 71.9,
+   "y": 569.1,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Polity and administration, Economic conditions, Coinage of the Guptas, Land grants, Decline of urban centres, Indian feudalism, Caste system, Position of",
+     "bold": false
+    }
+   ],
+   "text": "Polity and administration, Economic conditions, Coinage of the Guptas, Land grants, Decline of urban centres, Indian feudalism, Caste system, Position of",
+   "marker": "arrow"
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 94.5,
+   "y": 555.7,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "women, Education and educational institutions; Nalanda, Vikramshila and Vallabhi, Literature, scientific literature, art and architecture.",
+     "bold": false
+    }
+   ],
+   "text": "women, Education and educational institutions; Nalanda, Vikramshila and Vallabhi, Literature, scientific literature, art and architecture.",
+   "marker": null
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 44.9,
+   "y": 541.3,
+   "size": 11,
+   "bold": true,
+   "segments": [
+    {
+     "text": "11. Regional States during Gupta Era:",
+     "bold": true
+    }
+   ],
+   "text": "11. Regional States during Gupta Era:",
+   "marker": null
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 71.9,
+   "y": 527.1,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " The Kadambas, Pallavas, Chalukyas of Badami; Polity and Administration, Trade guilds, Literature; growth of Vaishnava and Saiva religions. Tamil Bhakit",
+     "bold": false
+    }
+   ],
+   "text": "The Kadambas, Pallavas, Chalukyas of Badami; Polity and Administration, Trade guilds, Literature; growth of Vaishnava and Saiva religions. Tamil Bhakit",
+   "marker": "arrow"
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 94.5,
+   "y": 513.6,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "movement, Shankaracharya; Vedanta; Institutions of temple and temple architecture; Palas, Senas, Rashtrakutas, Paramaras, Polity and administration;",
+     "bold": false
+    }
+   ],
+   "text": "movement, Shankaracharya; Vedanta; Institutions of temple and temple architecture; Palas, Senas, Rashtrakutas, Paramaras, Polity and administration;",
+   "marker": null
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 94.5,
+   "y": 500.2,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "Cultural aspects. Arab conquest of Sind; Alberuni, The Chaluky as of Kalyana, Cholas, Hoysalas, Pandyas; Polity and Administration; Local Government;",
+     "bold": false
+    }
+   ],
+   "text": "Cultural aspects. Arab conquest of Sind; Alberuni, The Chaluky as of Kalyana, Cholas, Hoysalas, Pandyas; Polity and Administration; Local Government;",
+   "marker": null
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 94.5,
+   "y": 486.7,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "Growth of art and architecture, religious sects, Institution of temple and Mathas, Agraharas, education and literature, economy and society.",
+     "bold": false
+    }
+   ],
+   "text": "Growth of art and architecture, religious sects, Institution of temple and Mathas, Agraharas, education and literature, economy and society.",
+   "marker": null
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 44.9,
+   "y": 472.4,
+   "size": 11,
+   "bold": true,
+   "segments": [
+    {
+     "text": "12. Themes in Early Indian Cultural History:",
+     "bold": true
+    }
+   ],
+   "text": "12. Themes in Early Indian Cultural History:",
+   "marker": null
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 71.9,
+   "y": 458.1,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Languages and texts, major stages in the evolution of art and architecture, major philosophical thinkers and schools, ideas in Science and Mathematics.",
+     "bold": false
+    }
+   ],
+   "text": "Languages and texts, major stages in the evolution of art and architecture, major philosophical thinkers and schools, ideas in Science and Mathematics.",
+   "marker": "arrow"
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 44.9,
+   "y": 443.8,
+   "size": 11,
+   "bold": true,
+   "segments": [
+    {
+     "text": "13. Early Medieval India, 750-1200:",
+     "bold": true
+    }
+   ],
+   "text": "13. Early Medieval India, 750-1200:",
+   "marker": null
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 71.9,
+   "y": 429.4,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Polity: Major political developments in Northern India and the peninsula, origin and the rise of Rajputs.",
+     "bold": false
+    }
+   ],
+   "text": "Polity: Major political developments in Northern India and the peninsula, origin and the rise of Rajputs.",
+   "marker": "arrow"
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 71.9,
+   "y": 415.1,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " The Cholas: administration, village economy and society “Indian Feudalism”.",
+     "bold": false
+    }
+   ],
+   "text": "The Cholas: administration, village economy and society “Indian Feudalism”.",
+   "marker": "arrow"
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 71.9,
+   "y": 400.7,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Agrarian economy and urban settlements.",
+     "bold": false
+    }
+   ],
+   "text": "Agrarian economy and urban settlements.",
+   "marker": "arrow"
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 71.9,
+   "y": 386.5,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Trade and commerce.",
+     "bold": false
+    }
+   ],
+   "text": "Trade and commerce.",
+   "marker": "arrow"
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 71.9,
+   "y": 372.2,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Society: the status of the Brahman and the new social order.",
+     "bold": false
+    }
+   ],
+   "text": "Society: the status of the Brahman and the new social order.",
+   "marker": "arrow"
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 71.9,
+   "y": 357.8,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Condition of women.",
+     "bold": false
+    }
+   ],
+   "text": "Condition of women.",
+   "marker": "arrow"
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 71.9,
+   "y": 343.5,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Indian science and technology.",
+     "bold": false
+    }
+   ],
+   "text": "Indian science and technology.",
+   "marker": "arrow"
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 44.9,
+   "y": 329.1,
+   "size": 11,
+   "bold": true,
+   "segments": [
+    {
+     "text": "14. Cultural Traditions in India, 750-1200:",
+     "bold": true
+    }
+   ],
+   "text": "14. Cultural Traditions in India, 750-1200:",
+   "marker": null
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 71.9,
+   "y": 314.8,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Philosophy: Skankaracharya and Vedanta, Ramanuja and Vishishtadvaita, Madhva and Brahma Mimansa.",
+     "bold": false
+    }
+   ],
+   "text": "Philosophy: Skankaracharya and Vedanta, Ramanuja and Vishishtadvaita, Madhva and Brahma Mimansa.",
+   "marker": "arrow"
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 71.9,
+   "y": 300.6,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Religion: Forms and features of religion, Tamil devotional cult, growth of Bhakti, Islam and its arrival in India, Sufism.",
+     "bold": false
+    }
+   ],
+   "text": "Religion: Forms and features of religion, Tamil devotional cult, growth of Bhakti, Islam and its arrival in India, Sufism.",
+   "marker": "arrow"
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 71.9,
+   "y": 286.2,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Literature: Literature in Sanskrit, growth of Tamil literature, literature in the newly developing languages, Kalhan's Rajtarangini, Alberuni's India.",
+     "bold": false
+    }
+   ],
+   "text": "Literature: Literature in Sanskrit, growth of Tamil literature, literature in the newly developing languages, Kalhan's Rajtarangini, Alberuni's India.",
+   "marker": "arrow"
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 71.9,
+   "y": 271.9,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Art and Architecture: Temple architecture, sculpture, painting.",
+     "bold": false
+    }
+   ],
+   "text": "Art and Architecture: Temple architecture, sculpture, painting.",
+   "marker": "arrow"
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 44.9,
+   "y": 257.6,
+   "size": 11,
+   "bold": true,
+   "segments": [
+    {
+     "text": "15. The Thirteenth Century:",
+     "bold": true
+    }
+   ],
+   "text": "15. The Thirteenth Century:",
+   "marker": null
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 71.9,
+   "y": 243.2,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Establishment of the Delhi Sultanate: The Ghurian invasions - factors behind Ghurian success.",
+     "bold": false
+    }
+   ],
+   "text": "Establishment of the Delhi Sultanate: The Ghurian invasions - factors behind Ghurian success.",
+   "marker": "arrow"
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 71.8,
+   "y": 229,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Economic, Social and cultural consequences.",
+     "bold": false
+    }
+   ],
+   "text": "Economic, Social and cultural consequences.",
+   "marker": "arrow"
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 72,
+   "y": 214.3,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Foundation of Delhi Sultanate and early Turkish Sultans.",
+     "bold": false
+    }
+   ],
+   "text": "Foundation of Delhi Sultanate and early Turkish Sultans.",
+   "marker": "arrow"
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 72,
+   "y": 200,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Consolidation: The rule of Iltutmish and Balban.",
+     "bold": false
+    }
+   ],
+   "text": "Consolidation: The rule of Iltutmish and Balban.",
+   "marker": "arrow"
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 45,
+   "y": 185.8,
+   "size": 11,
+   "bold": true,
+   "segments": [
+    {
+     "text": "16. The Fourteenth Century:",
+     "bold": true
+    }
+   ],
+   "text": "16. The Fourteenth Century:",
+   "marker": null
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 72,
+   "y": 171.4,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " “The Khalji Revolution”.",
+     "bold": false
+    }
+   ],
+   "text": "“The Khalji Revolution”.",
+   "marker": "arrow"
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 72,
+   "y": 157.1,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Alauddin Khalji: Conquests and territorial expansion, agrarian and economic measure.",
+     "bold": false
+    }
+   ],
+   "text": "Alauddin Khalji: Conquests and territorial expansion, agrarian and economic measure.",
+   "marker": "arrow"
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 72,
+   "y": 142.7,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Muhammad Tughluq: Major projects, agrarian measures, bureaucracy of Muhammad Tughluq.",
+     "bold": false
+    }
+   ],
+   "text": "Muhammad Tughluq: Major projects, agrarian measures, bureaucracy of Muhammad Tughluq.",
+   "marker": "arrow"
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 72,
+   "y": 128.4,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Firuz Tugluq: Agrarian measures, achievements in civil engineering and public works, decline of the Sultanate, foreign contacts and Ibn Battuta's account.",
+     "bold": false
+    }
+   ],
+   "text": "Firuz Tugluq: Agrarian measures, achievements in civil engineering and public works, decline of the Sultanate, foreign contacts and Ibn Battuta's account.",
+   "marker": "arrow"
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 45,
+   "y": 114.2,
+   "size": 11,
+   "bold": true,
+   "segments": [
+    {
+     "text": "17. Society, Culture and Economy in the Thirteenth and Fourteenth Centuries:",
+     "bold": true
+    }
+   ],
+   "text": "17. Society, Culture and Economy in the Thirteenth and Fourteenth Centuries:",
+   "marker": null
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 72,
+   "y": 99.8,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Society: composition of rural society, ruling classes, town dwellers, women, religious classes, caste and slavery under the Sultanate, Bhakti movement, Sufi",
+     "bold": false
+    }
+   ],
+   "text": "Society: composition of rural society, ruling classes, town dwellers, women, religious classes, caste and slavery under the Sultanate, Bhakti movement, Sufi",
+   "marker": "arrow"
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 94.5,
+   "y": 86.4,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "movement.",
+     "bold": false
+    }
+   ],
+   "text": "movement.",
+   "marker": null
+  },
+  {
+   "page": 1,
+   "col": 0,
+   "x": 84.8,
+   "y": 36,
+   "size": 12,
+   "bold": true,
+   "segments": [
+    {
+     "text": "8081300200 info@nextias.com www.nextias.com youtube.com/c/NEXTIAS",
+     "bold": true
+    }
+   ],
+   "text": "8081300200 info@nextias.com www.nextias.com youtube.com/c/NEXTIAS",
+   "marker": null
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 72,
+   "y": 1144.7,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Culture: Persian literature, literature in the regional languages of North India, literaute in the languages of South India, Sultanate architecture and new",
+     "bold": false
+    }
+   ],
+   "text": "Culture: Persian literature, literature in the regional languages of North India, literaute in the languages of South India, Sultanate architecture and new",
+   "marker": "arrow"
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 94.6,
+   "y": 1131.4,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "structural forms, painting, evolution of a composite culture.",
+     "bold": false
+    }
+   ],
+   "text": "structural forms, painting, evolution of a composite culture.",
+   "marker": null
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 72,
+   "y": 1117,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Economy: Agricultural Production, rise of urban economy and non-agricultural production, trade and commerce.",
+     "bold": false
+    }
+   ],
+   "text": "Economy: Agricultural Production, rise of urban economy and non-agricultural production, trade and commerce.",
+   "marker": "arrow"
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 45,
+   "y": 1102.6,
+   "size": 11,
+   "bold": true,
+   "segments": [
+    {
+     "text": "18. The Fifteenth and Early Sixteenth Century-Political Developments and Economy:",
+     "bold": true
+    }
+   ],
+   "text": "18. The Fifteenth and Early Sixteenth Century-Political Developments and Economy:",
+   "marker": null
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 72,
+   "y": 1088.3,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Rise of Provincial Dynasties: Bengal, Kashmir (Zainul Abedin), Gujarat.",
+     "bold": false
+    }
+   ],
+   "text": "Rise of Provincial Dynasties: Bengal, Kashmir (Zainul Abedin), Gujarat.",
+   "marker": "arrow"
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 72,
+   "y": 1074,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Malwa, Bahmanids.",
+     "bold": false
+    }
+   ],
+   "text": "Malwa, Bahmanids.",
+   "marker": "arrow"
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 72,
+   "y": 1059.6,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " The Vijayanagara Empire.",
+     "bold": false
+    }
+   ],
+   "text": "The Vijayanagara Empire.",
+   "marker": "arrow"
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 72,
+   "y": 1045.3,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Lodis.",
+     "bold": false
+    }
+   ],
+   "text": "Lodis.",
+   "marker": "arrow"
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 72,
+   "y": 1030.9,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Mughal Empire, first phase: Babur, Humayun.",
+     "bold": false
+    }
+   ],
+   "text": "Mughal Empire, first phase: Babur, Humayun.",
+   "marker": "arrow"
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 72,
+   "y": 1016.7,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " The Sur Empire: Sher Shah’s administration.",
+     "bold": false
+    }
+   ],
+   "text": "The Sur Empire: Sher Shah’s administration.",
+   "marker": "arrow"
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 72,
+   "y": 1002.4,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Portuguese colonial enterprise, Bhakti and Sufi Movements.",
+     "bold": false
+    }
+   ],
+   "text": "Portuguese colonial enterprise, Bhakti and Sufi Movements.",
+   "marker": "arrow"
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 45,
+   "y": 988,
+   "size": 11,
+   "bold": true,
+   "segments": [
+    {
+     "text": "19. The Fifteenth and Early Sixteenth Century- Society and culture:",
+     "bold": true
+    }
+   ],
+   "text": "19. The Fifteenth and Early Sixteenth Century- Society and culture:",
+   "marker": null
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 72,
+   "y": 973.7,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Regional cultures specificities.",
+     "bold": false
+    }
+   ],
+   "text": "Regional cultures specificities.",
+   "marker": "arrow"
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 72,
+   "y": 959.3,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Literary traditions.",
+     "bold": false
+    }
+   ],
+   "text": "Literary traditions.",
+   "marker": "arrow"
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 71.9,
+   "y": 945.1,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Provincial architectural.",
+     "bold": false
+    }
+   ],
+   "text": "Provincial architectural.",
+   "marker": "arrow"
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 71.9,
+   "y": 930.8,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Society, culture, literature and the arts in Vijayanagara Empire.",
+     "bold": false
+    }
+   ],
+   "text": "Society, culture, literature and the arts in Vijayanagara Empire.",
+   "marker": "arrow"
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 44.9,
+   "y": 916.4,
+   "size": 11,
+   "bold": true,
+   "segments": [
+    {
+     "text": "20. Akbar:",
+     "bold": true
+    }
+   ],
+   "text": "20. Akbar:",
+   "marker": null
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 71.9,
+   "y": 902.1,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Conquests and consolidation of empire.",
+     "bold": false
+    }
+   ],
+   "text": "Conquests and consolidation of empire.",
+   "marker": "arrow"
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 71.9,
+   "y": 887.7,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Establishment of jagir and mansab systems.",
+     "bold": false
+    }
+   ],
+   "text": "Establishment of jagir and mansab systems.",
+   "marker": "arrow"
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 71.9,
+   "y": 873.4,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Rajput policy.",
+     "bold": false
+    }
+   ],
+   "text": "Rajput policy.",
+   "marker": "arrow"
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 71.9,
+   "y": 859.2,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Evolution of religious and social outlook. Theory of Sulh-i-kul and religious policy.",
+     "bold": false
+    }
+   ],
+   "text": "Evolution of religious and social outlook. Theory of Sulh-i-kul and religious policy.",
+   "marker": "arrow"
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 71.9,
+   "y": 844.8,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Court patronage of art and technology.",
+     "bold": false
+    }
+   ],
+   "text": "Court patronage of art and technology.",
+   "marker": "arrow"
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 44.9,
+   "y": 830.5,
+   "size": 11,
+   "bold": true,
+   "segments": [
+    {
+     "text": "21. Mughal Empire in the Seventeenth Century:",
+     "bold": true
+    }
+   ],
+   "text": "21. Mughal Empire in the Seventeenth Century:",
+   "marker": null
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 71.9,
+   "y": 816.1,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Major administrative policies of Jahangir, Shahjahan and Aurangzeb.",
+     "bold": false
+    }
+   ],
+   "text": "Major administrative policies of Jahangir, Shahjahan and Aurangzeb.",
+   "marker": "arrow"
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 71.9,
+   "y": 801.8,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " The Empire and the Zamindars.",
+     "bold": false
+    }
+   ],
+   "text": "The Empire and the Zamindars.",
+   "marker": "arrow"
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 71.9,
+   "y": 787.5,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Religious policies of Jahangir, Shahjahan and Aurangzeb.",
+     "bold": false
+    }
+   ],
+   "text": "Religious policies of Jahangir, Shahjahan and Aurangzeb.",
+   "marker": "arrow"
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 71.9,
+   "y": 773.2,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Nature of the Mughal State.",
+     "bold": false
+    }
+   ],
+   "text": "Nature of the Mughal State.",
+   "marker": "arrow"
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 71.9,
+   "y": 758.9,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Late Seventeenth Century crisis and the revolts.",
+     "bold": false
+    }
+   ],
+   "text": "Late Seventeenth Century crisis and the revolts.",
+   "marker": "arrow"
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 71.9,
+   "y": 744.5,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " The Ahom kingdom.",
+     "bold": false
+    }
+   ],
+   "text": "The Ahom kingdom.",
+   "marker": "arrow"
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 71.8,
+   "y": 730.2,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Shivaji and the early Maratha Kingdom.",
+     "bold": false
+    }
+   ],
+   "text": "Shivaji and the early Maratha Kingdom.",
+   "marker": "arrow"
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 44.8,
+   "y": 715.9,
+   "size": 11,
+   "bold": true,
+   "segments": [
+    {
+     "text": "22. Economy and society, in the 16th and 17th Centuries:",
+     "bold": true
+    }
+   ],
+   "text": "22. Economy and society, in the 16th and 17th Centuries:",
+   "marker": null
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 71.8,
+   "y": 701.5,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Population Agricultural and craft production.",
+     "bold": false
+    }
+   ],
+   "text": "Population Agricultural and craft production.",
+   "marker": "arrow"
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 71.8,
+   "y": 687.3,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Towns, commerce with Europe through Dutch, English and French companies : a trade revolution.",
+     "bold": false
+    }
+   ],
+   "text": "Towns, commerce with Europe through Dutch, English and French companies : a trade revolution.",
+   "marker": "arrow"
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 71.8,
+   "y": 672.9,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Indian mercantile classes. Banking, insurance and credit systems.",
+     "bold": false
+    }
+   ],
+   "text": "Indian mercantile classes. Banking, insurance and credit systems.",
+   "marker": "arrow"
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 71.8,
+   "y": 658.6,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Conditions of peasants, Condition of Women.",
+     "bold": false
+    }
+   ],
+   "text": "Conditions of peasants, Condition of Women.",
+   "marker": "arrow"
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 71.8,
+   "y": 644.3,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Evolution of the Sikh community and the Khalsa Panth.",
+     "bold": false
+    }
+   ],
+   "text": "Evolution of the Sikh community and the Khalsa Panth.",
+   "marker": "arrow"
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 44.8,
+   "y": 629.9,
+   "size": 11,
+   "bold": true,
+   "segments": [
+    {
+     "text": "23. Culture during Mughal Empire:",
+     "bold": true
+    }
+   ],
+   "text": "23. Culture during Mughal Empire:",
+   "marker": null
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 71.8,
+   "y": 615.6,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Persian histories and other literature.",
+     "bold": false
+    }
+   ],
+   "text": "Persian histories and other literature.",
+   "marker": "arrow"
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 71.8,
+   "y": 601.2,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Hindi and religious literatures.",
+     "bold": false
+    }
+   ],
+   "text": "Hindi and religious literatures.",
+   "marker": "arrow"
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 71.8,
+   "y": 587,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Mughal architecture.",
+     "bold": false
+    }
+   ],
+   "text": "Mughal architecture.",
+   "marker": "arrow"
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 71.8,
+   "y": 572.7,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Mughal painting.",
+     "bold": false
+    }
+   ],
+   "text": "Mughal painting.",
+   "marker": "arrow"
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 71.8,
+   "y": 558.3,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Provincial architecture and painting.",
+     "bold": false
+    }
+   ],
+   "text": "Provincial architecture and painting.",
+   "marker": "arrow"
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 71.8,
+   "y": 544,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Classical music.",
+     "bold": false
+    }
+   ],
+   "text": "Classical music.",
+   "marker": "arrow"
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 71.8,
+   "y": 529.8,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Science and technology.",
+     "bold": false
+    }
+   ],
+   "text": "Science and technology.",
+   "marker": "arrow"
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 44.8,
+   "y": 515.4,
+   "size": 11,
+   "bold": true,
+   "segments": [
+    {
+     "text": "24. The Eighteenth Century:",
+     "bold": true
+    }
+   ],
+   "text": "24. The Eighteenth Century:",
+   "marker": null
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 71.8,
+   "y": 501.1,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Factors for the decline of the Mughal Empire.",
+     "bold": false
+    }
+   ],
+   "text": "Factors for the decline of the Mughal Empire.",
+   "marker": "arrow"
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 71.8,
+   "y": 486.7,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " The regional principalities: Nizam’s Deccan, Bengal, Awadh.",
+     "bold": false
+    }
+   ],
+   "text": "The regional principalities: Nizam’s Deccan, Bengal, Awadh.",
+   "marker": "arrow"
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 71.8,
+   "y": 472.4,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Maratha ascendancy under the Peshwas.",
+     "bold": false
+    }
+   ],
+   "text": "Maratha ascendancy under the Peshwas.",
+   "marker": "arrow"
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 71.8,
+   "y": 458.1,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " The Maratha fiscal and financial system.",
+     "bold": false
+    }
+   ],
+   "text": "The Maratha fiscal and financial system.",
+   "marker": "arrow"
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 71.8,
+   "y": 443.7,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " Emergence of Afghan power Battle of Panipat, 1761.",
+     "bold": false
+    }
+   ],
+   "text": "Emergence of Afghan power Battle of Panipat, 1761.",
+   "marker": "arrow"
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 71.8,
+   "y": 429.5,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": " State of, political, cultural and economic, on eve of the British conquest.",
+     "bold": false
+    }
+   ],
+   "text": "State of, political, cultural and economic, on eve of the British conquest.",
+   "marker": "arrow"
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 384.5,
+   "y": 398.3,
+   "size": 14,
+   "bold": true,
+   "segments": [
+    {
+     "text": "PAPER – II",
+     "bold": true
+    }
+   ],
+   "text": "PAPER – II",
+   "marker": null
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 45,
+   "y": 383.8,
+   "size": 11,
+   "bold": true,
+   "segments": [
+    {
+     "text": "1. European Penetration into India:",
+     "bold": true
+    }
+   ],
+   "text": "1. European Penetration into India:",
+   "marker": null
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 72,
+   "y": 369.4,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "The Early European Settlements; The Portuguese and the Dutch; The English and the French East",
+     "bold": false
+    }
+   ],
+   "text": "The Early European Settlements; The Portuguese and the Dutch; The English and the French East",
+   "marker": null
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 72,
+   "y": 355.1,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "India Companies; Their struggle for supremacy; Carnatic Wars; Bengal-The conflict between the English and the Nawabs of Bengal; Siraj and the English; The",
+     "bold": false
+    }
+   ],
+   "text": "India Companies; Their struggle for supremacy; Carnatic Wars; Bengal-The conflict between the English and the Nawabs of Bengal; Siraj and the English; The",
+   "marker": null
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 72,
+   "y": 341.7,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "Battle of Plassey; Significance of Plassey.",
+     "bold": false
+    }
+   ],
+   "text": "Battle of Plassey; Significance of Plassey.",
+   "marker": null
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 45,
+   "y": 327.3,
+   "size": 11,
+   "bold": true,
+   "segments": [
+    {
+     "text": "2. British Expansion in India:",
+     "bold": true
+    }
+   ],
+   "text": "2. British Expansion in India:",
+   "marker": null
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 72,
+   "y": 313,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "Bengal-Mir Jafar and Mir Kasim; The Battle of Buxar; Mysore; The Marathas; The three Anglo-Maratha Wars; The Punjab.",
+     "bold": false
+    }
+   ],
+   "text": "Bengal-Mir Jafar and Mir Kasim; The Battle of Buxar; Mysore; The Marathas; The three Anglo-Maratha Wars; The Punjab.",
+   "marker": null
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 45,
+   "y": 298.7,
+   "size": 11,
+   "bold": true,
+   "segments": [
+    {
+     "text": "3. Early Structure of the British Raj:",
+     "bold": true
+    }
+   ],
+   "text": "3. Early Structure of the British Raj:",
+   "marker": null
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 72,
+   "y": 284.3,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "The Early administrative structure; From diarchy to direct contol; The Regulating Act (1773); The Pitt's",
+     "bold": false
+    }
+   ],
+   "text": "The Early administrative structure; From diarchy to direct contol; The Regulating Act (1773); The Pitt's",
+   "marker": null
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 72,
+   "y": 270,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "India Act (1784); The Charter Act (1833); The Voice of free trade and the changing character of British colonial rule; The English utilitarian and India.",
+     "bold": false
+    }
+   ],
+   "text": "India Act (1784); The Charter Act (1833); The Voice of free trade and the changing character of British colonial rule; The English utilitarian and India.",
+   "marker": null
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 45,
+   "y": 255.6,
+   "size": 11,
+   "bold": true,
+   "segments": [
+    {
+     "text": "4. Economic Impact of British Colonial Rule:",
+     "bold": true
+    }
+   ],
+   "text": "4. Economic Impact of British Colonial Rule:",
+   "marker": null
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 73.3,
+   "y": 241.4,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "(a) Land revenue settlements in British India; The Permanent Settlement; Ryotwari Settlement; Mahalwari Settlement; Economic impact of the revenue",
+     "bold": false
+    }
+   ],
+   "text": "(a) Land revenue settlements in British India; The Permanent Settlement; Ryotwari Settlement; Mahalwari Settlement; Economic impact of the revenue",
+   "marker": null
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 94.6,
+   "y": 228,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "arrangements; Commercialization of agriculture; Rise of landless agrarian labourers; Impoverishment of the rural society.",
+     "bold": false
+    }
+   ],
+   "text": "arrangements; Commercialization of agriculture; Rise of landless agrarian labourers; Impoverishment of the rural society.",
+   "marker": null
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 73.3,
+   "y": 213.6,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "(b) Dislocation of traditional trade and commerce; De-industrialisation; Decline of traditional crafts; Drain of wealth; Economic transformation of India; Railroad",
+     "bold": false
+    }
+   ],
+   "text": "(b) Dislocation of traditional trade and commerce; De-industrialisation; Decline of traditional crafts; Drain of wealth; Economic transformation of India; Railroad",
+   "marker": null
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 94.7,
+   "y": 200.2,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "and communication network including telegraph and postal services; Famine and poverty in the rural interior; European business enterprise and its",
+     "bold": false
+    }
+   ],
+   "text": "and communication network including telegraph and postal services; Famine and poverty in the rural interior; European business enterprise and its",
+   "marker": null
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 94.7,
+   "y": 186.7,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "limitations.",
+     "bold": false
+    }
+   ],
+   "text": "limitations.",
+   "marker": null
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 45,
+   "y": 172.5,
+   "size": 11,
+   "bold": true,
+   "segments": [
+    {
+     "text": "5. Social and Cultural Developments:",
+     "bold": true
+    }
+   ],
+   "text": "5. Social and Cultural Developments:",
+   "marker": null
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 72,
+   "y": 158.1,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "The state of indigenous education, its dislocation; Orientalist-Anglicist controversy, The introduction of western education in India; The rise of press, literature",
+     "bold": false
+    }
+   ],
+   "text": "The state of indigenous education, its dislocation; Orientalist-Anglicist controversy, The introduction of western education in India; The rise of press, literature",
+   "marker": null
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 72,
+   "y": 144.7,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "and public opinion; The rise of modern vernacular literature; Progress of Science; Christian missionary activities in India",
+     "bold": false
+    }
+   ],
+   "text": "and public opinion; The rise of modern vernacular literature; Progress of Science; Christian missionary activities in India",
+   "marker": null
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 45,
+   "y": 130.3,
+   "size": 11,
+   "bold": true,
+   "segments": [
+    {
+     "text": "6. Social and Religious Reform Movements in Bengal and Other Areas:",
+     "bold": true
+    }
+   ],
+   "text": "6. Social and Religious Reform Movements in Bengal and Other Areas:",
+   "marker": null
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 72,
+   "y": 115.9,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "Ram Mohan Roy, The Brahmo Movement; Devendranath Tagore; Iswarchandra Vidyasagar; The Young Bengal Movement; Dayanada Saraswati; The social reform",
+     "bold": false
+    }
+   ],
+   "text": "Ram Mohan Roy, The Brahmo Movement; Devendranath Tagore; Iswarchandra Vidyasagar; The Young Bengal Movement; Dayanada Saraswati; The social reform",
+   "marker": null
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 72,
+   "y": 102.6,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "movements in India including Sati, widow remarriage, child marriage etc.; The contribution of Indian renaissance to the growth of modern India; Islamic",
+     "bold": false
+    }
+   ],
+   "text": "movements in India including Sati, widow remarriage, child marriage etc.; The contribution of Indian renaissance to the growth of modern India; Islamic",
+   "marker": null
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 72,
+   "y": 89.2,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "revivalism-the Feraizi and Wahabi Movements.",
+     "bold": false
+    }
+   ],
+   "text": "revivalism-the Feraizi and Wahabi Movements.",
+   "marker": null
+  },
+  {
+   "page": 2,
+   "col": 0,
+   "x": 84.8,
+   "y": 36,
+   "size": 12,
+   "bold": true,
+   "segments": [
+    {
+     "text": "8081300200 info@nextias.com www.nextias.com youtube.com/c/NEXTIAS",
+     "bold": true
+    }
+   ],
+   "text": "8081300200 info@nextias.com www.nextias.com youtube.com/c/NEXTIAS",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 45,
+   "y": 1144.7,
+   "size": 11,
+   "bold": true,
+   "segments": [
+    {
+     "text": "7. Indian Response to British Rule:",
+     "bold": true
+    }
+   ],
+   "text": "7. Indian Response to British Rule:",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 72,
+   "y": 1130.4,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "Peasant movement and tribal uprisings in the 18th and 19th centuries including the Rangpur Dhing (1783), the Kol Rebellion (1832), the Mopla Rebellion in",
+     "bold": false
+    }
+   ],
+   "text": "Peasant movement and tribal uprisings in the 18th and 19th centuries including the Rangpur Dhing (1783), the Kol Rebellion (1832), the Mopla Rebellion in",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 72,
+   "y": 1117,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "Malabar (1841-1920), the Santal Hul (1855), Indigo Rebellion (1859-60), Deccan Uprising (1875) and the Munda Ulgulan (1899-1900); The Great Revolt of 1857 —",
+     "bold": false
+    }
+   ],
+   "text": "Malabar (1841-1920), the Santal Hul (1855), Indigo Rebellion (1859-60), Deccan Uprising (1875) and the Munda Ulgulan (1899-1900); The Great Revolt of 1857 —",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 72,
+   "y": 1103.5,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "Origin, character, casuses of failure, the consequences; The shift in the character of peasant uprisings in the post-1857 period; the peasant movements of the",
+     "bold": false
+    }
+   ],
+   "text": "Origin, character, casuses of failure, the consequences; The shift in the character of peasant uprisings in the post-1857 period; the peasant movements of the",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 72,
+   "y": 1090.1,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "1920s and 1930s.",
+     "bold": false
+    }
+   ],
+   "text": "1920s and 1930s.",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 45,
+   "y": 1075.8,
+   "size": 11,
+   "bold": true,
+   "segments": [
+    {
+     "text": "8. Factors leading to the birth of Indian Nationalism; ",
+     "bold": true
+    },
+    {
+     "text": "Politics of Association; The Foundation of the Indian National Congress; The Safety-valve thesis relating to the",
+     "bold": false
+    }
+   ],
+   "text": "8. Factors leading to the birth of Indian Nationalism; Politics of Association; The Foundation of the Indian National Congress; The Safety-valve thesis relating to the",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 72,
+   "y": 1062.4,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "birth of the Congress; Programme and objectives of Early Congress; the social composition of early Congress leadership; the Moderates and Extremists; The",
+     "bold": false
+    }
+   ],
+   "text": "birth of the Congress; Programme and objectives of Early Congress; the social composition of early Congress leadership; the Moderates and Extremists; The",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 72,
+   "y": 1049,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "Partition of Bengal (1905); The Swadeshi Movement in Bengal; the economic and political aspects of Swadeshi Movement; The beginning of revolutionary",
+     "bold": false
+    }
+   ],
+   "text": "Partition of Bengal (1905); The Swadeshi Movement in Bengal; the economic and political aspects of Swadeshi Movement; The beginning of revolutionary",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 72,
+   "y": 1035.5,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "extremism in India.",
+     "bold": false
+    }
+   ],
+   "text": "extremism in India.",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 45,
+   "y": 1021.2,
+   "size": 11,
+   "bold": true,
+   "segments": [
+    {
+     "text": "9. Rise of Gandhi; Character of Gandhian nationalism; ",
+     "bold": true
+    },
+    {
+     "text": "Gandhi's popular appeal; Rowlatt Satyagraha; the Khilafat Movement; the Non-cooperation Movement;",
+     "bold": false
+    }
+   ],
+   "text": "9. Rise of Gandhi; Character of Gandhian nationalism; Gandhi's popular appeal; Rowlatt Satyagraha; the Khilafat Movement; the Non-cooperation Movement;",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 72,
+   "y": 1007.8,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "National politics from the end of the Non-cooperation movement to the beginning of the Civil Disobedience Movement; the two phases of the Civil Disobedience",
+     "bold": false
+    }
+   ],
+   "text": "National politics from the end of the Non-cooperation movement to the beginning of the Civil Disobedience Movement; the two phases of the Civil Disobedience",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 72,
+   "y": 994.4,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "Movement; Simon Commission; The Nehru Report; the Round Table Conferences; Nationalism and the Peasant Movements; Nationalism and Working class",
+     "bold": false
+    }
+   ],
+   "text": "Movement; Simon Commission; The Nehru Report; the Round Table Conferences; Nationalism and the Peasant Movements; Nationalism and Working class",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 72,
+   "y": 980.9,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "movements; Women and Indian youth and students in Indian politics (1885-1947); the election of 1937 and the formation of ministries; Cripps Mission; the Quit",
+     "bold": false
+    }
+   ],
+   "text": "movements; Women and Indian youth and students in Indian politics (1885-1947); the election of 1937 and the formation of ministries; Cripps Mission; the Quit",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 72,
+   "y": 967.5,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "India Movement; the Wavell Plan; The Cabinet Mission.",
+     "bold": false
+    }
+   ],
+   "text": "India Movement; the Wavell Plan; The Cabinet Mission.",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 45,
+   "y": 953.2,
+   "size": 11,
+   "bold": true,
+   "segments": [
+    {
+     "text": "10. Constitutional Developments in the Colonial India between 1858 and 1935.",
+     "bold": true
+    }
+   ],
+   "text": "10. Constitutional Developments in the Colonial India between 1858 and 1935.",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 45,
+   "y": 938.8,
+   "size": 11,
+   "bold": true,
+   "segments": [
+    {
+     "text": "11. Other strands in the National Movement.",
+     "bold": true
+    }
+   ],
+   "text": "11. Other strands in the National Movement.",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 72,
+   "y": 924.6,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "The Revolutionaries: Bengal, the Punjab, Maharashtra, U.P. the Madras Presidency, Outside India.",
+     "bold": false
+    }
+   ],
+   "text": "The Revolutionaries: Bengal, the Punjab, Maharashtra, U.P. the Madras Presidency, Outside India.",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 72,
+   "y": 910.2,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "The Left; The Left within the Congress: Jawaharlal Nehru, Subhas Chandra Bose, the Congress Socialist Party; the Communist Party of India, other left parties.",
+     "bold": false
+    }
+   ],
+   "text": "The Left; The Left within the Congress: Jawaharlal Nehru, Subhas Chandra Bose, the Congress Socialist Party; the Communist Party of India, other left parties.",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 45,
+   "y": 895.9,
+   "size": 11,
+   "bold": true,
+   "segments": [
+    {
+     "text": "12. Politics of Separatism; the Muslim League; the Hindu Mahasabha; ",
+     "bold": true
+    },
+    {
+     "text": "Communalism and the politics of partition; Transfer of power; Independence.",
+     "bold": false
+    }
+   ],
+   "text": "12. Politics of Separatism; the Muslim League; the Hindu Mahasabha; Communalism and the politics of partition; Transfer of power; Independence.",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 45,
+   "y": 881.6,
+   "size": 11,
+   "bold": true,
+   "segments": [
+    {
+     "text": "13. Consolidation as a Nation; ",
+     "bold": true
+    },
+    {
+     "text": "Nehru's Foreign Policy; India and her neighbours (1947-1964); The linguistic reorganisation of States (1935-1947); Regionalism and",
+     "bold": false
+    }
+   ],
+   "text": "13. Consolidation as a Nation; Nehru's Foreign Policy; India and her neighbours (1947-1964); The linguistic reorganisation of States (1935-1947); Regionalism and",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 72,
+   "y": 868.2,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "regional inequality; Integration of Princely States; Princes in electoral politics; the Question of National Language.",
+     "bold": false
+    }
+   ],
+   "text": "regional inequality; Integration of Princely States; Princes in electoral politics; the Question of National Language.",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 45,
+   "y": 853.8,
+   "size": 11,
+   "bold": true,
+   "segments": [
+    {
+     "text": "14. Caste and Ethnicity after 1947; ",
+     "bold": true
+    },
+    {
+     "text": "Backward Castes and Tribes in post-colonial electoral politics; Dalit movements.",
+     "bold": false
+    }
+   ],
+   "text": "14. Caste and Ethnicity after 1947; Backward Castes and Tribes in post-colonial electoral politics; Dalit movements.",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 45,
+   "y": 839.5,
+   "size": 11,
+   "bold": true,
+   "segments": [
+    {
+     "text": "15. Economic development and political change; ",
+     "bold": true
+    },
+    {
+     "text": "Land reforms; the politics of planning and rural reconstruction; Ecology and environmental policy in post-colonial",
+     "bold": false
+    }
+   ],
+   "text": "15. Economic development and political change; Land reforms; the politics of planning and rural reconstruction; Ecology and environmental policy in post-colonial",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 72,
+   "y": 826.1,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "India; Progress of Science.",
+     "bold": false
+    }
+   ],
+   "text": "India; Progress of Science.",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 45,
+   "y": 811.8,
+   "size": 11,
+   "bold": true,
+   "segments": [
+    {
+     "text": "16. Enlightenment and Modern ideas:",
+     "bold": true
+    }
+   ],
+   "text": "16. Enlightenment and Modern ideas:",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 73.3,
+   "y": 797.4,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "(i) Major Ideas of Enlightenment: Kant, Rousseau.",
+     "bold": false
+    }
+   ],
+   "text": "(i) Major Ideas of Enlightenment: Kant, Rousseau.",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 73.3,
+   "y": 783.1,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "(ii) Spread of Enlightenment in the colonies.",
+     "bold": false
+    }
+   ],
+   "text": "(ii) Spread of Enlightenment in the colonies.",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 73.3,
+   "y": 768.7,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "(iii) Rise of socialist ideas (up to Marx); spread of Marxian Socialism.",
+     "bold": false
+    }
+   ],
+   "text": "(iii) Rise of socialist ideas (up to Marx); spread of Marxian Socialism.",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 45,
+   "y": 754.4,
+   "size": 11,
+   "bold": true,
+   "segments": [
+    {
+     "text": "17. Origins of Modern Politics:",
+     "bold": true
+    }
+   ],
+   "text": "17. Origins of Modern Politics:",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 73.3,
+   "y": 740.2,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "(i) European States System.",
+     "bold": false
+    }
+   ],
+   "text": "(i) European States System.",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 72,
+   "y": 725.8,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "(ii) American Revolution and the Constitution.",
+     "bold": false
+    }
+   ],
+   "text": "(ii) American Revolution and the Constitution.",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 72,
+   "y": 711.5,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "(iii) French Revolution and Aftermath, 1789-1815.",
+     "bold": false
+    }
+   ],
+   "text": "(iii) French Revolution and Aftermath, 1789-1815.",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 72,
+   "y": 697.1,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "(iv) American Civil War with reference to Abraham Lincoln and the abolition of slavery.",
+     "bold": false
+    }
+   ],
+   "text": "(iv) American Civil War with reference to Abraham Lincoln and the abolition of slavery.",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 72,
+   "y": 680.8,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "(v) British Democratic politics, 1815-1850: Parliamentary Reformers, Free Traders, Chartists.",
+     "bold": false
+    }
+   ],
+   "text": "(v) British Democratic politics, 1815-1850: Parliamentary Reformers, Free Traders, Chartists.",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 45,
+   "y": 666.5,
+   "size": 11,
+   "bold": true,
+   "segments": [
+    {
+     "text": "18. Industrialization:",
+     "bold": true
+    }
+   ],
+   "text": "18. Industrialization:",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 73.3,
+   "y": 652.1,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "(i) English Industrial Revolution: Causes and Impact on Society.",
+     "bold": false
+    }
+   ],
+   "text": "(i) English Industrial Revolution: Causes and Impact on Society.",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 73.3,
+   "y": 637.8,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "(ii) Industrialization in other countries: USA, Germany, Russia, Japan.",
+     "bold": false
+    }
+   ],
+   "text": "(ii) Industrialization in other countries: USA, Germany, Russia, Japan.",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 73.3,
+   "y": 623.6,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "(iii) Industrialization and Globalization.",
+     "bold": false
+    }
+   ],
+   "text": "(iii) Industrialization and Globalization.",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 45,
+   "y": 609.2,
+   "size": 11,
+   "bold": true,
+   "segments": [
+    {
+     "text": "19. Nation-State System:",
+     "bold": true
+    }
+   ],
+   "text": "19. Nation-State System:",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 72,
+   "y": 594.9,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "(i) Rise of Nationalism in 19th century.",
+     "bold": false
+    }
+   ],
+   "text": "(i) Rise of Nationalism in 19th century.",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 72,
+   "y": 580.5,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "(ii) Nationalism: State-building in Germany and Italy.",
+     "bold": false
+    }
+   ],
+   "text": "(ii) Nationalism: State-building in Germany and Italy.",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 72,
+   "y": 566.2,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "(iii) Disintegration of Empires in the face of the emergence of nationalities across the World.",
+     "bold": false
+    }
+   ],
+   "text": "(iii) Disintegration of Empires in the face of the emergence of nationalities across the World.",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 45,
+   "y": 552,
+   "size": 11,
+   "bold": true,
+   "segments": [
+    {
+     "text": "20. Imperialism and Colonialism:",
+     "bold": true
+    }
+   ],
+   "text": "20. Imperialism and Colonialism:",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 72,
+   "y": 537.6,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "(i) South and South-East Asia.",
+     "bold": false
+    }
+   ],
+   "text": "(i) South and South-East Asia.",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 72,
+   "y": 523.3,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "(ii) Latin America and South Africa.",
+     "bold": false
+    }
+   ],
+   "text": "(ii) Latin America and South Africa.",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 71.9,
+   "y": 508.9,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "(iii) Australia.",
+     "bold": false
+    }
+   ],
+   "text": "(iii) Australia.",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 71.9,
+   "y": 494.6,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "(iv) Imperialism and free trade: Rise of neo-imperialism.",
+     "bold": false
+    }
+   ],
+   "text": "(iv) Imperialism and free trade: Rise of neo-imperialism.",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 45,
+   "y": 480.3,
+   "size": 11,
+   "bold": true,
+   "segments": [
+    {
+     "text": "21. Revolution and Counter-Revolution:",
+     "bold": true
+    }
+   ],
+   "text": "21. Revolution and Counter-Revolution:",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 72,
+   "y": 465.9,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "(i) 19th Century European revolutions.",
+     "bold": false
+    }
+   ],
+   "text": "(i) 19th Century European revolutions.",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 71.9,
+   "y": 451.7,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "(ii) The Russian Revolution of 1917-1921.",
+     "bold": false
+    }
+   ],
+   "text": "(ii) The Russian Revolution of 1917-1921.",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 71.9,
+   "y": 437.3,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "(iii) Fascist Counter-Revolution, Italy and Germany.",
+     "bold": false
+    }
+   ],
+   "text": "(iii) Fascist Counter-Revolution, Italy and Germany.",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 71.9,
+   "y": 423,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "(iv) The Chinese Revolution of 1949.",
+     "bold": false
+    }
+   ],
+   "text": "(iv) The Chinese Revolution of 1949.",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 44.9,
+   "y": 408.7,
+   "size": 11,
+   "bold": true,
+   "segments": [
+    {
+     "text": "22. World War:",
+     "bold": true
+    }
+   ],
+   "text": "22. World War:",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 73.3,
+   "y": 394.3,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "(i) 1st and 2nd World Wars as Total Wars: Societal implications.",
+     "bold": false
+    }
+   ],
+   "text": "(i) 1st and 2nd World Wars as Total Wars: Societal implications.",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 73.3,
+   "y": 380,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "(ii) World War I: Causes and Consequences.",
+     "bold": false
+    }
+   ],
+   "text": "(ii) World War I: Causes and Consequences.",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 73.3,
+   "y": 365.7,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "(iii) World War II: Causes and Consequences.",
+     "bold": false
+    }
+   ],
+   "text": "(iii) World War II: Causes and Consequences.",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 44.9,
+   "y": 351.4,
+   "size": 11,
+   "bold": true,
+   "segments": [
+    {
+     "text": "23. The World after World War II:",
+     "bold": true
+    }
+   ],
+   "text": "23. The World after World War II:",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 71.9,
+   "y": 337.1,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "(i) Emergence of Two power blocs.",
+     "bold": false
+    }
+   ],
+   "text": "(i) Emergence of Two power blocs.",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 71.9,
+   "y": 322.7,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "(ii) Emergence of Third World and non-alignment.",
+     "bold": false
+    }
+   ],
+   "text": "(ii) Emergence of Third World and non-alignment.",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 71.9,
+   "y": 308.4,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "(iii) UNO and the global disputes.",
+     "bold": false
+    }
+   ],
+   "text": "(iii) UNO and the global disputes.",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 45,
+   "y": 293.8,
+   "size": 11,
+   "bold": true,
+   "segments": [
+    {
+     "text": "24. Liberation from Colonial Rule:",
+     "bold": true
+    }
+   ],
+   "text": "24. Liberation from Colonial Rule:",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 72,
+   "y": 279.5,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "(i) Latin America-Bolivar.",
+     "bold": false
+    }
+   ],
+   "text": "(i) Latin America-Bolivar.",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 72,
+   "y": 265.2,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "(ii) Arab World-Egypt.",
+     "bold": false
+    }
+   ],
+   "text": "(ii) Arab World-Egypt.",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 72,
+   "y": 250.8,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "(iii) Africa-Apartheid to Democracy.",
+     "bold": false
+    }
+   ],
+   "text": "(iii) Africa-Apartheid to Democracy.",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 72,
+   "y": 236.5,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "(iv) South-East Asia-Vietnam.",
+     "bold": false
+    }
+   ],
+   "text": "(iv) South-East Asia-Vietnam.",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 45,
+   "y": 222.1,
+   "size": 11,
+   "bold": true,
+   "segments": [
+    {
+     "text": "25. Decolonization and Underdevelopment:",
+     "bold": true
+    }
+   ],
+   "text": "25. Decolonization and Underdevelopment:",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 72,
+   "y": 207.9,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "(i) Factors constraining Development; Latin America, Africa.",
+     "bold": false
+    }
+   ],
+   "text": "(i) Factors constraining Development; Latin America, Africa.",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 45,
+   "y": 193.6,
+   "size": 11,
+   "bold": true,
+   "segments": [
+    {
+     "text": "26. Unification of Europe:",
+     "bold": true
+    }
+   ],
+   "text": "26. Unification of Europe:",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 73.3,
+   "y": 179.2,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "(i) Post War Foundations; NATO and European Community.",
+     "bold": false
+    }
+   ],
+   "text": "(i) Post War Foundations; NATO and European Community.",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 73.3,
+   "y": 164.9,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "(ii) Consolidation and Expansion of European Community",
+     "bold": false
+    }
+   ],
+   "text": "(ii) Consolidation and Expansion of European Community",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 73.3,
+   "y": 150.6,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "(iii) European Union.",
+     "bold": false
+    }
+   ],
+   "text": "(iii) European Union.",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 45,
+   "y": 136.3,
+   "size": 11,
+   "bold": true,
+   "segments": [
+    {
+     "text": "27. Disintegration of Soviet Union and the Rise of the Unipolar World:",
+     "bold": true
+    }
+   ],
+   "text": "27. Disintegration of Soviet Union and the Rise of the Unipolar World:",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 72,
+   "y": 122,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "(i) Factors leading to the collapse of Soviet Communism and Soviet Union, 1985-1991.",
+     "bold": false
+    }
+   ],
+   "text": "(i) Factors leading to the collapse of Soviet Communism and Soviet Union, 1985-1991.",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 72,
+   "y": 107.6,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "(ii) Political Changes in East Europe 1989-2001.",
+     "bold": false
+    }
+   ],
+   "text": "(ii) Political Changes in East Europe 1989-2001.",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 72,
+   "y": 93.3,
+   "size": 11,
+   "bold": false,
+   "segments": [
+    {
+     "text": "(iii) End of the Cold War and US Ascendancy in the World as the lone superpower.",
+     "bold": false
+    }
+   ],
+   "text": "(iii) End of the Cold War and US Ascendancy in the World as the lone superpower.",
+   "marker": null
+  },
+  {
+   "page": 3,
+   "col": 0,
+   "x": 84.8,
+   "y": 36,
+   "size": 12,
+   "bold": true,
+   "segments": [
+    {
+     "text": "8081300200 info@nextias.com www.nextias.com youtube.com/c/NEXTIAS",
+     "bold": true
+    }
+   ],
+   "text": "8081300200 info@nextias.com www.nextias.com youtube.com/c/NEXTIAS",
+   "marker": null
+  }
+ ],
+ "unreadableGlyphs": []
+}
