@@ -13,6 +13,12 @@ import { ActivitySettings, AppearanceSettings, BackupSettings, CoachingSettings,
 import { Library } from './pages/resources/Library';
 import { ResourceDetail } from './pages/resources/ResourceDetail';
 import { ResourcesOverview } from './pages/resources/Overview';
+import { TimerPage } from './pages/tracker/TimerPage';
+import { ActivityLog } from './pages/tracker/ActivityLog';
+import { Hours } from './pages/tracker/Hours';
+import { Today } from './pages/planner/Today';
+import { Week } from './pages/planner/Week';
+import { CalendarPage } from './pages/CalendarPage';
 import { SubjectDetail, SyllabusSubjects } from './pages/Syllabus';
 import { TreeEditor } from './pages/syllabus/TreeEditor';
 import { StageMapping } from './pages/syllabus/StageMapping';
@@ -43,6 +49,12 @@ const BUILT: Record<string, ReactNode> = {
   'resources/': <ResourcesOverview />,
   'resources/library': <Library />,
   'resources/videos': <Library only="VIDEO_LECTURES" />,
+  'tracker/': <TimerPage />,
+  'tracker/log': <ActivityLog />,
+  'tracker/hours': <Hours />,
+  'planner/': <Today />,
+  'planner/week': <Week />,
+  'calendar/': <CalendarPage />,
 };
 
 function ThemeSync() {

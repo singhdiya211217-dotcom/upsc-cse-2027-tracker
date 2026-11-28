@@ -381,7 +381,7 @@ const metric = (m: { kind: 'value'; value: number; numerator: number; denominato
 const editorRouter = t.router({
   papers: procedure.query(async ({ ctx }) => {
     const s = await loadSnapshot(ctx.app.prisma);
-    return s.papers.map((p) => ({ code: p.code, name: p.name, stage: p.stage.kind }));
+    return s.papers.map((p) => ({ id: p.id, code: p.code, name: p.name, stage: p.stage.kind }));
   }),
 
   /** Coverage for every subject plus overall, per stage and per paper. */

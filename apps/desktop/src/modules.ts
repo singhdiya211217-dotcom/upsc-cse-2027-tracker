@@ -41,8 +41,8 @@ export const MODULES: ModuleDef[] = [
   {
     key: 'planner', label: 'Study Planner', path: '/planner', illustration: 'Kite',
     sidebar: [
-      { slug: '', label: 'Today', phase: '4', description: 'Plan today: tasks, fixed blocks and flexible sessions, with estimated vs actual time.' },
-      { slug: 'week', label: 'This week', phase: '4', description: 'Weekly hour and task targets, subject targets, and carry-forward of unfinished tasks.' },
+      { slug: '', label: 'Today' },
+      { slug: 'week', label: 'This week' },
     ],
   },
   {
@@ -56,8 +56,9 @@ export const MODULES: ModuleDef[] = [
   {
     key: 'tracker', label: 'Study Tracker', path: '/tracker', illustration: 'ChaiCup',
     sidebar: [
-      { slug: '', label: 'Timer', phase: '4', description: 'Start, pause, resume and stop a timer linked to a subject, topic and resource.' },
-      { slug: 'log', label: 'Activity log', phase: '4', description: 'Manual entries, back-dated past study, and a daily timeline.' },
+      { slug: '', label: 'Timer' },
+      { slug: 'log', label: 'Activity log' },
+      { slug: 'hours', label: 'Hours' },
     ],
   },
   {
@@ -104,7 +105,7 @@ export const MODULES: ModuleDef[] = [
   },
   {
     key: 'calendar', label: 'Calendar', path: '/calendar', illustration: 'Rangoli',
-    sidebar: [{ slug: '', label: 'Calendar', phase: '4', description: 'Day, week and month views of plans, sessions, revisions and tests.' }],
+    sidebar: [{ slug: '', label: 'Calendar' }],
   },
   {
     key: 'settings', label: 'Settings', path: '/settings', illustration: 'Diya',

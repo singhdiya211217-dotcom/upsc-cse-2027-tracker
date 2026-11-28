@@ -6,6 +6,7 @@ import { CoverageExplain, type Scope } from '../components/CoverageExplain';
 import { Illustration, type IllustrationName } from '../components/illustrations';
 import { ProgressBar } from '../components/Progress';
 import { metricText, metricValue, type Metric } from '../lib/format';
+import { fmtDuration } from '../lib/time';
 import { Badge, Card, CardTitle, Notice, PageHeader, Spinner } from '../components/ui';
 import { errorMessage } from '../lib/cn';
 import { useTRPC } from '../lib/trpc';
@@ -18,9 +19,7 @@ function formatDate(d: string) {
 
 /** Cards whose data does not exist yet. They say so plainly and name the phase. */
 const WAITING: { title: string; phase: string; illus: IllustrationName; text: string }[] = [
-  { title: "Today's tasks", phase: '4', illus: 'Kite', text: 'No tasks planned yet.' },
   { title: 'Due revisions', phase: '5', illus: 'Lotus', text: 'No revisions scheduled yet.' },
-  { title: 'Study hours', phase: '4', illus: 'ChaiCup', text: 'No study sessions logged yet.' },
   { title: 'Prelims readiness', phase: '9', illus: 'Rangoli', text: 'Insufficient data.' },
   { title: 'Mains readiness', phase: '9', illus: 'PeacockFeather', text: 'Insufficient data.' },
   { title: 'Interview readiness', phase: '9', illus: 'Diya', text: 'Insufficient data.' },
@@ -60,6 +59,64 @@ function SyllabusCoverageCard() {
       )}
       {explain && <CoverageExplain scope={explain.scope} title={`${explain.title} coverage`} onClose={() => setExplain(null)} />}
     </>
+  );
+}
+
+/** Today's tasks, overdue, hours vs target and weekly achievement (Phase 4). Every number links to its records. */
+function TodayAndWeek() {
+  const trpc = useTRPC();
+  const q = useQuery(trpc.planner.glance.queryOptions());
+  if (q.isPending) return <Spinner />;
+  if (q.isError) return <Notice tone="error">{errorMessage(q.error)}</Notice>;
+  const { today: d, week: w, overdue } = q.data;
+  const open = [...d.tasks, ...d.carriedTasks].filter((t) => t.status === 'PLANNED');
+  return (
+    <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
+      <Card>
+        <div className="flex items-baseline justify-between">
+          <CardTitle>Today's tasks</CardTitle>
+          <Link to="/planner" className="text-xs font-semibold text-primary underline">Planner</Link>
+        </div>
+        {d.tasks.length + d.carriedTasks.length === 0 ? (
+          <p className="mt-3 text-sm text-ink-muted">Nothing planned for today. <Link to="/planner" className="font-semibold text-primary underline">Plan your day</Link></p>
+        ) : (
+          <ul className="mt-2 space-y-1 text-sm">
+            {[...d.tasks, ...d.carriedTasks].slice(0, 6).map((t) => (
+              <li key={t.id} className={t.status === 'DONE' ? 'text-ink-muted line-through' : ''}>{t.timeSlot ? `${t.timeSlot} · ` : ''}{t.title}{t.carried ? ' (carried)' : ''}</li>
+            ))}
+          </ul>
+        )}
+        <p className="mt-2 text-xs text-ink-muted">{open.length} open today{overdue ? ` · ` : ''}{overdue ? <Link to="/planner" className="font-semibold text-warning underline">{overdue} overdue from earlier days</Link> : null}</p>
+      </Card>
+      <Card>
+        <div className="flex items-baseline justify-between">
+          <CardTitle>Study hours</CardTitle>
+          <Link to="/tracker/log" className="text-xs font-semibold text-primary underline">Activity log</Link>
+        </div>
+        <div className="mt-2 space-y-2 text-sm">
+          <div>
+            <div className="flex justify-between"><span className="text-ink-muted">Today</span><span><strong>{fmtDuration(d.actualSeconds)}</strong>{d.isRestDay ? ' · rest day' : ` of ${fmtDuration(d.targetMinutes * 60)}`}</span></div>
+            {!d.isRestDay && d.targetMinutes > 0 && <ProgressBar value={Math.min(100, (d.actualSeconds / (d.targetMinutes * 60)) * 100)} label="Today's hours vs target" />}
+          </div>
+          <div>
+            <div className="flex justify-between"><span className="text-ink-muted">This week</span><span><strong>{fmtDuration(w.actualSeconds)}</strong> of {fmtDuration(w.targetMinutes * 60)}</span></div>
+            <ProgressBar value={metricValue(w.timeAchievement.shown as Metric)} label="This week's hours vs target" />
+          </div>
+        </div>
+      </Card>
+      <Card>
+        <div className="flex items-baseline justify-between">
+          <CardTitle>Weekly targets</CardTitle>
+          <Link to="/planner/week" className="text-xs font-semibold text-primary underline">This week</Link>
+        </div>
+        <dl className="mt-2 space-y-1 text-sm">
+          <div className="flex justify-between"><dt className="text-ink-muted">Time achievement</dt><dd className="font-semibold">{metricText(w.timeAchievement.shown as Metric)}{w.timeAchievement.overPercent > 0 ? ` (+${w.timeAchievement.overPercent.toFixed(0)}% over)` : ''}</dd></div>
+          <div className="flex justify-between"><dt className="text-ink-muted">Task completion</dt><dd className="font-semibold">{metricText(w.taskCompletion.metric as Metric)}</dd></div>
+          <div className="flex justify-between"><dt className="text-ink-muted">Tasks done</dt><dd>{w.taskCompletion.completed} of {w.taskCompletion.planned}</dd></div>
+        </dl>
+        <p className="mt-2 text-xs text-ink-muted">Time is capped at 100% (extra shown separately). Tasks count in the week they were first planned.</p>
+      </Card>
+    </div>
   );
 }
 
@@ -106,7 +163,7 @@ export function Dashboard() {
             <div className="flex justify-between"><dt className="text-ink-muted">Daily</dt><dd className="font-semibold">{formatMinutes(d.dailyTargetMinutes)}</dd></div>
             <div className="flex justify-between"><dt className="text-ink-muted">Weekly (Mon–Sun)</dt><dd className="font-semibold">{formatMinutes(d.weeklyTargetMinutes)}</dd></div>
           </dl>
-          <p className="mt-3 text-xs text-ink-muted">Actual vs planned hours appear once study tracking arrives (Phase 4).</p>
+          <p className="mt-3 text-xs text-ink-muted">Change them in Settings → Study targets, or per week in Study Planner.</p>
         </Card>
         <Card>
           <SyllabusCoverageCard />
@@ -123,6 +180,8 @@ export function Dashboard() {
           <Link to="/settings/backup" className="mt-3 inline-block text-sm font-semibold text-primary underline">Backup & restore</Link>
         </Card>
       </div>
+
+      <TodayAndWeek />
 
       <h2 className="mb-3 mt-8 font-display text-lg font-semibold">Waiting for data</h2>
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">

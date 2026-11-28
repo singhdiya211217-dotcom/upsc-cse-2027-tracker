@@ -22,7 +22,7 @@ Every phase follows this cycle: **inspect → plan → ask → recommend → sho
 
 ---
 
-## Phase 4 — Timer, activity log, planner, calendar (decisions D-059…D-062; awaiting go-ahead)
+## Phase 4 — Timer, activity log, planner, calendar (✅ delivered 2026-11-28 — awaiting your review; decisions D-059…D-063)
 
 ### Objective
 
@@ -99,7 +99,7 @@ Time is recorded accurately (timer and manual), tasks and plans persist, and his
 
 ---
 
-## Phase 3 — Resources and learning material (✅ delivered 2026-11-28 — awaiting your review)
+## Phase 3 — Resources and learning material (✅ approved 2026-11-28)
 
 ### Objective
 

@@ -2,6 +2,7 @@ import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { cn } from '../lib/cn';
 import { MODULES } from '../modules';
 import { Diya } from './illustrations';
+import { TimerBar } from './TimerBar';
 import { Badge } from './ui';
 
 export function Layout() {
@@ -31,6 +32,7 @@ export function Layout() {
             </NavLink>
           ))}
         </nav>
+        <TimerBar />
       </header>
       <div className="flex min-h-0 flex-1">
         <aside aria-label={`${mod.label} sections`} className="w-56 shrink-0 overflow-y-auto border-r border-line bg-surface px-3 py-5">
@@ -56,7 +58,7 @@ export function Layout() {
           </ul>
         </aside>
         <main className="min-w-0 flex-1 overflow-y-auto px-8 py-7">
-          <div className={cn('mx-auto', /^\/(syllabus\/(import|tree|subject)|optional)/.test(pathname) ? 'max-w-[1800px]' : 'max-w-6xl')}>
+          <div className={cn('mx-auto', /^\/(syllabus\/(import|tree|subject)|optional|calendar)/.test(pathname) ? 'max-w-[1800px]' : 'max-w-6xl')}>
             <Outlet />
           </div>
         </main>

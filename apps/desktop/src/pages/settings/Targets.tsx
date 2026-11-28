@@ -87,6 +87,34 @@ export function TargetsSettings() {
           <div><Button type="submit" disabled={save.isPending}>{save.isPending ? 'Saving…' : 'Save targets'}</Button></div>
         </form>
       </Card>
+      <TimeRules />
     </div>
+  );
+}
+
+
+/** Streak threshold (D-061) and long-session confirmation (D-059). */
+function TimeRules() {
+  const trpc = useTRPC();
+  const qc = useQueryClient();
+  const q = useQuery(trpc.settings.get.queryOptions());
+  const save = useMutation(trpc.settings.setTimeRules.mutationOptions({ onSuccess: () => qc.invalidateQueries() }));
+  const [f, setF] = useState({ streak: '', long: '' });
+  useEffect(() => { if (q.data) setF({ streak: String(q.data.streakMinutes), long: String(q.data.longSessionMinutes / 60) }); }, [q.data]);
+  if (!q.data) return null;
+  return (
+    <Card className="mt-4">
+      <form className="flex max-w-xl flex-col gap-4" onSubmit={(e) => { e.preventDefault(); save.mutate({ streakMinutes: Number(f.streak), longSessionMinutes: Math.round(Number(f.long) * 60) }); }}>
+        <Field label="A study day needs at least (minutes)" htmlFor="streak" hint="Used for streaks and consistency. Rest days never break a streak.">
+          <Input id="streak" type="number" min="1" max="1440" value={f.streak} onChange={(e) => setF({ ...f, streak: e.target.value })} />
+        </Field>
+        <Field label="Ask me to confirm sessions longer than (hours)" htmlFor="long" hint="Also asked when the timer kept running while the app was closed.">
+          <Input id="long" type="number" min="0.5" max="24" step="0.5" value={f.long} onChange={(e) => setF({ ...f, long: e.target.value })} />
+        </Field>
+        {save.isError && <Notice tone="error">{errorMessage(save.error)}</Notice>}
+        {save.isSuccess && <p className="text-sm text-success" role="status">Saved.</p>}
+        <div><Button type="submit" disabled={save.isPending}>Save time rules</Button></div>
+      </form>
+    </Card>
   );
 }

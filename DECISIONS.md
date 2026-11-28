@@ -65,4 +65,5 @@ Approved decisions are not re-asked. To change one, add a new entry that superse
 | D-060 | 2026-11-28 | **Planned time = the week's hour target** (defaults from daily target × study days, editable per week, locked when the week ends) | Used for weekly time achievement. |
 | D-061 | 2026-11-28 | A **study day = at least 60 minutes** of active study (editable in Settings); rest days neither break nor extend a streak | Streaks and consistency. |
 | D-062 | 2026-11-28 | Carry-forward is **manual**: a "Carry to tomorrow" button on each task, plus a next-day review listing yesterday's unfinished tasks (carry or drop) | Nothing moves automatically. |
+| D-063 | 2026-11-28 | Moving a task **before its day passes** (and never carried) is a reschedule: its original week moves with it. Moving it **after** is a carry: the original date stays, so it still counts in the week it was first planned | Weekly task completion can't be improved by moving tasks after the fact. |
 | D-030 | 2026-11-28 | Fonts bundled offline: Mukta and Baloo 2 (Ek Type), Poppins (Indian Type Foundry), Yatra One | Indian type foundries suit the requested direction. |

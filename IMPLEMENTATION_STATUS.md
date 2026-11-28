@@ -8,9 +8,31 @@ _Last updated: 2026-11-28_
 | 1 — Foundation & desktop shell | ✅ Approved 2026-11-28 |
 | 2A — Syllabus ingestion & import review | ✅ Approved 2026-11-28 |
 | 2B — Syllabus editor, mapping, weights, checklists, completion | ✅ Approved 2026-11-28 |
-| 3 — Resources | **Delivered — awaiting your review and approval** |
-| 4 — Timer, activity log, planner, calendar | Next (plan to be presented) |
-| 5–11 | Not started |
+| 3 — Resources | ✅ Approved 2026-11-28 |
+| 4 — Timer, activity log, planner, calendar | **Delivered — awaiting your review and approval** |
+| 5 — Revision & retention | Next (plan to be presented) |
+| 6–11 | Not started |
+
+## Phase 4 checklist
+
+- [x] Core: active seconds (pauses excluded), split by IST day at local midnight, Monday–Sunday weeks, overlap detection, capped time achievement (extra shown separately), task completion by original week, streaks (threshold, rest days skipped, today ignored until it qualifies), long-session check
+- [x] Migration 0005: StudySession + StudySegment (timer / manual, untimed), WeeklyPlan (locked after Sunday), WeeklyTarget (subject / paper), DailyPlan (target, rest day), StudyTask (original date kept, carry count); Profile.streakMinutes / longSessionMinutes
+- [x] Timer in the top bar and Study Tracker → Timer: start, pause, resume, stop, links (activity, subject, paper, topic, resource, chapter, task); survives restarts; sessions over 3 h or left running while the app was closed must be kept, trimmed or discarded (D-059)
+- [x] Activity log: day timeline, totals by subject / activity / paper, manual and back-dated entries (start–end or duration only), overlaps flagged, edit (audited, never copied) and delete
+- [x] Hours: this / last week, this / last month, custom; actual vs planned per day, average, streak, consistency, splits, drill-down to sessions
+- [x] Study Planner → Today: fixed blocks then flexible tasks, estimate vs actual, start timer from a task, done / carry to next day / drop / edit / delete, day target and rest day, next-day review of yesterday's unfinished tasks (D-062)
+- [x] Study Planner → This week: hour and task targets (D-060), time achievement and task completion, per-day bars and rest days, subject and paper targets; past weeks locked
+- [x] Calendar: month and week views with tasks, hours, rest days, weekly totals and exam dates; drag a task to another day (reschedule before its day passes, carry after — D-063)
+- [x] Dashboard: Today's tasks (with overdue count), study hours vs target, weekly targets; Settings → Study targets: streak threshold and long-session limit
+- [x] Tests: 137 passing (11 new core, 16 new integration using an injected clock)
+- [x] Checked in the sandbox: add task → start timer from it → stop (12 s logged against the task) → manual 09:00–10:45 Polity entry → timeline and splits → Hours (3.1% of 56 h) → This week (Sat 22%), Polity target 1h 45m / 10h → calendar drag moved the task to Sunday → dashboard cards match
+
+### Phase 4 known limitations
+
+- The long-session dialog and the next-day review are covered by integration tests with a simulated clock; in real use they only appear after 3 h of timing or on the following day.
+- The timer lives in the app's top bar; there is no Windows tray or taskbar indicator.
+- Weeks before the first planned week show hours but no target (no plan existed then).
+- Time per resource is stored through session links; a per-resource time report arrives with Analytics (Phase 9).
 
 ## Phase 3 checklist
 
