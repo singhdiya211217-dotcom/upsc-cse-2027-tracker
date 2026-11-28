@@ -66,4 +66,12 @@ Approved decisions are not re-asked. To change one, add a new entry that superse
 | D-061 | 2026-11-28 | A **study day = at least 60 minutes** of active study (editable in Settings); rest days neither break nor extend a streak | Streaks and consistency. |
 | D-062 | 2026-11-28 | Carry-forward is **manual**: a "Carry to tomorrow" button on each task, plus a next-day review listing yesterday's unfinished tasks (carry or drop) | Nothing moves automatically. |
 | D-063 | 2026-11-28 | Moving a task **before its day passes** (and never carried) is a reschedule: its original week moves with it. Moving it **after** is a carry: the original date stays, so it still counts in the week it was first planned | Weekly task completion can't be improved by moving tasks after the fact. |
+| D-064 | 2026-11-28 | Default revision intervals **1 → 3 → 7 → 15 → 30 → 60 days**; editable named sets, per subject or track; after the last step the last gap repeats |  |
+| D-065 | 2026-11-28 | A revision track is **suggested** (you confirm) when a topic's "Read standard book" and "Understand concept" are both ticked; first study date = the later tick. Manual start always available | Nothing starts automatically. |
+| D-066 | 2026-11-28 | Active-recall and manual revisions are rated **1–5** (stored as 0/25/50/75/100%); MCQ and flashcards use correct ÷ attempted | Skipped MCQs excluded. |
+| D-067 | 2026-11-28 | A poor revision (below the threshold) proposes **repeating the same interval step**; good moves to the next step. Each proposal shows its reason and you accept or change it | Failed attempts stay in history. |
+| D-068 | 2026-11-28 | A late revision schedules the next one **from the actual completion date** | Keeps real spacing. |
+| D-069 | 2026-11-28 | A revision **3 days** overdue (editable) is marked **missed**; the record stays and a new date is proposed | A scheduled date arriving never completes a revision. |
+| D-070 | 2026-11-28 | **Poor = below 60%**; a topic is **repeatedly weak** after **2 poor results in a row**; both editable |  |
+| D-071 | 2026-11-28 | Tracks can sit on **any syllabus node**; a parent track covers its sub-topics without creating separate due items | Avoids thousands of due items. |
 | D-030 | 2026-11-28 | Fonts bundled offline: Mukta and Baloo 2 (Ek Type), Poppins (Indian Type Foundry), Yatra One | Indian type foundries suit the requested direction. |

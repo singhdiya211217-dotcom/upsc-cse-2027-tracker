@@ -22,7 +22,75 @@ Every phase follows this cycle: **inspect → plan → ask → recommend → sho
 
 ---
 
-## Phase 4 — Timer, activity log, planner, calendar (✅ delivered 2026-11-28 — awaiting your review; decisions D-059…D-063)
+## Phase 5 — Revision and retention (decisions D-064…D-071; awaiting go-ahead)
+
+### Objective
+
+Make sure what you have studied stays with you. Each topic gets a schedule of revisions that you set up. A revision only counts as done when you actually study it and log the time. Retention checks are recorded and kept. Missed or weak revisions are never erased: the app proposes a new date, and you decide.
+
+### Scope
+
+1. **Revision tracks** (one per topic or syllabus node you choose to revise)
+   - First study date, then Revision 1, 2, 3, 4 and onwards. Each revision has its scheduled date, actual date, duration, performance, retention score and notes.
+   - When a topic's mandatory items "Read standard book" and "Understand concept" are both ticked, the app **suggests** starting its track. First study date = the later tick (D-065). You can always start, pause or stop a track by hand, on a leaf topic or a whole unit (D-071).
+2. **Intervals**
+   - Named interval sets that you can edit. The default is **1 → 3 → 7 → 15 → 30 → 60 days** (D-064). One set is the default; any subject or track can use a different set.
+   - After the last step, the last gap repeats until you stop the track.
+   - You can schedule any single revision by hand to a date of your choice.
+3. **Doing a revision**
+   - From the due list: start the timer (activity "Revision", linked to the topic) or log a duration by hand. The time lands in your study hours once, exactly as in Phase 4.
+   - Then rate it. Without logged time, a revision cannot be marked done. A scheduled date arriving never completes anything.
+4. **Overdue and missed**
+   - A revision past its date shows as overdue, with how many days.
+   - After **3 overdue days** (editable, D-069) it is marked **missed**. The missed record stays in the history. A new revision is proposed for you to accept or change.
+5. **Retention checks** (Revision → Retention)
+   - Four methods: active recall (rate how much you remembered), MCQ (correct out of total, skipped excluded), flashcards (cards recalled out of reviewed) and manual assessment.
+   - Each check is stored with its date, method, score and notes. It can be attached to a revision or stand alone.
+   - MCQ checks link to the Prelims practice records once Phase 6 adds them.
+6. **Adaptive rescheduling** (rules you can edit, never hidden)
+   - Good performance moves to the next interval. Poor performance (below 60%) proposes **repeating the same step** (D-067).
+   - Inputs: the last performance, latest retention, revision count, the topic's difficulty, and how overdue it was.
+   - Each proposal shows **why**, for example: "Score 40% below 60% → repeat the 7-day step". You accept or pick another date. The original schedule and every attempt stay in the history.
+7. **Revision dashboard** (Revision → Due & overdue)
+   - Sections: due today, overdue, upcoming (7 / 30 days), and recently completed.
+   - Performance and retention trends.
+   - Subject status: topics with a track, on schedule, overdue, and average retention.
+   - **Repeatedly weak topics**: two poor results in a row (below 60%; both numbers editable, D-070).
+   - Each topic's full history, also visible in its topic panel in Syllabus.
+8. **Connections**
+   - Today (Study Planner) shows the revisions due today, with one click to start each.
+   - The Calendar shows revisions due on each day.
+   - The Dashboard's "Due revisions" card becomes live.
+   - Completing Revision 1 **suggests** ticking the optional checklist item "Complete first revision". Nothing is ticked automatically (same rule as D-053).
+
+### Data model (migration 0006)
+
+- **IntervalSet**: name, steps (days), default flag. **Profile** gains the default set, the grace period, the poor-score threshold and the weak-streak count.
+- **RevisionTrack**: syllabus node (leaf or parent; a parent track covers its sub-topics), interval set, first study date, state (active / paused / stopped), difficulty (easy / medium / hard, optional).
+- **Revision**: track, sequence number, scheduled date, original scheduled date, status (scheduled / done / missed / skipped), completed at, linked study session (gives the duration), performance, notes, reason when rescheduled.
+- **RetentionCheck**: node, revision (optional), method, correct / total or a 0–100 score, date, notes.
+- Every change is recorded in the audit log. Nothing is overwritten.
+
+### Calculation rules (`packages/core`, tested)
+
+- Next date = completion date + the next step's gap, adjusted by the rescheduling rule. A late revision counts its next gap **from the actual date** (D-068).
+- Performance score (0–100): MCQ and flashcards use correct ÷ attempted × 100. Recall and manual assessment use a **1–5 rating** stored as 0 / 25 / 50 / 75 / 100% (D-066).
+- Topic retention = latest check; the trend uses the last 5 checks. "Insufficient data" is shown when there are none.
+- Overdue days = today − scheduled date (IST); missed once overdue days > grace period.
+- Weak = the last N completed revisions or checks scored below the threshold.
+
+### Tests
+
+- Core: interval stepping, the repeat-last-gap rule, each poor-performance rule, the late-completion basis, the missed transition, retention trend and the weak rule.
+- Integration: the full lifecycle (schedule → overdue → missed → rescheduled → done). A revision cannot be done without logged time. Revision time is counted once in hours. History survives every change. A paused track creates no due items. Tests use the injected clock.
+
+### Exit criterion
+
+The revision lifecycle works end to end, and missed or poorly performed revisions keep their full history.
+
+---
+
+## Phase 4 — Timer, activity log, planner, calendar (✅ approved 2026-11-28; decisions D-059…D-063)
 
 ### Objective
 

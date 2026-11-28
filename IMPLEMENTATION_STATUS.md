@@ -9,8 +9,8 @@ _Last updated: 2026-11-28_
 | 2A — Syllabus ingestion & import review | ✅ Approved 2026-11-28 |
 | 2B — Syllabus editor, mapping, weights, checklists, completion | ✅ Approved 2026-11-28 |
 | 3 — Resources | ✅ Approved 2026-11-28 |
-| 4 — Timer, activity log, planner, calendar | **Delivered — awaiting your review and approval** |
-| 5 — Revision & retention | Next (plan to be presented) |
+| 4 — Timer, activity log, planner, calendar | ✅ Approved 2026-11-28 |
+| 5 — Revision & retention | Planned (D-064…D-071) — awaiting go-ahead |
 | 6–11 | Not started |
 
 ## Phase 4 checklist
