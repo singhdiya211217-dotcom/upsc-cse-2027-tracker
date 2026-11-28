@@ -29,7 +29,8 @@ _Last updated: 2026-11-28_
 - [x] Time counted once as Interview prep (D-099); Dashboard "Interview prep" card; Calendar 🎤 mocks; Today shows a mock due
 - [x] Tests: 226 passing (7 new core, 10 new integration)
 - [x] Checked in the sandbox: DAF entries added in three sections, a private entry blurred then revealed, marking one ready → prepared 33.3% (1 of 3)
-- [ ] Not seen live: questions, practice, notes, mocks and the overview pages. You started using the browser pane mid-demo, so I stopped driving it. These flows are covered by the integration tests (practice history, staleness, mock ratings / questions / actions, time once, overview figures).
+- [x] Walkthrough finished in the sandbox: a DAF-linked question with prepared points, practised 4/5 and marked ready; an opinion question shown stale → issue note with structured fields → mock (coaching panel, 35 min, 5 dimensions, 165/275 = 60%, one bank question + one new question added to the bank as "from a mock", feedback, an action sent to Today) → mocks list (overall 3/5, average 3.3) → overview (DAF 33.3%, questions 1 of 3 · 2 stale, communication 3.0, "work on: Clarity, Knowledge") → Activity log 35 min Interview prep → Dashboard card, Today task, Calendar 🎤
+- [x] Fixed during the walkthrough: plural in the overview notes line
 
 ### Phase 8 known limitations
 

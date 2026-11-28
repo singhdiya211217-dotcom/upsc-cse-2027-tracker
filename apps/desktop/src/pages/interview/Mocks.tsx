@@ -52,7 +52,7 @@ export function InterviewOverview() {
         </Card>
         <Card>
           <CardTitle>Notes</CardTitle>
-          <p className="mt-2 text-sm">{o.notes.ISSUE} issues · {o.notes.STATE} home state · {o.notes.DISTRICT} district · {o.notes.TOPIC} topic</p>
+          <p className="mt-2 text-sm">{o.notes.ISSUE} issue{o.notes.ISSUE === 1 ? '' : 's'} · {o.notes.STATE} home state · {o.notes.DISTRICT} district · {o.notes.TOPIC} topic note{o.notes.TOPIC === 1 ? '' : 's'}</p>
           <Link to="/interview/notes" className="mt-1 inline-block text-xs font-semibold text-primary underline">Open notes</Link>
         </Card>
         <Card>
