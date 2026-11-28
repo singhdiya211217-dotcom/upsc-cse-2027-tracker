@@ -26,6 +26,10 @@ model Profile {
   activeThemeId               String?
   /// Default institute for coaching-type resources (D-052)
   coachingInstitute           String?
+  /// A study day needs at least this many active minutes (D-061)
+  streakMinutes               Int      @default(60)
+  /// Sessions longer than this must be confirmed before saving (D-059)
+  longSessionMinutes          Int      @default(180)
   createdAt                   DateTime @default(now()) @db.Timestamptz(3)
   updatedAt                   DateTime @updatedAt @db.Timestamptz(3)
 }
@@ -83,6 +87,8 @@ model Paper {
   isSystem    Boolean          @default(false)
   stageLinks  TopicStageLink[]
   subjectLinks SubjectPaperLink[]
+  sessions     StudySession[]
+  weeklyTargets WeeklyTarget[]
   createdAt   DateTime         @default(now()) @db.Timestamptz(3)
   updatedAt   DateTime         @updatedAt @db.Timestamptz(3)
 
@@ -105,6 +111,9 @@ model Subject {
   weight      Decimal?       @db.Decimal(12, 4)
   paperLinks  SubjectPaperLink[]
   resources   ResourceSubject[]
+  sessions    StudySession[]
+  tasks       StudyTask[]
+  weeklyTargets WeeklyTarget[]
   createdAt   DateTime       @default(now()) @db.Timestamptz(3)
   updatedAt   DateTime       @updatedAt @db.Timestamptz(3)
 }
@@ -165,6 +174,8 @@ model SyllabusNode {
   /// Import item this node was created from, if any
   importItem     ImportItem?
   resourceLinks  ResourceTopicLink[]
+  sessions       StudySession[]
+  tasks          StudyTask[]
   reviewStatus   ReviewStatus         @default(APPROVED)
   deletedAt      DateTime?            @db.Timestamptz(3)
   stageLinks     TopicStageLink[]
@@ -445,6 +456,8 @@ model Resource {
   units         ResourceUnit[]
   pageRanges    ResourcePageRange[]
   topicLinks    ResourceTopicLink[]
+  sessions      StudySession[]
+  tasks         StudyTask[]
   createdAt     DateTime            @default(now()) @db.Timestamptz(3)
   updatedAt     DateTime            @updatedAt @db.Timestamptz(3)
 
@@ -479,6 +492,8 @@ model ResourceUnit {
   notes       String?
   pageRanges  ResourcePageRange[]
   topicLinks  ResourceTopicLink[]
+  sessions    StudySession[]
+  tasks       StudyTask[]
   createdAt   DateTime            @default(now()) @db.Timestamptz(3)
   updatedAt   DateTime            @updatedAt @db.Timestamptz(3)
 
@@ -514,6 +529,156 @@ model ResourceTopicLink {
 
   @@unique([resourceId, unitId, nodeId])
   @@index([nodeId])
+}
+
+// ───────────────────────── Study time & planning (Phase 4) ─────────────────────────
+
+enum ActivityType {
+  READING
+  NOTE_MAKING
+  VIDEO_LECTURE
+  MCQ_PRACTICE
+  ANSWER_WRITING
+  REVISION
+  MOCK_TEST
+  CURRENT_AFFAIRS
+  FLASHCARDS
+  OTHER
+}
+
+enum SessionSource {
+  TIMER
+  MANUAL
+}
+
+enum SessionState {
+  RUNNING
+  PAUSED
+  STOPPED
+}
+
+/// One study session. Editing changes this record (audited) — never a copy.
+model StudySession {
+  id              String         @id @default(uuid()) @db.Uuid
+  source          SessionSource
+  state           SessionState   @default(STOPPED)
+  activityType    ActivityType   @default(READING)
+  startedAt       DateTime       @db.Timestamptz(3)
+  endedAt         DateTime?      @db.Timestamptz(3)
+  /// Stored when stopped; while running it is computed from segments
+  activeSeconds   Int            @default(0)
+  /// Manual entry with a duration but no clock times (shown separately in the timeline)
+  untimed         Boolean        @default(false)
+  /// The app was closed or restarted while this timer was running (D-059)
+  crossedAppClose Boolean        @default(false)
+  subjectId       String?        @db.Uuid
+  subject         Subject?       @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  paperId         String?        @db.Uuid
+  paper           Paper?         @relation(fields: [paperId], references: [id], onDelete: SetNull)
+  nodeId          String?        @db.Uuid
+  node            SyllabusNode?  @relation(fields: [nodeId], references: [id], onDelete: SetNull)
+  resourceId      String?        @db.Uuid
+  resource        Resource?      @relation(fields: [resourceId], references: [id], onDelete: SetNull)
+  unitId          String?        @db.Uuid
+  unit            ResourceUnit?  @relation(fields: [unitId], references: [id], onDelete: SetNull)
+  taskId          String?        @db.Uuid
+  task            StudyTask?     @relation(fields: [taskId], references: [id], onDelete: SetNull)
+  description     String?
+  notes           String?
+  segments        StudySegment[]
+  createdAt       DateTime       @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime       @updatedAt @db.Timestamptz(3)
+
+  @@index([startedAt])
+  @@index([state])
+  @@index([taskId])
+}
+
+/// One stretch of active time. Pauses are the gaps between segments.
+model StudySegment {
+  id        String       @id @default(uuid()) @db.Uuid
+  sessionId String       @db.Uuid
+  session   StudySession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  startedAt DateTime     @db.Timestamptz(3)
+  endedAt   DateTime?    @db.Timestamptz(3)
+
+  @@index([sessionId])
+}
+
+/// Monday–Sunday plan. Locked after the week ends so history never changes (D-060).
+model WeeklyPlan {
+  id            String         @id @default(uuid()) @db.Uuid
+  weekStart     DateTime       @unique @db.Date
+  targetMinutes Int
+  taskTarget    Int?
+  notes         String?
+  targets       WeeklyTarget[]
+  createdAt     DateTime       @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime       @updatedAt @db.Timestamptz(3)
+}
+
+model WeeklyTarget {
+  id         String     @id @default(uuid()) @db.Uuid
+  planId     String     @db.Uuid
+  plan       WeeklyPlan @relation(fields: [planId], references: [id], onDelete: Cascade)
+  subjectId  String?    @db.Uuid
+  subject    Subject?   @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  paperId    String?    @db.Uuid
+  paper      Paper?     @relation(fields: [paperId], references: [id], onDelete: Cascade)
+  minutes    Int
+  priority   Int        @default(0)
+
+  @@index([planId])
+}
+
+model DailyPlan {
+  id            String   @id @default(uuid()) @db.Uuid
+  date          DateTime @unique @db.Date
+  targetMinutes Int?
+  isRestDay     Boolean  @default(false)
+  notes         String?
+  createdAt     DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime @updatedAt @db.Timestamptz(3)
+}
+
+enum TaskStatus {
+  PLANNED
+  DONE
+  SKIPPED
+}
+
+/// A planned task. originalDate never changes once its week has started, so
+/// weekly history stays correct after carry-forward (D-062).
+model StudyTask {
+  id           String         @id @default(uuid()) @db.Uuid
+  title        String
+  plannedDate  DateTime       @db.Date
+  originalDate DateTime       @db.Date
+  /// "HH:MM" local time slot (optional)
+  timeSlot     String?
+  estimateMin  Int?
+  fixed        Boolean        @default(false)
+  priority     Priority?
+  status       TaskStatus     @default(PLANNED)
+  completedAt  DateTime?      @db.Timestamptz(3)
+  carryCount   Int            @default(0)
+  activityType ActivityType?
+  subjectId    String?        @db.Uuid
+  subject      Subject?       @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  nodeId       String?        @db.Uuid
+  node         SyllabusNode?  @relation(fields: [nodeId], references: [id], onDelete: SetNull)
+  resourceId   String?        @db.Uuid
+  resource     Resource?      @relation(fields: [resourceId], references: [id], onDelete: SetNull)
+  unitId       String?        @db.Uuid
+  unit         ResourceUnit?  @relation(fields: [unitId], references: [id], onDelete: SetNull)
+  notes        String?
+  sortOrder    Int            @default(0)
+  sessions     StudySession[]
+  createdAt    DateTime       @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime       @updatedAt @db.Timestamptz(3)
+
+  @@index([plannedDate])
+  @@index([originalDate])
 }
 
 // ───────────────────────── Audit ─────────────────────────

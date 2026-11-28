@@ -11,6 +11,8 @@ import { ensureOptionalPaperLinks, seedStructure } from './seed.js';
 import * as imp from './syllabusImport.js';
 import * as ed from './syllabusEditor.js';
 import * as res from './resources.js';
+import * as st from './studyTime.js';
+import * as pl from './planner.js';
 import { loadSnapshot, pathOf } from './syllabusData.js';
 
 export interface TrpcContext {
@@ -84,6 +86,8 @@ const settingsRouter = t.router({
       defaultBackupDirectory: ctx.app.paths.defaultBackupDir,
       activeThemeId: p.activeThemeId,
       coachingInstitute: p.coachingInstitute,
+      streakMinutes: p.streakMinutes,
+      longSessionMinutes: p.longSessionMinutes,
       cycle: cycle && {
         id: cycle.id,
         name: cycle.name,
@@ -163,6 +167,17 @@ const settingsRouter = t.router({
   }),
 
   /** Default institute for coaching-type resources (D-052). */
+  setTimeRules: procedure
+    .input(z.object({ streakMinutes: z.number().int().min(1).max(24 * 60), longSessionMinutes: z.number().int().min(30).max(24 * 60) }))
+    .mutation(async ({ ctx, input }) => {
+      const p = await getProfile(ctx);
+      await ctx.app.prisma.$transaction(async (tx) => {
+        await tx.profile.update({ where: { id: p.id }, data: input });
+        await audit(tx, 'Profile', p.id, 'time-rules', { streakMinutes: p.streakMinutes, longSessionMinutes: p.longSessionMinutes }, input);
+      });
+      return { ok: true };
+    }),
+
   setCoachingInstitute: procedure.input(z.object({ name: z.string().trim().max(200).nullable() })).mutation(async ({ ctx, input }) => {
     const p = await getProfile(ctx);
     const name = input.name ? input.name : null;
@@ -685,6 +700,104 @@ const resourcesRouter = t.router({
   unlink: procedure.input(z.object({ linkId: id })).mutation(({ ctx, input }) => resourceCall(() => res.unlink(ctx.app.prisma, input.linkId))),
 });
 
+// ───────────────────────── Study time & planner (Phase 4) ─────────────────────────
+
+const day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+const hhmm = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Times look like 09:30');
+const activity = z.enum(st.ACTIVITY_TYPES);
+const sessionLinks = z.object({
+  activityType: activity.optional(),
+  subjectId: id.nullable().optional(),
+  paperId: id.nullable().optional(),
+  nodeId: id.nullable().optional(),
+  resourceId: id.nullable().optional(),
+  unitId: id.nullable().optional(),
+  taskId: id.nullable().optional(),
+  description: z.string().max(500).nullable().optional(),
+  notes: z.string().max(5000).nullable().optional(),
+});
+
+async function timeCall<T>(fn: () => Promise<T>): Promise<T> {
+  try {
+    return await fn();
+  } catch (err) {
+    if (err instanceof st.TimeError || err instanceof pl.PlanError) throw new TRPCError({ code: 'BAD_REQUEST', message: err.message });
+    throw err;
+  }
+}
+
+const timeRouter = t.router({
+  current: procedure.query(({ ctx }) => st.current(ctx.app.prisma)),
+  start: procedure.input(sessionLinks).mutation(({ ctx, input }) => timeCall(() => st.start(ctx.app.prisma, input))),
+  pause: procedure.mutation(({ ctx }) => timeCall(() => st.pause(ctx.app.prisma))),
+  resume: procedure.mutation(({ ctx }) => timeCall(() => st.resume(ctx.app.prisma))),
+  updateCurrent: procedure.input(sessionLinks).mutation(({ ctx, input }) => timeCall(() => st.updateCurrent(ctx.app.prisma, input))),
+  stop: procedure
+    .input(z.object({ confirm: z.boolean().optional(), trimToMinutes: z.number().int().min(1).max(24 * 60).optional(), discard: z.boolean().optional() }))
+    .mutation(({ ctx, input }) => timeCall(() => st.stop(ctx.app.prisma, input))),
+  addManual: procedure
+    .input(sessionLinks.extend({ date: day, startTime: hhmm.nullable().optional(), endTime: hhmm.nullable().optional(), durationMin: z.number().int().min(1).max(16 * 60).nullable().optional() }))
+    .mutation(({ ctx, input }) => timeCall(() => st.addManual(ctx.app.prisma, input))),
+  edit: procedure
+    .input(sessionLinks.extend({ id, date: day.optional(), startTime: hhmm.nullable().optional(), endTime: hhmm.nullable().optional(), durationMin: z.number().int().min(1).max(16 * 60).nullable().optional(), activeMinutes: z.number().int().min(1).max(16 * 60).optional() }))
+    .mutation(({ ctx, input }) => {
+      const { id: sid, ...rest } = input;
+      return timeCall(() => st.editSession(ctx.app.prisma, sid, rest));
+    }),
+  delete: procedure.input(z.object({ id })).mutation(({ ctx, input }) => timeCall(() => st.deleteSession(ctx.app.prisma, input.id))),
+  timeline: procedure.input(z.object({ date: day })).query(({ ctx, input }) => timeCall(() => st.timeline(ctx.app.prisma, input.date))),
+  hours: procedure.input(z.object({ from: day, to: day })).query(({ ctx, input }) => timeCall(() => st.hours(ctx.app.prisma, input.from, input.to))),
+  sessions: procedure.input(z.object({ from: day, to: day })).query(({ ctx, input }) => timeCall(() => st.sessionsInRange(ctx.app.prisma, input.from, input.to))),
+});
+
+const taskFields = z.object({
+  title: z.string().min(1).max(300),
+  timeSlot: hhmm.nullable().optional(),
+  estimateMin: z.number().int().min(1).max(16 * 60).nullable().optional(),
+  fixed: z.boolean().optional(),
+  priority: z.enum(['LOW', 'MEDIUM', 'HIGH', 'CRITICAL']).nullable().optional(),
+  activityType: activity.nullable().optional(),
+  subjectId: id.nullable().optional(),
+  nodeId: id.nullable().optional(),
+  resourceId: id.nullable().optional(),
+  unitId: id.nullable().optional(),
+  notes: z.string().max(5000).nullable().optional(),
+});
+
+const plannerRouter = t.router({
+  day: procedure.input(z.object({ date: day })).query(({ ctx, input }) => timeCall(() => pl.day(ctx.app.prisma, input.date))),
+  setDay: procedure
+    .input(z.object({ date: day, targetMinutes: z.number().int().min(0).max(24 * 60).nullable().optional(), isRestDay: z.boolean().optional(), notes: z.string().max(5000).nullable().optional() }))
+    .mutation(({ ctx, input }) => {
+      const { date, ...rest } = input;
+      return timeCall(() => pl.setDay(ctx.app.prisma, date, rest));
+    }),
+  week: procedure.input(z.object({ weekStart: day })).query(({ ctx, input }) => timeCall(() => pl.week(ctx.app.prisma, input.weekStart))),
+  setWeek: procedure
+    .input(z.object({ weekStart: day, targetMinutes: z.number().int().min(0).max(7 * 24 * 60).optional(), taskTarget: z.number().int().min(0).max(1000).nullable().optional(), notes: z.string().max(5000).nullable().optional() }))
+    .mutation(({ ctx, input }) => {
+      const { weekStart, ...rest } = input;
+      return timeCall(() => pl.setWeek(ctx.app.prisma, weekStart, rest));
+    }),
+  setWeekTarget: procedure
+    .input(z.object({ weekStart: day, subjectId: id.nullable().optional(), paperId: id.nullable().optional(), minutes: z.number().int().min(0).max(7 * 24 * 60).nullable(), priority: z.number().int().min(0).max(10).optional() }))
+    .mutation(({ ctx, input }) => {
+      const { weekStart, ...rest } = input;
+      return timeCall(() => pl.setWeekTarget(ctx.app.prisma, weekStart, rest));
+    }),
+  createTask: procedure.input(taskFields.extend({ date: day })).mutation(({ ctx, input }) => timeCall(() => pl.createTask(ctx.app.prisma, input))),
+  updateTask: procedure.input(taskFields.partial().extend({ id })).mutation(({ ctx, input }) => {
+    const { id: tid, ...rest } = input;
+    return timeCall(() => pl.updateTask(ctx.app.prisma, tid, rest));
+  }),
+  setTaskStatus: procedure.input(z.object({ id, status: z.enum(['PLANNED', 'DONE', 'SKIPPED']) })).mutation(({ ctx, input }) => timeCall(() => pl.setTaskStatus(ctx.app.prisma, input.id, input.status))),
+  deleteTask: procedure.input(z.object({ id })).mutation(({ ctx, input }) => timeCall(() => pl.deleteTask(ctx.app.prisma, input.id))),
+  moveTask: procedure.input(z.object({ id, toDate: day, carry: z.boolean().optional() })).mutation(({ ctx, input }) => timeCall(() => pl.moveTask(ctx.app.prisma, input.id, input.toDate, { carry: input.carry }))),
+  review: procedure.query(({ ctx }) => pl.review(ctx.app.prisma)),
+  calendar: procedure.input(z.object({ from: day, to: day })).query(({ ctx, input }) => timeCall(() => pl.calendar(ctx.app.prisma, input.from, input.to))),
+  glance: procedure.query(({ ctx }) => pl.glance(ctx.app.prisma)),
+});
+
 const auditRouter = t.router({
   recent: procedure.input(z.object({ limit: z.number().int().min(1).max(200).default(50) })).query(({ ctx, input }) =>
     ctx.app.prisma.auditLog.findMany({ orderBy: { at: 'desc' }, take: input.limit }),
@@ -710,6 +823,8 @@ export const appRouter = t.router({
   syllabus: syllabusRouter,
   editor: editorRouter,
   resources: resourcesRouter,
+  time: timeRouter,
+  planner: plannerRouter,
 });
 
 export type AppRouter = typeof appRouter;

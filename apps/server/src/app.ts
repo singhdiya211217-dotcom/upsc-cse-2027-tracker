@@ -6,6 +6,7 @@ import { log } from './log.js';
 import { applyMigrations, pendingMigrations, readMigrations, type Migration } from './migrate.js';
 import { startDatabase, type DbHandle } from './postgres.js';
 import { seedStructure } from './seed.js';
+import { markCrossedAppClose } from './studyTime.js';
 
 export const APP_VERSION = '0.1.0';
 
@@ -57,6 +58,8 @@ export async function bootApp(paths: AppPaths): Promise<AppContext> {
 
     const prisma = createPrisma(db.connectionString);
     await seedStructure(prisma);
+    // A timer still open from the last run crossed an app close (D-059).
+    await markCrossedAppClose(prisma);
     return { paths, db, prisma, migrations, maintenance: false, startedAt: new Date() };
   } catch (err) {
     await db.stop();
