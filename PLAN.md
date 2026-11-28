@@ -22,7 +22,66 @@ Every phase follows this cycle: **inspect → plan → ask → recommend → sho
 
 ---
 
-## Phase 6 — Prelims practice and tests (✅ delivered 2026-11-28 — awaiting your review; decisions D-074…D-082)
+## Phase 7 — Mains answer writing and History Optional (decisions D-083…D-091; awaiting go-ahead)
+
+### Objective
+
+Record every Mains answer, essay and test paper you write: GS I–IV, Essay, and History Optional Papers I and II. Evaluate each against the nine dimensions, track your improvement actions, and see marks, time and dimension trends by paper and topic. Give History Optional its own area per unit. Evaluation is your own, or marks you received and typed in; the app never invents feedback.
+
+### Scope
+
+1. **Answers** (Mains Answer Writing → Answers)
+   - Each answer has its date, paper, subject, topic, the question, directive word and word limit (presets, D-090), max marks, marks obtained, time taken, source (coaching, PYQ year, self-practice), the answer as text and/or a linked scan / photo / PDF (D-085), feedback notes and improvement actions as to-dos that can be sent to Today (D-086).
+   - Answers are normalised to % of max marks before any comparison.
+2. **Self-evaluation** on the nine dimensions: content quality, structure and presentation, introduction and conclusion, examples and case studies, factual accuracy, relevance to the question, time management, diagrams and flowcharts, multi-dimensional analysis.
+   - Each gets a 1–5 rating (D-083) and an optional comment. "Not applicable" is allowed, e.g. diagrams in an essay.
+   - Marks can come from you or be typed in from an evaluator, and are always labelled with who gave them: self, coaching, mentor or peer (D-084).
+3. **Essays:** essay papers with two essays, word count and the same dimensions. Each essay is linked to its paper and section.
+4. **Test papers** (Mains Answer Writing → Test papers)
+   - Sectional and full-length papers for any Mains paper: name, date, paper, questions attempted of total, time allowed and taken, and marks.
+   - Marks are the sum of the answers when entered one by one, or a total only (D-089).
+   - Upcoming papers can be scheduled; they show on the Calendar, Today and the Dashboard.
+5. **History Optional area** (History Optional → Paper I / Paper II)
+   - The existing syllabus pages gain a full per-unit dashboard (D-088): topic progress, linked resources, revision status, answers written (count and average %), and test performance.
+   - Overlapping GS topics stay linked without double counting (D-047).
+6. **Analytics** (Mains Answer Writing → Analytics)
+   - Average marks and normalised %, paper-wise performance, topic-wise answer coverage (topics with at least one answer ÷ topics mapped to that paper), and average time per mark.
+   - Dimension trends by week, your strongest and weakest dimensions, and improvement over time.
+   - Every number opens the answers behind it.
+7. **Connections**
+   - Time taken goes into study hours as an Answer writing session automatically. Answers inside a paper count once, through the paper (D-087).
+   - Recording an answer on a topic offers to tick its mandatory checklist item "Write a Mains answer" (D-044) with one click (D-091).
+   - Improvement actions can be sent to Today as tasks.
+   - The subject page card shows Mains performance; the Dashboard gets a Mains card.
+
+### Data model (migration 0008)
+
+- **MainsPaper** (a test sitting): kind (sectional / full / essay), name, date, paper, status (scheduled / done), questions total / attempted, minutes allowed / taken, total marks (if entered as a total), max marks, evaluator, linked study session, notes.
+- **MainsAnswer**: optional paper sitting, date, exam paper, subject, topic, question text, directive, word limit, words written, max marks, marks, evaluator, minutes, source / PYQ year, answer text, attachment path, feedback notes, essay section (essays only).
+- **AnswerEvaluation**: answer, dimension, rating (or not applicable), comment.
+- **ImprovementAction**: answer, text, done at, linked task.
+- Every edit is audited. Attachments are linked on disk, not copied (like D-051).
+
+### Calculation rules (`packages/core`, tested)
+
+- Normalised % = marks ÷ max × 100. Averages use normalised %, never raw marks.
+- Paper total = Σ answer marks ÷ Σ answer max (sum method), or the total you entered. % of the paper's maximum is shown separately when only some questions were attempted.
+- Dimension average = mean of the ratings given, excluding "not applicable". No ratings → "Insufficient data".
+- Topic coverage = topics with ≥1 answer ÷ topics mapped to the paper (shared topics counted once).
+- Time per mark = minutes ÷ max marks, averaged per paper.
+
+### Tests
+
+- Core: normalisation across 10 / 15 / 20 / 125 / 250-mark answers, averaging excluding "not applicable", paper totals by sum versus total entry, coverage counting shared topics once.
+- Integration: an answer with evaluation and actions; a paper made of answers; editing marks re-normalises; time counted once in hours; the checklist suggestion; Optional per-unit figures; drill-down returning exactly the answers behind a number.
+
+### Exit criterion
+
+Answers and evaluations can be recorded and analysed by paper and topic.
+
+---
+
+## Phase 6 — Prelims practice and tests (✅ approved 2026-11-28; decisions D-074…D-082)
 
 ### Objective
 

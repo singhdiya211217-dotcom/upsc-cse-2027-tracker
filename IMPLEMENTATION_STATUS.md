@@ -11,8 +11,8 @@ _Last updated: 2026-11-28_
 | 3 — Resources | ✅ Approved 2026-11-28 |
 | 4 — Timer, activity log, planner, calendar | ✅ Approved 2026-11-28 |
 | 5 — Revision & retention | ✅ Approved 2026-11-28 |
-| 6 — Prelims practice & tests | **Delivered — awaiting your review and approval** |
-| 7 — Mains & History Optional | Next (plan to be presented) |
+| 6 — Prelims practice & tests | ✅ Approved 2026-11-28 |
+| 7 — Mains & History Optional | Planned (D-083…D-091) — awaiting go-ahead |
 | 8–11 | Not started |
 
 ## Phase 6 checklist

@@ -85,4 +85,13 @@ Approved decisions are not re-asked. To change one, add a new entry that superse
 | D-080 | 2026-11-28 | Topic MCQ results are **offered** as retention checks for topics with a revision track (one click) | Same suggest-then-confirm rule as D-053. |
 | D-081 | 2026-11-28 | Question types start from UPSC-style presets (Direct, Statement-based, Pair matching, Assertion–Reason, Chronology, Map/location, CSAT comprehension, CSAT quant/reasoning); you can add more |  |
 | D-082 | 2026-11-28 | A set is entered **either** as counts **or** question by question (switching replaces the other). Questions entered in a set stay in your bank; editing a set replaces its attempts, and a question left with no attempts is removed | Keeps one source per set; no double counting. |
+| D-083 | 2026-11-28 | Self-evaluation dimensions are rated **1–5** (poor … excellent) with "not applicable" allowed; averages exclude not-applicable |  |
+| D-084 | 2026-11-28 | Marks can be your own or **typed in from an evaluator** (coaching / mentor / peer), always labelled with who gave them; the nine-dimension self-evaluation is always yours | The app never fabricates feedback. |
+| D-085 | 2026-11-28 | An answer is stored as **text and/or a linked attachment** (scan, photo, PDF) opened in its default app, not copied | Same as D-051. |
+| D-086 | 2026-11-28 | Improvement actions are **to-dos** you tick off; one click sends an action to **Today** as a planner task |  |
+| D-087 | 2026-11-28 | Answer-writing minutes **automatically add** an Answer writing session (unless timed with the timer); answers inside a paper count once via the paper | Counted once in hours. |
+| D-088 | 2026-11-28 | History Optional Paper I / II pages get a **full per-unit dashboard**: progress, resources, revision, answers, tests |  |
+| D-089 | 2026-11-28 | Test-paper marks are entered **per answer** (total = sum) **or as a total** | Like D-074. |
+| D-090 | 2026-11-28 | Questions carry a **directive word** (presets: Discuss, Critically examine, Analyse, Comment, Elucidate, Evaluate, Examine, Explain, Illustrate, Justify; extendable) and a **word limit** (150 / 250 / custom) |  |
+| D-091 | 2026-11-28 | Recording an answer on a topic **offers** to tick "Write a Mains answer"; nothing is ticked automatically | Same rule as D-053. |
 | D-030 | 2026-11-28 | Fonts bundled offline: Mukta and Baloo 2 (Ek Type), Poppins (Indian Type Foundry), Yatra One | Indian type foundries suit the requested direction. |
