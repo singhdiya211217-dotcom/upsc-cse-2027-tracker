@@ -19,7 +19,6 @@ function formatDate(d: string) {
 
 /** Cards whose data does not exist yet. They say so plainly and name the phase. */
 const WAITING: { title: string; phase: string; illus: IllustrationName; text: string }[] = [
-  { title: 'Due revisions', phase: '5', illus: 'Lotus', text: 'No revisions scheduled yet.' },
   { title: 'Prelims readiness', phase: '9', illus: 'Rangoli', text: 'Insufficient data.' },
   { title: 'Mains readiness', phase: '9', illus: 'PeacockFeather', text: 'Insufficient data.' },
   { title: 'Interview readiness', phase: '9', illus: 'Diya', text: 'Insufficient data.' },
@@ -59,6 +58,31 @@ function SyllabusCoverageCard() {
       )}
       {explain && <CoverageExplain scope={explain.scope} title={`${explain.title} coverage`} onClose={() => setExplain(null)} />}
     </>
+  );
+}
+
+/** Due revisions (Phase 5): every count links to the revision lists. */
+function DueRevisionsCard() {
+  const trpc = useTRPC();
+  const q = useQuery(trpc.revision.glance.queryOptions());
+  if (q.isPending) return <Spinner />;
+  if (q.isError) return <Notice tone="error">{errorMessage(q.error)}</Notice>;
+  const g = q.data;
+  return (
+    <Card>
+      <div className="flex items-baseline justify-between">
+        <CardTitle>Due revisions</CardTitle>
+        <Link to="/revision" className="text-xs font-semibold text-primary underline">Revision</Link>
+      </div>
+      <dl className="mt-2 grid grid-cols-4 gap-2 text-center text-sm">
+        {([['Today', g.today], ['Overdue', g.overdue], ['Decide', g.needsDecision], ['Next 7 days', g.upcoming7]] as const).map(([l, n]) => (
+          <div key={l} className="rounded-theme bg-surface-2 p-2"><dd className={`font-display text-2xl font-bold ${l === 'Overdue' && n ? 'text-warning' : ''}`}>{n}</dd><dt className="text-[11px] text-ink-muted">{l}</dt></div>
+        ))}
+      </dl>
+      {g.next.length > 0 && <ul className="mt-2 space-y-0.5 text-sm">{g.next.map((r) => <li key={r.id} className="truncate">{r.title} <span className="text-xs text-ink-muted">R{r.seq}{r.overdueDays ? ` · ${r.overdueDays}d overdue` : r.proposed ? ' · proposed' : ''}</span></li>)}</ul>}
+      {g.ready > 0 && <p className="mt-2 text-xs text-ink-muted"><Link to="/revision" className="font-semibold text-primary underline">{g.ready} topics ready to start revising</Link></p>}
+      {g.today + g.overdue + g.needsDecision + g.upcoming7 + g.ready === 0 && <p className="mt-2 text-sm text-ink-muted">No revisions scheduled yet.</p>}
+    </Card>
   );
 }
 
@@ -182,6 +206,7 @@ export function Dashboard() {
       </div>
 
       <TodayAndWeek />
+      <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3"><DueRevisionsCard /></div>
 
       <h2 className="mb-3 mt-8 font-display text-lg font-semibold">Waiting for data</h2>
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">

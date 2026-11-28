@@ -9,6 +9,7 @@ import { Link } from 'react-router-dom';
 import { errorMessage } from '../lib/cn';
 import { ACTIVITY_LABEL, fmtClock, fmtDuration } from '../lib/time';
 import { useTRPC } from '../lib/trpc';
+import { RecordDialog } from './Revision';
 import { Button, Card, Input, Notice } from './ui';
 
 export function useTimer() {
@@ -43,20 +44,25 @@ export function useLiveSeconds(cur: { state: string; activeSeconds: number } | n
 }
 
 /** Stop flow including the long-session confirmation. */
-export function StopDialog({ onClose }: { onClose: () => void }) {
+export function StopDialog({ onClose: close, onStopped }: { onClose: () => void; onStopped?: (revisionId: string | null) => void }) {
   const t = useTimer();
   const [res, setRes] = useState<{ reasons: string[]; activeSeconds: number } | null>(null);
   const [trim, setTrim] = useState('');
+  // A stopped revision timer goes straight on to recording its result (Phase 5).
+  const onClose = (r?: { stopped: boolean; revisionId?: string | null }) => {
+    close();
+    if (r?.stopped && r.revisionId) onStopped?.(r.revisionId);
+  };
   useEffect(() => {
     t.stop.mutate({}, {
       onSuccess: (r) => {
-        if (r.stopped) onClose();
+        if (r.stopped) onClose(r);
         else setRes({ reasons: r.reasons ?? [], activeSeconds: r.activeSeconds });
       },
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  if (t.stop.isError) return <div className="fixed inset-0 z-50 grid place-items-center bg-black/30"><Card className="max-w-md"><Notice tone="error">{errorMessage(t.stop.error)}</Notice><Button className="mt-3" variant="ghost" onClick={onClose}>Close</Button></Card></div>;
+  if (t.stop.isError) return <div className="fixed inset-0 z-50 grid place-items-center bg-black/30"><Card className="max-w-md"><Notice tone="error">{errorMessage(t.stop.error)}</Notice><Button className="mt-3" variant="ghost" onClick={() => onClose()}>Close</Button></Card></div>;
   if (!res) return null;
   return (
     <div role="dialog" aria-modal="true" aria-label="Confirm session length" className="fixed inset-0 z-50 grid place-items-center bg-black/30">
@@ -65,13 +71,13 @@ export function StopDialog({ onClose }: { onClose: () => void }) {
         <p className="text-sm">The timer shows <strong>{fmtDuration(res.activeSeconds)}</strong>.</p>
         <ul className="list-disc pl-5 text-sm text-ink-muted">{res.reasons.map((r) => <li key={r}>{r}</li>)}</ul>
         <div className="flex flex-col gap-2">
-          <Button onClick={() => t.stop.mutate({ confirm: true }, { onSuccess: onClose })}>Yes, keep {fmtDuration(res.activeSeconds)}</Button>
-          <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); if (Number(trim) > 0) t.stop.mutate({ trimToMinutes: Number(trim) }, { onSuccess: onClose }); }}>
+          <Button onClick={() => t.stop.mutate({ confirm: true }, { onSuccess: (r) => onClose(r) })}>Yes, keep {fmtDuration(res.activeSeconds)}</Button>
+          <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); if (Number(trim) > 0) t.stop.mutate({ trimToMinutes: Number(trim) }, { onSuccess: (r) => onClose(r) }); }}>
             <Input type="number" min="1" placeholder="Minutes actually studied" value={trim} onChange={(e) => setTrim(e.target.value)} aria-label="Minutes actually studied" />
             <Button variant="secondary" type="submit">Keep only this</Button>
           </form>
-          <Button variant="ghost" onClick={() => t.stop.mutate({ discard: true }, { onSuccess: onClose })}>Discard this session</Button>
-          <Button variant="ghost" onClick={onClose}>Not now — keep the timer running</Button>
+          <Button variant="ghost" onClick={() => t.stop.mutate({ discard: true }, { onSuccess: (r) => onClose(r) })}>Discard this session</Button>
+          <Button variant="ghost" onClick={() => onClose()}>Not now — keep the timer running</Button>
         </div>
       </Card>
     </div>
@@ -83,11 +89,16 @@ export function TimerBar() {
   const cur = t.q.data;
   const secs = useLiveSeconds(cur);
   const [stopping, setStopping] = useState(false);
+  const [recordRev, setRecordRev] = useState<string | null>(null);
+  const record = recordRev && <RecordDialog revisionId={recordRev} onClose={() => setRecordRev(null)} />;
   if (!cur) {
     return (
+      <>
       <Link to="/tracker" className="shrink-0 rounded-full border border-line bg-surface-2 px-3 py-1.5 text-xs font-semibold hover:brightness-95" title="Start the study timer">
         ▶ Start timer
       </Link>
+      {record}
+      </>
     );
   }
   return (
@@ -103,7 +114,8 @@ export function TimerBar() {
         <button className="rounded-full bg-surface px-2 py-1 font-semibold" onClick={() => t.resume.mutate()} aria-label="Resume timer">▶</button>
       )}
       <button className="rounded-full bg-primary px-2 py-1 font-semibold text-primary-ink" onClick={() => setStopping(true)} aria-label="Stop timer">■</button>
-      {stopping && <StopDialog onClose={() => setStopping(false)} />}
+      {stopping && <StopDialog onClose={() => setStopping(false)} onStopped={setRecordRev} />}
+      {record}
     </div>
   );
 }

@@ -64,8 +64,9 @@ export const MODULES: ModuleDef[] = [
   {
     key: 'revision', label: 'Revision', path: '/revision', illustration: 'Lotus',
     sidebar: [
-      { slug: '', label: 'Due & overdue', phase: '5', description: 'Revisions due today, overdue and upcoming, scheduled with your own intervals.' },
-      { slug: 'retention', label: 'Retention', phase: '5', description: 'Active recall, MCQ and flashcard retention checks, with history.' },
+      { slug: '', label: 'Due & overdue' },
+      { slug: 'status', label: 'Subject status' },
+      { slug: 'retention', label: 'Retention' },
     ],
   },
   {
@@ -116,6 +117,7 @@ export const MODULES: ModuleDef[] = [
       { slug: 'backup', label: 'Backup & restore' },
       { slug: 'appearance', label: 'Appearance' },
       { slug: 'coaching', label: 'Coaching' },
+      { slug: 'revision', label: 'Revision' },
       { slug: 'activity', label: 'Change history' },
     ],
   },

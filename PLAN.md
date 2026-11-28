@@ -22,7 +22,7 @@ Every phase follows this cycle: **inspect → plan → ask → recommend → sho
 
 ---
 
-## Phase 5 — Revision and retention (decisions D-064…D-071; awaiting go-ahead)
+## Phase 5 — Revision and retention (✅ delivered 2026-11-28 — awaiting your review; decisions D-064…D-073)
 
 ### Objective
 

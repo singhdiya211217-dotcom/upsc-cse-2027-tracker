@@ -9,7 +9,11 @@ import { makeTrpcClient, TRPCProvider, useTRPC } from './lib/trpc';
 import { MODULES } from './modules';
 import { ComingSoon } from './pages/ComingSoon';
 import { Dashboard } from './pages/Dashboard';
-import { ActivitySettings, AppearanceSettings, BackupSettings, CoachingSettings, ExamCycleSettings, RegionSettings, TargetsSettings } from './pages/settings';
+import { ActivitySettings, AppearanceSettings, BackupSettings, CoachingSettings, ExamCycleSettings, RegionSettings, RevisionSettings, TargetsSettings } from './pages/settings';
+import { RevisionDue } from './pages/revision/Due';
+import { RevisionStatus } from './pages/revision/Status';
+import { Retention } from './pages/revision/Retention';
+import { TopicHistory } from './pages/revision/TopicHistory';
 import { Library } from './pages/resources/Library';
 import { ResourceDetail } from './pages/resources/ResourceDetail';
 import { ResourcesOverview } from './pages/resources/Overview';
@@ -55,6 +59,10 @@ const BUILT: Record<string, ReactNode> = {
   'planner/': <Today />,
   'planner/week': <Week />,
   'calendar/': <CalendarPage />,
+  'revision/': <RevisionDue />,
+  'revision/status': <RevisionStatus />,
+  'revision/retention': <Retention />,
+  'settings/revision': <RevisionSettings />,
 };
 
 function ThemeSync() {
@@ -138,6 +146,7 @@ export function App() {
               )}
               <Route path="/syllabus/subject/:key" element={<SubjectDetail />} />
               <Route path="/resources/r/:id" element={<ResourceDetail />} />
+              <Route path="/revision/topic/:nodeId" element={<TopicHistory />} />
               <Route path="*" element={<Navigate to="/dashboard" replace />} />
             </Route>
           </Routes>

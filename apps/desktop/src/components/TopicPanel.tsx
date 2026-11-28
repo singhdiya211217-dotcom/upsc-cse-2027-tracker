@@ -13,7 +13,8 @@ import { Badge, Button, Card, CardTitle, Input, Notice, Spinner } from './ui';
 function useEditorMutations() {
   const trpc = useTRPC();
   const qc = useQueryClient();
-  const done = { onSuccess: () => qc.invalidateQueries({ queryKey: trpc.editor.pathKey() }) };
+  // Checklist ticks also change revision suggestions (D-065), so refresh those too.
+  const done = { onSuccess: () => Promise.all([qc.invalidateQueries({ queryKey: trpc.editor.pathKey() }), qc.invalidateQueries({ queryKey: trpc.revision.pathKey() })]) };
   return {
     tick: useMutation(trpc.editor.tick.mutationOptions(done)),
     update: useMutation(trpc.editor.update.mutationOptions(done)),
@@ -51,6 +52,38 @@ function Section({ title, children, right }: { title: string; children: React.Re
  * Resources linked to this topic (or a parent), and the one-click checklist
  * suggestion when everything linked is finished (DECISIONS D-053).
  */
+/** Revision track summary for this topic (Phase 5); full history on its own page. */
+function TopicRevision({ nodeId }: { nodeId: string }) {
+  const trpc = useTRPC();
+  const qc = useQueryClient();
+  const q = useQuery(trpc.revision.node.queryOptions({ nodeId }));
+  const start = useMutation(trpc.revision.startTrack.mutationOptions({ onSuccess: () => qc.invalidateQueries() }));
+  if (!q.data) return null;
+  const h = q.data;
+  const open = h.track?.revisions.find((r) => r.status === 'SCHEDULED');
+  const done = h.track?.revisions.filter((r) => r.status === 'DONE').length ?? 0;
+  return (
+    <Section title="Revision" right={<Link to={`/revision/topic/${nodeId}`} className="text-xs text-primary underline">History</Link>}>
+      {h.track ? (
+        <p className="text-sm">
+          {h.track.state === 'ACTIVE' ? (open ? <>Revision {open.seq} {open.overdueDays > 0 ? <strong className="text-warning">{open.overdueDays} days overdue</strong> : <>on <strong>{open.scheduledFor}</strong></>}</> : 'No revision scheduled') : <>Track {h.track.state.toLowerCase()}</>}
+          <span className="text-ink-muted"> · {done} done · latest result {h.trend.latest === null ? '—' : `${Math.round(h.trend.latest)}%`}{h.weak ? ' · weak' : ''}</span>
+        </p>
+      ) : h.coveredBy ? (
+        <p className="text-sm text-ink-muted">Covered by the track on “{h.coveredBy.title}”.</p>
+      ) : h.suggestStart ? (
+        <div className="flex flex-wrap items-center gap-2 rounded-theme bg-success/10 p-2 text-sm">
+          <span className="flex-1">Book read and concept understood — start revising? (first study {h.suggestStart.firstStudyDate})</span>
+          <Button size="sm" onClick={() => start.mutate({ nodeId })}>Start revising</Button>
+        </div>
+      ) : (
+        <p className="text-sm text-ink-muted">No revision track. <Link to={`/revision/topic/${nodeId}`} className="text-primary underline">Start one</Link></p>
+      )}
+      {start.isError && <Notice tone="error">{errorMessage(start.error)}</Notice>}
+    </Section>
+  );
+}
+
 function TopicResources({ nodeId, checklist, onTick }: { nodeId: string; checklist: { id: string; label: string; done: boolean; applies: boolean; hidden: boolean }[]; onTick: (itemId: string) => void }) {
   const trpc = useTRPC();
   const q = useQuery(trpc.resources.forTopic.queryOptions({ nodeId }));
@@ -230,6 +263,7 @@ export function TopicPanel({ id, onClose, onDeleted }: { id: string; onClose?: (
         <p className="text-sm text-ink-muted">This heading has {t.childCount} item(s) under it; its progress comes from them. Checklists live on the topics without children.</p>
       )}
 
+      <TopicRevision nodeId={id} />
       <TopicResources nodeId={id} checklist={t.leaf ? t.checklist : []} onTick={(itemId) => m.tick.mutate({ nodeId: id, itemId, done: true })} />
 
       <Section title="Papers (inherited from subject and parents)">

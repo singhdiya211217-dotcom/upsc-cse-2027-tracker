@@ -5,3 +5,4 @@ export { ExamCycleSettings } from './ExamCycle';
 export { RegionSettings } from './Region';
 export { TargetsSettings } from './Targets';
 export { CoachingSettings } from './Coaching';
+export { RevisionSettings } from './Revision';

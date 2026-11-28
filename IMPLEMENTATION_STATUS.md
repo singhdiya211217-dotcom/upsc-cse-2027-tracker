@@ -10,8 +10,32 @@ _Last updated: 2026-11-28_
 | 2B — Syllabus editor, mapping, weights, checklists, completion | ✅ Approved 2026-11-28 |
 | 3 — Resources | ✅ Approved 2026-11-28 |
 | 4 — Timer, activity log, planner, calendar | ✅ Approved 2026-11-28 |
-| 5 — Revision & retention | Planned (D-064…D-071) — awaiting go-ahead |
-| 6–11 | Not started |
+| 5 — Revision & retention | **Delivered — awaiting your review and approval** |
+| 6 — Prelims practice & tests | Next (plan to be presented) |
+| 7–11 | Not started |
+
+## Phase 5 checklist
+
+- [x] Core: rating → score, MCQ (skipped excluded) and flashcard scores, step validation, repeat-last-gap, first revision, next proposal (advance / repeat, from the actual date), due state with grace period, missed replacement, bring-forward, weak rule, trend
+- [x] Migration 0006: IntervalSet (default "Standard" 1-3-7-15-30-60 seeded), RevisionTrack (any node, active / paused / stopped), Revision (original date kept, proposed flag, reason, replaces), RetentionCheck; StudySession.revisionId; Subject.intervalSetId; Profile grace days / poor threshold / weak streak
+- [x] Revision → Due & overdue: needs your decision, overdue, due today, upcoming (7 / 30 days), last 14 days, ready to start (D-065) — start timer, record result, move, mark missed, accept or re-date proposals
+- [x] Record dialog: minutes if no time logged, four methods, live "next revision" proposal with reason, choose another date, first-revision checklist suggestion (one click)
+- [x] Stopping a revision timer opens the record dialog straight away
+- [x] Revision → Subject status: totals, per-subject tracks / topics under revision / on schedule / overdue / average retention / done / missed / weak, 12-week trend, repeatedly weak topics
+- [x] Revision → Retention: stand-alone checks (topic search now shows the parent), list with method filter, delete stand-alone only, bring-forward proposal with one-click move
+- [x] Topic revision page: start / pause / resume / stop / delete track, per-track interval set, full table (scheduled, first-set date, status, time, result, why this date), retention history; topic panel "Revision" section with start suggestion
+- [x] Settings → Revision: interval sets (add / edit / default / delete), set per subject, grace period (or never), poor threshold, weak streak
+- [x] Today shows revisions due; Calendar shows ↻ scheduled and done revisions; Dashboard "Due revisions" card is live
+- [x] Fixed in passing: the subject page's Study hours card still said "arrive in Phase 4" — it now shows this week and the last 30 days; a Targets hint still mentioned Phase 4
+- [x] Tests: 164 passing (14 new core, 13 new integration using an injected clock)
+- [x] Checked in the sandbox: tick two items → suggestion → start track (R1 = 29 Nov) → record with 25 min + 4/5 → next 1 Dec (3-day step) → second topic: timer → stop → dialog auto-opens (25 s logged) → MCQ 2/6/3 = 25% → repeat 1-day step → tick "Complete first revision" → poor stand-alone check proposes 29 Nov → moved → status 13% average, week average 33% → calendar and dashboard match
+
+### Phase 5 known limitations
+
+- The missed → proposal flow and weak flagging need days to pass; they are covered by integration tests with a simulated clock, not seen live in the sandbox.
+- Retention MCQ checks are entered as counts; linking them to individual questions comes with Prelims practice (Phase 6).
+- Flashcards are entered as recalled / reviewed counts; there is no card-by-card review inside the app.
+- Missed revisions are detected when a revision screen or the dashboard loads (no background job while the app is closed).
 
 ## Phase 4 checklist
 

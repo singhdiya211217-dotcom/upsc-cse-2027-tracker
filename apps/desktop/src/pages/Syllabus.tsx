@@ -12,6 +12,7 @@ import { TopicPanel } from '../components/TopicPanel';
 import { Badge, Button, Card, CardTitle, Notice, PageHeader, Spinner } from '../components/ui';
 import { cn, errorMessage } from '../lib/cn';
 import { metricText, metricValue, PAPER_SHORT, STATUS_LABEL, STATUS_TONE, type Metric } from '../lib/format';
+import { fmtDuration, useToday } from '../lib/time';
 import { useTRPC } from '../lib/trpc';
 
 function Kpi({ label, metric, partial, sub, onExplain }: { label: string; metric: Metric; partial?: Metric; sub?: string; onExplain?: () => void }) {
@@ -114,6 +115,30 @@ function LeafTable({ data, onSelect, selected }: { data: LeafRow[]; onSelect: (i
 
 const STATUS_FILTERS = ['ALL', 'NOT_STARTED', 'IN_PROGRESS', 'COMPLETED', 'NEEDS_REVISION', 'WEAK', 'ON_HOLD'] as const;
 
+/** Recorded study time for one subject (sessions linked to it, Phase 4). */
+function SubjectHours({ subject }: { subject: string }) {
+  const trpc = useTRPC();
+  const { today, weekStart, addDays } = useToday();
+  const week = useQuery(trpc.time.hours.queryOptions({ from: weekStart, to: today }));
+  const month = useQuery(trpc.time.hours.queryOptions({ from: addDays(today, -29), to: today }));
+  const of = (h: typeof week.data) => h?.bySubject.find((b) => b.key === subject)?.seconds ?? 0;
+  return (
+    <Card className="p-4">
+      <div className="flex items-baseline justify-between">
+        <p className="text-xs font-semibold uppercase tracking-wide text-ink-muted">Study hours</p>
+        <Link to="/tracker/hours" className="text-xs text-primary underline">Hours</Link>
+      </div>
+      {week.isPending || month.isPending ? <Spinner /> : (
+        <dl className="mt-2 space-y-0.5 text-sm">
+          <div className="flex justify-between"><dt>This week</dt><dd className="font-semibold tabular-nums">{fmtDuration(of(week.data))}</dd></div>
+          <div className="flex justify-between"><dt>Last 30 days</dt><dd className="font-semibold tabular-nums">{fmtDuration(of(month.data))}</dd></div>
+          <p className="pt-1 text-xs text-ink-muted">Sessions linked to {subject} (or one of its topics).</p>
+        </dl>
+      )}
+    </Card>
+  );
+}
+
 export function SubjectDetail() {
   const { key = '' } = useParams();
   const trpc = useTRPC();
@@ -176,10 +201,7 @@ export function SubjectDetail() {
             {STATUS_FILTERS.slice(1).map((s) => <li key={s} className="flex justify-between"><span>{STATUS_LABEL[s]}</span><span className="tabular-nums">{model.counts[s]}</span></li>)}
           </ul>
         </Card>
-        <Card className="p-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-ink-muted">Study hours</p>
-          <p className="mt-2 text-sm text-ink-muted">No study sessions yet. The timer and study log arrive in Phase 4.</p>
-        </Card>
+        <SubjectHours subject={d.subject.name} />
         <Card className="p-4">
           <p className="text-xs font-semibold uppercase tracking-wide text-ink-muted">MCQ accuracy · Mains</p>
           <p className="mt-2 text-sm text-ink-muted">No attempts recorded. MCQs arrive in Phase 6, Mains answers in Phase 7.</p>

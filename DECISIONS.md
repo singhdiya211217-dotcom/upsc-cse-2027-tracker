@@ -74,4 +74,6 @@ Approved decisions are not re-asked. To change one, add a new entry that superse
 | D-069 | 2026-11-28 | A revision **3 days** overdue (editable) is marked **missed**; the record stays and a new date is proposed | A scheduled date arriving never completes a revision. |
 | D-070 | 2026-11-28 | **Poor = below 60%**; a topic is **repeatedly weak** after **2 poor results in a row**; both editable |  |
 | D-071 | 2026-11-28 | Tracks can sit on **any syllabus node**; a parent track covers its sub-topics without creating separate due items | Avoids thousands of due items. |
+| D-072 | 2026-11-28 | A revision can be completed only with **logged time**: timer sessions linked to it, or minutes entered when recording (saved as a Revision session, counted once in hours). Topic **difficulty** is shown but does not change dates; give hard topics a denser interval set instead | No invented difficulty multipliers. |
+| D-073 | 2026-11-28 | A revision's result is stored as a **retention check** linked to it (kept with its history, not deletable); a stand-alone check below the threshold **proposes** bringing the next revision forward to tomorrow | You decide; nothing moves on its own. |
 | D-030 | 2026-11-28 | Fonts bundled offline: Mukta and Baloo 2 (Ek Type), Poppins (Indian Type Foundry), Yatra One | Indian type foundries suit the requested direction. |

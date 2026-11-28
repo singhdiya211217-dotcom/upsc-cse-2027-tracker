@@ -553,10 +553,10 @@ const editorRouter = t.router({
     const nodes = await ctx.app.prisma.syllabusNode.findMany({
       where: { deletedAt: null, title: { contains: input.q, mode: 'insensitive' } },
       take: 40,
-      include: { subject: true },
+      include: { subject: true, parent: { select: { title: true } } },
       orderBy: { sortOrder: 'asc' },
     });
-    return nodes.map((n) => ({ id: n.id, title: n.title, subject: n.subject.name, subjectKey: n.subject.key }));
+    return nodes.map((n) => ({ id: n.id, title: n.title, subject: n.subject.name, subjectKey: n.subject.key, parent: n.parent?.title ?? null }));
   }),
 
   trash: procedure.query(({ ctx }) => ed.trash(ctx.app.prisma)),
@@ -823,6 +823,7 @@ const check = z.discriminatedUnion('method', [
 
 const revisionRouter = t.router({
   due: procedure.query(({ ctx }) => revCall(() => rv.due(ctx.app.prisma))),
+  get: procedure.input(z.object({ id })).query(({ ctx, input }) => revCall(() => rv.getOne(ctx.app.prisma, input.id))),
   overview: procedure.query(({ ctx }) => revCall(() => rv.overview(ctx.app.prisma))),
   glance: procedure.query(({ ctx }) => revCall(() => rv.glance(ctx.app.prisma))),
   node: procedure.input(z.object({ nodeId: id })).query(({ ctx, input }) => revCall(() => rv.nodeHistory(ctx.app.prisma, input.nodeId))),

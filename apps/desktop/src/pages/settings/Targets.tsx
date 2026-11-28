@@ -51,7 +51,7 @@ export function TargetsSettings() {
       <PageHeader title="Study targets" subtitle="Planned time. Actual time is tracked separately and never overwrites these." />
       <Card>
         <form onSubmit={submit} className="flex max-w-xl flex-col gap-5">
-          <Field label="Daily target (hours)" htmlFor="daily" hint="Your default for every study day. Individual days can differ in the planner (Phase 4).">
+          <Field label="Daily target (hours)" htmlFor="daily" hint="Your default for every study day. Individual days can differ in Study Planner → Today.">
             <Input id="daily" type="number" step="0.25" min="0" max="24" value={dailyHours} onChange={(e) => setDailyHours(e.target.value)} />
           </Field>
           <fieldset>

@@ -1,7 +1,8 @@
 /** Study Planner → Today: tasks, targets, timer-from-task, carry-forward review (D-062). */
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
+import { RevisionRow } from '../../components/Revision';
 import { Kite } from '../../components/illustrations';
 import { LinkFields, type Links } from '../../components/LinkFields';
 import { ProgressBar } from '../../components/Progress';
@@ -102,6 +103,24 @@ function AddTask({ date, m }: { date: string; m: ReturnType<typeof usePlannerMut
   );
 }
 
+/** Revisions due today, overdue or waiting for a decision (Phase 5), each startable in one click. */
+function TodayRevisions() {
+  const trpc = useTRPC();
+  const q = useQuery(trpc.revision.due.queryOptions());
+  if (!q.data) return null;
+  const rows = [...q.data.needsDecision, ...q.data.overdue, ...q.data.today_];
+  if (rows.length === 0) return null;
+  return (
+    <Card>
+      <div className="flex items-baseline justify-between">
+        <CardTitle>Revisions due ({rows.length})</CardTitle>
+        <Link to="/revision" className="text-xs font-semibold text-primary underline">All revisions</Link>
+      </div>
+      <ul className="mt-1">{rows.map((r) => <RevisionRow key={r.id} r={r} compact />)}</ul>
+    </Card>
+  );
+}
+
 export function Today() {
   const trpc = useTRPC();
   const { today, addDays } = useToday();
@@ -164,6 +183,8 @@ export function Today() {
           <label className="mt-2 flex items-center gap-2 text-sm"><input type="checkbox" checked={d.isRestDay} disabled={d.locked} onChange={(e) => m.setDay.mutate({ date, isRestDay: e.target.checked })} /> Rest day (won't break your streak)</label>
         </Card>
       </div>
+
+      {date === today && <TodayRevisions />}
 
       <Card>
         <CardTitle>Tasks</CardTitle>

@@ -736,3 +736,10 @@ export async function glance(prisma: PrismaClient, now = new Date()) {
     next: [...d.needsDecision, ...d.overdue, ...d.today_].slice(0, 5).map((r) => ({ id: r.id, title: r.title, seq: r.seq, scheduledFor: r.scheduledFor, overdueDays: r.overdueDays, proposed: r.proposed })),
   };
 }
+
+/** One revision's basics (for the record dialog). */
+export async function getOne(prisma: PrismaClient, id: string) {
+  const r = await prisma.revision.findUnique({ where: { id }, include: { track: { include: { node: { select: { title: true } } } } } });
+  if (!r) throw new RevisionError('Revision not found.');
+  return { id: r.id, nodeId: r.track.nodeId, title: r.track.node.title, seq: r.seq, status: r.status, scheduledFor: S(r.scheduledFor), loggedSeconds: await loggedSeconds(prisma, id) };
+}

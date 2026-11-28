@@ -123,6 +123,16 @@ Resource, ResourceUnit (unitType: CHAPTER/SECTION/PAGE/VIDEO, one denominator pe
 - **Linked topics** (D-047, D-050): within a scope, one representative per group is kept (the GS topic before History Optional), complete if any member is.
 - **Papers** (D-043): subject defaults, then each node's adds and excludes applied down the tree.
 
+**Revision and retention as implemented in Phase 5** (`packages/core/src/revision.ts`):
+
+- **Result score (0–100):** a 1–5 rating gives 0 / 25 / 50 / 75 / 100 (recall, manual). MCQs give correct ÷ (correct + incorrect) × 100, with skipped excluded. Flashcards give recalled ÷ reviewed × 100. Nothing attempted means no score (never 0 %).
+- **Intervals:** a track uses its own set, else its subject's, else the default. Revision 1 = first study date + step 1. After the last step, the last gap repeats.
+- **Next revision:** score ≥ threshold → next step; below → same step again (D-067). The gap counts from the actual completion date (D-068). You can choose another date, and the proposal is kept in the reason.
+- **Due state:** overdue days = today − scheduled date (IST). Missed once overdue days exceed the grace period; the missed record stays and the same step is proposed for today (D-069). Paused or stopped tracks are never swept.
+- **Completion needs time:** linked study sessions must add up to more than 0 seconds (D-072).
+- **Retention:** a topic's latest score. The trend uses the last 5 scores (a change of less than 5 points is flat). Weak = the last N scores all below the threshold (D-070).
+- **Bring forward:** a stand-alone check below the threshold proposes moving a later open revision to tomorrow (D-073). It is never applied automatically.
+
 ---
 
 ## 4. Security & privacy

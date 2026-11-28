@@ -22,7 +22,7 @@ export function TopicPicker({ onPick, placeholder = 'Search a topic to link…',
                   setQ('');
                 }}
               >
-                {r.title} <span className="text-xs text-ink-muted">· {r.subject}</span>
+                {r.title} <span className="text-xs text-ink-muted">· {r.subject}{r.parent ? ` › ${r.parent}` : ''}</span>
               </button>
             </li>
           ))}
