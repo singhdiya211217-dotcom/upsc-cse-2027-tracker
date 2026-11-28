@@ -3,6 +3,7 @@ import { cn } from '../lib/cn';
 import { MODULES } from '../modules';
 import { Diya } from './illustrations';
 import { TimerBar } from './TimerBar';
+import { AlertBell, SearchButton } from './SearchAndAlerts';
 import { Badge } from './ui';
 
 export function Layout() {
@@ -32,6 +33,8 @@ export function Layout() {
             </NavLink>
           ))}
         </nav>
+        <SearchButton />
+        <AlertBell />
         <TimerBar />
       </header>
       <div className="flex min-h-0 flex-1">
@@ -58,7 +61,7 @@ export function Layout() {
           </ul>
         </aside>
         <main className="min-w-0 flex-1 overflow-y-auto px-8 py-7">
-          <div className={cn('mx-auto', /^\/(syllabus\/(import|tree|subject)|optional|calendar|prelims\/set|analytics)/.test(pathname) ? 'max-w-[1800px]' : 'max-w-6xl')}>
+          <div className={cn('mx-auto', /^\/(syllabus\/(import|tree|subject)|optional|calendar|prelims\/set|analytics|syllabus\/explorer)/.test(pathname) ? 'max-w-[1800px]' : 'max-w-6xl')}>
             <Outlet />
           </div>
         </main>

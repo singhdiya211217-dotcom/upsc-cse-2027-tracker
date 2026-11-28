@@ -31,6 +31,7 @@ export const MODULES: ModuleDef[] = [
     key: 'syllabus', label: 'Syllabus', path: '/syllabus', illustration: 'BookStack',
     sidebar: [
       { slug: '', label: 'Subjects' },
+      { slug: 'explorer', label: 'Topic explorer' },
       { slug: 'import', label: 'Import review' },
       { slug: 'tree', label: 'Syllabus tree' },
       { slug: 'mapping', label: 'Stage mapping' },
@@ -128,6 +129,8 @@ export const MODULES: ModuleDef[] = [
       { slug: 'revision', label: 'Revision' },
       { slug: 'prelims', label: 'Prelims' },
       { slug: 'readiness', label: 'Readiness' },
+      { slug: 'alerts', label: 'Alert rules' },
+      { slug: 'exports', label: 'Exports' },
       { slug: 'activity', label: 'Change history' },
     ],
   },

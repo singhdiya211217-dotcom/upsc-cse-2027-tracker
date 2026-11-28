@@ -12,6 +12,8 @@ import { Dashboard } from './pages/Dashboard';
 import { ActivitySettings, AppearanceSettings, BackupSettings, CoachingSettings, ExamCycleSettings, RegionSettings, RevisionSettings, PrelimsSettings, ReadinessSettings, TargetsSettings } from './pages/settings';
 import { ReadinessPage, WeakPage } from './pages/analytics/Readiness';
 import { ChartsPage } from './pages/analytics/Charts';
+import { Explorer } from './pages/syllabus/Explorer';
+import { AlertSettings, AlertsPage, ExportsPage, PrintReport } from './pages/AlertsExports';
 import { SetsPage } from './pages/prelims/Sets';
 import { SetEditorRoute } from './pages/prelims/SetEditor';
 import { QuestionBank } from './pages/prelims/Bank';
@@ -92,6 +94,9 @@ const BUILT: Record<string, ReactNode> = {
   'analytics/weaknesses': <WeakPage />,
   'analytics/charts': <ChartsPage />,
   'settings/readiness': <ReadinessSettings />,
+  'settings/alerts': <AlertSettings />,
+  'settings/exports': <ExportsPage />,
+  'syllabus/explorer': <Explorer />,
 };
 
 function ThemeSync() {
@@ -162,6 +167,7 @@ export function App() {
         <ThemeSync />
         <HashRouter>
           <Routes>
+            <Route path="/print/:dataset" element={<PrintReport />} />
             <Route element={<Layout />}>
               <Route index element={<Navigate to="/dashboard" replace />} />
               {MODULES.flatMap((m) =>
@@ -180,6 +186,7 @@ export function App() {
               <Route path="/mains/answer/:id" element={<AnswerEditorRoute />} />
               <Route path="/mains/paper/:id" element={<PaperEditorRoute />} />
               <Route path="/interview/mock/:id" element={<MockEditorRoute />} />
+              <Route path="/alerts" element={<AlertsPage />} />
               <Route path="*" element={<Navigate to="/dashboard" replace />} />
             </Route>
           </Routes>

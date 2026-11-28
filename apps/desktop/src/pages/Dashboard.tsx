@@ -1,5 +1,6 @@
-import { formatMinutes } from '@upsc/core';
-import { useQuery } from '@tanstack/react-query';
+import { DASHBOARD_CARDS, DEFAULT_VIEWS, formatMinutes } from '@upsc/core';
+import { DndContext, PointerSensor, useDraggable, useDroppable, useSensor, useSensors, type DragEndEvent } from '@dnd-kit/core';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CoverageExplain, type Scope } from '../components/CoverageExplain';
@@ -7,8 +8,8 @@ import { Illustration, type IllustrationName } from '../components/illustrations
 import { ProgressBar } from '../components/Progress';
 import { metricText, metricValue, type Metric } from '../lib/format';
 import { fmtDuration } from '../lib/time';
-import { Badge, Card, CardTitle, Notice, PageHeader, Spinner } from '../components/ui';
-import { errorMessage } from '../lib/cn';
+import { Badge, Button, Card, CardTitle, Notice, PageHeader, Spinner } from '../components/ui';
+import { cn, errorMessage } from '../lib/cn';
 import { useTRPC } from '../lib/trpc';
 
 const STAGE_LABEL = { PRELIMS: 'Prelims', MAINS: 'Mains', INTERVIEW: 'Interview' } as const;
@@ -28,7 +29,7 @@ function ReadinessKpis() {
   if (q.isError) return <Notice tone="error">{errorMessage(q.error)}</Notice>;
   const g = q.data;
   return (
-    <div className="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-4">
+    <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
       {(['PRELIMS', 'MAINS', 'INTERVIEW'] as const).map((s) => {
         const x = g[s];
         return (
@@ -187,7 +188,7 @@ function TodayAndWeek() {
   const { today: d, week: w, overdue } = q.data;
   const open = [...d.tasks, ...d.carriedTasks].filter((t) => t.status === 'PLANNED');
   return (
-    <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
+    <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
       <Card>
         <div className="flex items-baseline justify-between">
           <CardTitle>Today's tasks</CardTitle>
@@ -236,21 +237,48 @@ function TodayAndWeek() {
   );
 }
 
+type CardLayout = { id: string; visible: boolean; wide: boolean };
+
+/** D-110: the default view's dashboard layout; empty = every card in the built-in order. */
+function resolveLayout(saved: CardLayout[]): CardLayout[] {
+  if (!saved.length) return DASHBOARD_CARDS.map((c) => ({ id: c.id, visible: true, wide: false }));
+  const known = saved.filter((c) => DASHBOARD_CARDS.some((d) => d.id === c.id));
+  return [...known, ...DASHBOARD_CARDS.filter((d) => !known.some((k) => k.id === d.id)).map((d) => ({ id: d.id, visible: false, wide: false }))];
+}
+
+function DraggableCard({ id, editing, children, wide, group }: { id: string; editing: boolean; children: React.ReactNode; wide: boolean; group: boolean }) {
+  const drag = useDraggable({ id, disabled: !editing });
+  const drop = useDroppable({ id });
+  return (
+    <div ref={drop.setNodeRef} className={cn(group || wide ? 'md:col-span-3' : '', drop.isOver && editing && 'rounded-theme ring-2 ring-primary/50')}>
+      <div ref={drag.setNodeRef} className={cn(drag.isDragging && 'opacity-40')}>
+        {editing && <div {...drag.listeners} {...drag.attributes} className="mb-1 flex cursor-grab items-center gap-1 text-xs text-ink-muted">⠿ drag to move</div>}
+        {children}
+      </div>
+    </div>
+  );
+}
+
 export function Dashboard() {
   const trpc = useTRPC();
+  const qc = useQueryClient();
   const q = useQuery(trpc.dashboard.summary.queryOptions());
+  const views = useQuery(trpc.customise.views.queryOptions());
+  const save = useMutation(trpc.customise.saveView.mutationOptions({ onSuccess: () => qc.invalidateQueries({ queryKey: trpc.customise.views.queryKey() }) }));
+  const setDefault = useMutation(trpc.customise.setDefaultView.mutationOptions({ onSuccess: () => qc.invalidateQueries({ queryKey: trpc.customise.views.queryKey() }) }));
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState<CardLayout[] | null>(null);
+  const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 5 } }));
 
-  if (q.isPending) return <Spinner />;
+  if (q.isPending || views.isPending) return <Spinner />;
   if (q.isError) return <Notice tone="error">Could not load the dashboard: {errorMessage(q.error)}</Notice>;
   const d = q.data;
+  const view = views.data?.find((v) => v.isDefault) ?? views.data?.[0];
+  const layout = draft ?? resolveLayout(view?.dashboard.cards ?? []);
+  const builtIn = DEFAULT_VIEWS.find((v) => v.name === view?.name);
 
-  return (
-    <div>
-      <PageHeader
-        title="Command centre"
-        subtitle={`${d.cycleName ?? 'No active exam cycle'} · Today is ${formatDate(d.today)} (${d.timezone})`}
-      />
-
+  const render: Record<string, React.ReactNode> = {
+    countdowns: (
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {d.countdowns.map((c) => (
           <Card key={c.kind} className="relative overflow-hidden">
@@ -264,43 +292,94 @@ export function Dashboard() {
                 <p className="mt-1 text-sm text-ink-muted">{c.daysLeft < 0 ? `Was on ${formatDate(c.date)}` : formatDate(c.date)}</p>
               </>
             ) : (
-              <p className="mt-2 text-sm text-ink-muted">
-                Date not set. <Link className="font-semibold text-primary underline" to="/settings">Add it in Settings</Link>
-              </p>
+              <p className="mt-2 text-sm text-ink-muted">Date not set. <Link className="font-semibold text-primary underline" to="/settings">Add it in Settings</Link></p>
             )}
           </Card>
         ))}
       </div>
+    ),
+    readiness: <ReadinessKpis />,
+    week: <TodayAndWeek />,
+    revisions: <DueRevisionsCard />,
+    tests: <TestsCard />,
+    mains: <MainsCard />,
+    interview: <InterviewCard />,
+    coverage: <Card className="h-full"><SyllabusCoverageCard /></Card>,
+    targets: (
+      <Card className="h-full">
+        <CardTitle>Study targets</CardTitle>
+        <dl className="mt-3 space-y-1 text-sm">
+          <div className="flex justify-between"><dt className="text-ink-muted">Daily</dt><dd className="font-semibold">{formatMinutes(d.dailyTargetMinutes)}</dd></div>
+          <div className="flex justify-between"><dt className="text-ink-muted">Weekly (Mon–Sun)</dt><dd className="font-semibold">{formatMinutes(d.weeklyTargetMinutes)}</dd></div>
+        </dl>
+        <p className="mt-3 text-xs text-ink-muted">Change them in Settings → Study targets, or per week in Study Planner.</p>
+      </Card>
+    ),
+    backup: (
+      <Card className="h-full">
+        <CardTitle>Last backup</CardTitle>
+        {d.lastBackup ? <p className="mt-3 text-sm">{new Date(d.lastBackup.createdAt).toLocaleString('en-IN')} <Badge className="ml-1">{d.lastBackup.reason}</Badge></p> : <p className="mt-3 text-sm text-ink-muted">No backups yet.</p>}
+        <Link to="/settings/backup" className="mt-3 inline-block text-sm font-semibold text-primary underline">Backup & restore</Link>
+      </Card>
+    ),
+  };
 
-      <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
-        <Card>
-          <CardTitle>Study targets</CardTitle>
-          <dl className="mt-3 space-y-1 text-sm">
-            <div className="flex justify-between"><dt className="text-ink-muted">Daily</dt><dd className="font-semibold">{formatMinutes(d.dailyTargetMinutes)}</dd></div>
-            <div className="flex justify-between"><dt className="text-ink-muted">Weekly (Mon–Sun)</dt><dd className="font-semibold">{formatMinutes(d.weeklyTargetMinutes)}</dd></div>
-          </dl>
-          <p className="mt-3 text-xs text-ink-muted">Change them in Settings → Study targets, or per week in Study Planner.</p>
-        </Card>
-        <Card>
-          <SyllabusCoverageCard />
-        </Card>
-        <Card>
-          <CardTitle>Last backup</CardTitle>
-          {d.lastBackup ? (
-            <p className="mt-3 text-sm">
-              {new Date(d.lastBackup.createdAt).toLocaleString('en-IN')} <Badge className="ml-1">{d.lastBackup.reason}</Badge>
-            </p>
-          ) : (
-            <p className="mt-3 text-sm text-ink-muted">No backups yet.</p>
-          )}
-          <Link to="/settings/backup" className="mt-3 inline-block text-sm font-semibold text-primary underline">Backup & restore</Link>
-        </Card>
-      </div>
+  const onDragEnd = (e: DragEndEvent) => {
+    if (!e.over || e.active.id === e.over.id) return;
+    const cur = [...layout];
+    const from = cur.findIndex((c) => c.id === e.active.id);
+    const to = cur.findIndex((c) => c.id === e.over!.id);
+    const [m] = cur.splice(from, 1);
+    cur.splice(to, 0, m!);
+    setDraft(cur);
+  };
+  const upd = (id: string, p: Partial<CardLayout>) => setDraft(layout.map((c) => (c.id === id ? { ...c, ...p } : c)));
 
-      <ReadinessKpis />
-      <TodayAndWeek />
-      <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3"><DueRevisionsCard /><TestsCard /><MainsCard /><InterviewCard /></div>
-
+  return (
+    <div>
+      <PageHeader
+        title="Command centre"
+        subtitle={`${d.cycleName ?? 'No active exam cycle'} · Today is ${formatDate(d.today)} (${d.timezone})`}
+        actions={
+          <div className="flex flex-wrap items-center gap-2">
+            <select aria-label="Dashboard view" className="h-8 rounded-theme border border-line bg-surface px-2 text-xs" value={view?.id ?? ''} onChange={(e) => { setDraft(null); setDefault.mutate({ id: e.target.value }); }} disabled={editing}>
+              {views.data?.map((v) => <option key={v.id} value={v.id}>{v.name}</option>)}
+            </select>
+            {editing ? (
+              <>
+                <Button size="sm" onClick={() => view && save.mutate({ id: view.id, name: view.name, dashboard: { cards: layout } }, { onSuccess: () => { setEditing(false); setDraft(null); } })}>Save layout</Button>
+                <Button size="sm" variant="ghost" onClick={() => setDraft(resolveLayout(builtIn?.dashboard.cards ?? []))}>Restore default</Button>
+                <Button size="sm" variant="ghost" onClick={() => { setEditing(false); setDraft(null); }}>Cancel</Button>
+              </>
+            ) : <Button size="sm" variant="secondary" onClick={() => setEditing(true)}>Customise</Button>}
+          </div>
+        }
+      />
+      {editing && (
+        <Card className="mb-4">
+          <p className="text-sm">Drag cards to reorder. Hidden cards stay off this view's dashboard; wide cards span the full row.</p>
+          <div className="mt-2 flex flex-wrap gap-2 text-xs">
+            {layout.map((c) => {
+              const meta = DASHBOARD_CARDS.find((x) => x.id === c.id)!;
+              return (
+                <span key={c.id} className={cn('flex items-center gap-2 rounded-full border px-3 py-1', c.visible ? 'border-primary/50' : 'border-line text-ink-muted')}>
+                  <label className="flex items-center gap-1"><input type="checkbox" checked={c.visible} onChange={(e) => upd(c.id, { visible: e.target.checked })} /> {meta.label}</label>
+                  {!meta.group && c.visible && <label className="flex items-center gap-1"><input type="checkbox" checked={c.wide} onChange={(e) => upd(c.id, { wide: e.target.checked })} /> wide</label>}
+                </span>
+              );
+            })}
+          </div>
+          {save.isError && <Notice tone="error">{errorMessage(save.error)}</Notice>}
+        </Card>
+      )}
+      <DndContext sensors={sensors} onDragEnd={onDragEnd}>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          {layout.filter((c) => c.visible).map((c) => {
+            const meta = DASHBOARD_CARDS.find((x) => x.id === c.id)!;
+            return <DraggableCard key={c.id} id={c.id} editing={editing} wide={c.wide} group={meta.group}>{render[c.id]}</DraggableCard>;
+          })}
+        </div>
+      </DndContext>
     </div>
   );
 }

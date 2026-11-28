@@ -152,12 +152,26 @@ export const EXPLORER_COLUMNS: { key: SortKey; label: string; width: number }[] 
 
 const cols = (visible: string[]) => EXPLORER_COLUMNS.map((c) => ({ key: c.key, visible: visible.includes(c.key), width: c.width })).sort((a, b) => Number(b.visible) - Number(a.visible) || visible.indexOf(a.key) - visible.indexOf(b.key));
 
+/** Dashboard card ids (D-110); a view lists the visible ones in order. */
+export const DASHBOARD_CARDS = [
+  { id: 'countdowns', label: 'Exam countdowns', group: true },
+  { id: 'readiness', label: 'Readiness & weak subjects', group: true },
+  { id: 'week', label: "Today's tasks, hours & weekly targets", group: true },
+  { id: 'revisions', label: 'Due revisions', group: false },
+  { id: 'tests', label: 'Mock tests', group: false },
+  { id: 'mains', label: 'Mains answers', group: false },
+  { id: 'interview', label: 'Interview prep', group: false },
+  { id: 'coverage', label: 'Syllabus coverage', group: false },
+  { id: 'targets', label: 'Study targets', group: false },
+  { id: 'backup', label: 'Last backup', group: false },
+] as const;
+
 /** The six default views (§19). Dashboard layouts are listed by card id. */
 export const DEFAULT_VIEWS: { name: string; state: ViewState; dashboard: { cards: { id: string; visible: boolean; wide: boolean }[] }; isDefault?: boolean }[] = [
-  { name: 'Essential', isDefault: true, state: { columns: cols(['subject', 'chapter', 'topic', 'status', 'completion', 'revision', 'weak']), sort: [{ key: 'subject', dir: 'asc' }], group: 'subject', filters: {} }, dashboard: { cards: ['countdowns', 'readiness', 'today', 'hours', 'revisions', 'coverage'].map((id) => ({ id, visible: true, wide: false })) } },
+  { name: 'Essential', isDefault: true, state: { columns: cols(['subject', 'chapter', 'topic', 'status', 'completion', 'revision', 'weak']), sort: [{ key: 'subject', dir: 'asc' }], group: 'subject', filters: {} }, dashboard: { cards: ['countdowns', 'readiness', 'week', 'revisions', 'coverage', 'targets', 'backup'].map((id) => ({ id, visible: true, wide: false })) } },
   { name: 'Detailed analysis', state: { columns: cols(EXPLORER_COLUMNS.map((c) => c.key)), sort: [{ key: 'subject', dir: 'asc' }], group: 'none', filters: {} }, dashboard: { cards: [] } },
-  { name: 'Prelims focus', state: { columns: cols(['subject', 'chapter', 'topic', 'status', 'mcqAccuracy', 'mcqAttempted', 'retention', 'weak']), sort: [{ key: 'mcqAccuracy', dir: 'asc' }], group: 'subject', filters: { stage: 'PRELIMS' } }, dashboard: { cards: ['countdowns', 'readiness', 'tests', 'coverage', 'revisions', 'hours'].map((id) => ({ id, visible: true, wide: false })) } },
-  { name: 'Mains focus', state: { columns: cols(['subject', 'chapter', 'topic', 'papers', 'status', 'mainsAverage', 'mainsAnswers', 'retention']), sort: [{ key: 'mainsAverage', dir: 'asc' }], group: 'subject', filters: { stage: 'MAINS' } }, dashboard: { cards: ['countdowns', 'readiness', 'mains', 'coverage', 'revisions', 'hours'].map((id) => ({ id, visible: true, wide: false })) } },
-  { name: 'Revision focus', state: { columns: cols(['subject', 'topic', 'revision', 'nextRevision', 'retention', 'lastStudied', 'weak']), sort: [{ key: 'nextRevision', dir: 'asc' }], group: 'revision', filters: { revision: ['OVERDUE', 'DUE_SOON', 'ON_SCHEDULE', 'PAUSED'] } }, dashboard: { cards: ['revisions', 'readiness', 'today', 'hours'].map((id) => ({ id, visible: true, wide: false })) } },
-  { name: 'Weekly performance', state: { columns: cols(['subject', 'chapter', 'topic', 'hours', 'lastStudied', 'mcqAccuracy', 'mainsAverage']), sort: [{ key: 'hours', dir: 'desc' }], group: 'subject', filters: {} }, dashboard: { cards: ['hours', 'today', 'readiness', 'tests', 'mains'].map((id) => ({ id, visible: true, wide: false })) } },
+  { name: 'Prelims focus', state: { columns: cols(['subject', 'chapter', 'topic', 'status', 'mcqAccuracy', 'mcqAttempted', 'retention', 'weak']), sort: [{ key: 'mcqAccuracy', dir: 'asc' }], group: 'subject', filters: { stage: 'PRELIMS' } }, dashboard: { cards: ['countdowns', 'readiness', 'tests', 'coverage', 'revisions', 'week'].map((id) => ({ id, visible: true, wide: false })) } },
+  { name: 'Mains focus', state: { columns: cols(['subject', 'chapter', 'topic', 'papers', 'status', 'mainsAverage', 'mainsAnswers', 'retention']), sort: [{ key: 'mainsAverage', dir: 'asc' }], group: 'subject', filters: { stage: 'MAINS' } }, dashboard: { cards: ['countdowns', 'readiness', 'mains', 'coverage', 'revisions', 'week'].map((id) => ({ id, visible: true, wide: false })) } },
+  { name: 'Revision focus', state: { columns: cols(['subject', 'topic', 'revision', 'nextRevision', 'retention', 'lastStudied', 'weak']), sort: [{ key: 'nextRevision', dir: 'asc' }], group: 'revision', filters: { revision: ['OVERDUE', 'DUE_SOON', 'ON_SCHEDULE', 'PAUSED'] } }, dashboard: { cards: ['revisions', 'readiness', 'week'].map((id) => ({ id, visible: true, wide: false })) } },
+  { name: 'Weekly performance', state: { columns: cols(['subject', 'chapter', 'topic', 'hours', 'lastStudied', 'mcqAccuracy', 'mainsAverage']), sort: [{ key: 'hours', dir: 'desc' }], group: 'subject', filters: {} }, dashboard: { cards: ['week', 'readiness', 'tests', 'mains'].map((id) => ({ id, visible: true, wide: false })) } },
 ];
