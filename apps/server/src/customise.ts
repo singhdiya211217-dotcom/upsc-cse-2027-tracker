@@ -249,13 +249,16 @@ export async function search(prisma: PrismaClient, q: string) {
     prisma.dafEntry.findMany({ where: { isPrivate: false, title: like }, take, include: { section: true } }),
     prisma.question.findMany({ where: { OR: [{ text: like }, { ref: like }] }, take }),
   ]);
+  // Timestamps show as local dates; date-only columns are already local.
+  const tz = (await profile(prisma)).timezone;
+  const local = (x: Date) => localDateString(x, tz);
   const d = (x: Date) => S(x);
   const groups = [
     { type: 'Subjects', items: subjects.map((x) => ({ id: x.id, title: x.name, detail: 'Subject', link: `/syllabus/subject/${x.key}` })) },
     { type: 'Papers', items: papers.map((x) => ({ id: x.id, title: x.name, detail: x.code, link: '/syllabus/mapping' })) },
     { type: 'Chapters & topics', items: nodes.map((x) => ({ id: x.id, title: x.title, detail: `${x.subject.name}${x.parent ? ` › ${x.parent.title}` : ''}`, link: x.revisionTrack ? `/revision/topic/${x.id}` : `/syllabus/subject/${x.subject.key}` })) },
     { type: 'Resources', items: resources.map((x) => ({ id: x.id, title: x.name, detail: x.type.replace(/_/g, ' ').toLowerCase(), link: `/resources/r/${x.id}` })) },
-    { type: 'Activities', items: sessions.map((x) => ({ id: x.id, title: x.description ?? 'Study session', detail: d(x.startedAt), link: '/tracker/log' })) },
+    { type: 'Activities', items: sessions.map((x) => ({ id: x.id, title: x.description ?? 'Study session', detail: local(x.startedAt), link: '/tracker/log' })) },
     { type: 'Tasks', items: tasks.map((x) => ({ id: x.id, title: x.title, detail: d(x.plannedDate), link: `/planner?date=${d(x.plannedDate)}` })) },
     { type: 'Tests & practice', items: [...sets.map((x) => ({ id: x.id, title: x.name, detail: `${x.kind === 'TEST' ? 'Prelims test' : 'Practice'} · ${d(x.date)}`, link: `/prelims/set/${x.id}` })), ...mainsPapers.map((x) => ({ id: x.id, title: x.name, detail: `Mains paper · ${d(x.date)}`, link: `/mains/paper/${x.id}` }))] },
     { type: 'Mains answers', items: mainsAnswers.map((x) => ({ id: x.id, title: x.question.slice(0, 90), detail: d(x.date), link: `/mains/answer/${x.id}` })) },

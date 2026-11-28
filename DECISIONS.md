@@ -120,4 +120,5 @@ Approved decisions are not re-asked. To change one, add a new entry that superse
 | D-115 | 2026-11-28 | Exports **ask where to save** each time, starting in Documents\UPSC-Exports and remembering the last folder |  |
 | D-116 | 2026-11-28 | Automatic backup **daily** on app open (if none that day), **keep the latest 14** automatic; manual and pre-migration backups never auto-deleted | Backups remain plain gzipped JSON, not encrypted. |
 | D-117 | 2026-11-28 | Global search opens with **Ctrl+K** (or a top-bar icon) from anywhere; private DAF entries excluded unless revealed |  |
+| D-118 | 2026-11-28 | Alert rules and backup settings are stored as app settings (JSON) rather than an AlertRule table. The "everything" export is a **dated folder** (CSVs + backup + README) rather than a zip, so no zip library is needed. The daily automatic backup runs when the window opens (not inside server start-up), and is serialised on the server | Same behaviour as planned, fewer dependencies. |
 | D-030 | 2026-11-28 | Fonts bundled offline: Mukta and Baloo 2 (Ek Type), Poppins (Indian Type Foundry), Yatra One | Indian type foundries suit the requested direction. |

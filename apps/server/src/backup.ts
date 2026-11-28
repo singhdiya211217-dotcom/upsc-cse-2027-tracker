@@ -204,7 +204,16 @@ export function verifyBackup(path: string) {
  * D-116: one automatic ('scheduled') backup per local day; keep the newest
  * `keep` automatic ones. Manual and pre-migration backups are never pruned.
  */
-export async function autoBackup(opts: { connectionString: string; backupDir: string; appVersion: string; today: string; localDate: (iso: string) => string; keep: number }) {
+let autoLock: Promise<unknown> = Promise.resolve();
+
+/** Serialised: concurrent calls (e.g. a reload racing the first load) never create two backups for one day. */
+export function autoBackup(opts: Parameters<typeof autoBackupOnce>[0]): ReturnType<typeof autoBackupOnce> {
+  const run = autoLock.then(() => autoBackupOnce(opts), () => autoBackupOnce(opts));
+  autoLock = run.catch(() => undefined);
+  return run;
+}
+
+async function autoBackupOnce(opts: { connectionString: string; backupDir: string; appVersion: string; today: string; localDate: (iso: string) => string; keep: number }) {
   const autos = listBackups(opts.backupDir).filter((b) => b.reason === 'scheduled').sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   let created: BackupInfo | null = null;
   if (!autos.some((b) => opts.localDate(b.createdAt) === opts.today)) {

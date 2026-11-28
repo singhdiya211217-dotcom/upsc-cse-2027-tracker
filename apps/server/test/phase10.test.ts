@@ -196,4 +196,13 @@ describe('backups (D-116)', () => {
     expect(v.rows).toBeGreaterThan(0);
     expect(existsSync(dir)).toBe(true);
   });
+
+  it('two automatic backups requested at the same moment create only one', async () => {
+    const dir = join(root, 'race');
+    mkdirSync(dir, { recursive: true });
+    const opts = { connectionString: app.db.connectionString, backupDir: dir, appVersion: 'test', today: '2026-12-05', localDate: () => '2026-12-05', keep: 14 };
+    const [x, y] = await Promise.all([autoBackup(opts), autoBackup(opts)]);
+    expect([x.created, y.created].filter(Boolean)).toHaveLength(1);
+    expect(listBackups(dir).filter((b) => b.reason === 'scheduled')).toHaveLength(1);
+  });
 });

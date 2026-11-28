@@ -123,6 +123,23 @@ Resource, ResourceUnit (unitType: CHAPTER/SECTION/PAGE/VIDEO, one denominator pe
 - **Linked topics** (D-047, D-050): within a scope, one representative per group is kept (the GS topic before History Optional), complete if any member is.
 - **Papers** (D-043): subject defaults, then each node's adds and excludes applied down the tree.
 
+**Customisation, alerts and exports as implemented in Phase 10** (`packages/core/src/explorer.ts`, `packages/core/src/alerts.ts`):
+
+- **Explorer rows:** one per leaf topic.
+  - Revision state comes from the topic's own track or its nearest ancestor's: overdue = next revision before today; due soon = within 3 days; paused = track not active.
+  - Retention = latest check on the topic; resources = links on the topic or any ancestor; MCQs = question attempts + topic tallies; Mains = mean normalised % of marked answers; hours = stopped sessions linked to the topic.
+  - Weak = the D-078 MCQ rule or the D-070 retention rule.
+- **Filters, sorting and grouping** are shared by the table and the exports, so an export has exactly the rows on screen. Nulls sort last.
+- **Views** store columns (visible, order, width), sort (up to 5), grouping, filters and a dashboard layout. Six are built in; they can be edited and restored, but not deleted.
+- **Bulk actions** go through the normal services, so every change is audited individually, plus one bulk audit entry with selected / done / skipped counts.
+- **Alerts:** one per issue key (type + target).
+  - Lifecycle: new → active; snoozed until a date, then active again; dismissed until the evidence goes away; resolved when the evidence disappears; a resolved alert that recurs becomes active again.
+  - Windows notifications: at most one a day, listing active alerts not yet notified.
+- **CSV:** UTF-8 with BOM and RFC 4180 quoting. Text starting with =, +, -, @, tab or CR is prefixed with an apostrophe; numbers are left as numbers.
+- **Excel:** one sheet per table, header row frozen, YYYY-MM-DD values written as real dates.
+- **Everything export:** a dated folder of CSVs for every dataset, a full backup and a README (D-118).
+- **Automatic backups:** one per local day, serialised so concurrent calls can't create two. Only automatic backups are pruned, keeping the newest 14. Verify = checksum + row counts.
+
 **Readiness, weak areas and recommendations as implemented in Phase 9** (`packages/core/src/readiness.ts`, `apps/server/src/analytics.ts`):
 
 - **Score** = Σ(weight × value) ÷ Σ(weight) over components with enough evidence (value known and evidence ≥ minimum). Missing weight is never filled in.

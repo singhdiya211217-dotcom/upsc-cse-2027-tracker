@@ -55,7 +55,11 @@ export function Explorer() {
   const dragCol = useRef<string | null>(null);
 
   const view = viewsQ.data?.find((v) => v.id === viewId) ?? viewsQ.data?.find((v) => v.isDefault) ?? viewsQ.data?.[0];
-  useEffect(() => { if (view && (!state || viewId !== view.id)) { setViewId(view.id); setState(structuredClone(view.state)); setPage(1); } }, [view?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Load a view's saved state whenever a different view is chosen (or after it is restored).
+  const [loadedId, setLoadedId] = useState<string | null>(null);
+  useEffect(() => {
+    if (view && (loadedId !== view.id || !state)) { setViewId(view.id); setLoadedId(view.id); setState(structuredClone(view.state)); setPage(1); setSelected(new Set()); }
+  }, [view?.id, loadedId, state]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const filtered = useMemo(() => (rowsQ.data && state ? sortRows(applyFilters(rowsQ.data, state.filters), state.sort) : []), [rowsQ.data, state]);
   if (rowsQ.isPending || viewsQ.isPending || !state) return <Spinner label="Loading every topic…" />;
@@ -103,7 +107,7 @@ export function Explorer() {
         {dirty && <Badge tone="warning">unsaved changes</Badge>}
         <Button size="sm" variant="secondary" onClick={() => view && saveView.mutate({ id: view.id, name: view.name, state })} disabled={!dirty}>Save view</Button>
         <Button size="sm" variant="ghost" onClick={() => { const name = window.prompt('Name for the new view'); if (name) saveView.mutate({ name, state, dashboard: view?.dashboard }, { onSuccess: (r) => setViewId(r.id) }); }}>Save as new…</Button>
-        {view?.isSystem ? <Button size="sm" variant="ghost" onClick={() => resetView.mutate({ id: view.id }, { onSuccess: () => setState(null) })}>Restore default</Button> : view && <Button size="sm" variant="ghost" onClick={() => { if (window.confirm(`Delete the view “${view.name}”?`)) delView.mutate({ id: view.id }, { onSuccess: () => setViewId(null) }); }}>Delete view</Button>}
+        {view?.isSystem ? <Button size="sm" variant="ghost" onClick={() => resetView.mutate({ id: view.id }, { onSuccess: () => void qc.invalidateQueries({ queryKey: trpc.customise.views.queryKey() }).then(() => setLoadedId(null)) })}>Restore default</Button> : view && <Button size="sm" variant="ghost" onClick={() => { if (window.confirm(`Delete the view “${view.name}”?`)) delView.mutate({ id: view.id }, { onSuccess: () => setViewId(null) }); }}>Delete view</Button>}
         <span className="mx-1 h-6 border-l border-line" />
         <label className="flex items-center gap-1 text-xs">Group by <select aria-label="Group by" className={sel} value={state.group} onChange={(e) => setState({ ...state, group: e.target.value as GroupKey })}>{(['none', 'subject', 'chapter', 'status', 'revision', 'priority'] as const).map((g) => <option key={g} value={g}>{g}</option>)}</select></label>
         <div className="relative">
@@ -167,7 +171,7 @@ export function Explorer() {
           </thead>
           <tbody>
             {groups.map((g) => (
-              <GroupRows key={g.key} label={g.label} grouped={state.group !== 'none'} count={filtered.filter((r) => groupRows([r], state.group)[0]!.label === g.label).length}>
+              <GroupRows key={g.key} label={state.group === 'revision' ? REV_LABEL[g.label] ?? g.label : state.group === 'status' ? STATUS_LABEL[g.label] ?? g.label : state.group === 'priority' ? (g.label === 'NONE' ? 'No priority' : g.label.toLowerCase()) : g.label} grouped={state.group !== 'none'} count={filtered.filter((r) => groupRows([r], state.group)[0]!.label === g.label).length}>
                 {g.rows.map((r) => (
                   <tr key={r.id} className={cn('border-t border-line/50', selected.has(r.id) && 'bg-primary/10')}>
                     <td className="p-2"><input type="checkbox" aria-label={`Select ${r.topic}`} checked={selected.has(r.id)} onChange={(e) => { const n = new Set(selected); if (e.target.checked) n.add(r.id); else n.delete(r.id); setSelected(n); }} /></td>

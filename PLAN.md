@@ -22,7 +22,7 @@ Every phase follows this cycle: **inspect → plan → ask → recommend → sho
 
 ---
 
-## Phase 10 — Customisation, alerts and exports (decisions D-110…D-117; awaiting go-ahead)
+## Phase 10 — Customisation, alerts and exports (✅ delivered 2026-11-28 — awaiting your review; decisions D-110…D-118)
 
 ### Objective
 

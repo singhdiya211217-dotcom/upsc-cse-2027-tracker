@@ -15,8 +15,31 @@ _Last updated: 2026-11-28_
 | 7 — Mains & History Optional | ✅ Approved 2026-11-28 |
 | 8 — Interview preparation | ✅ Approved 2026-11-28 |
 | 9 — Analytics, readiness & recommendations | ✅ Approved 2026-11-28 |
-| 10 — Customisation, alerts & exports | Planned (D-110…D-117) — awaiting go-ahead |
-| 11 | Not started |
+| 10 — Customisation, alerts & exports | **Delivered — awaiting your review and approval** |
+| 11 — Final QA, packaging & handover | Next (plan to be presented) |
+
+## Phase 10 checklist
+
+- [x] Core: explorer filters / sort / group shared with exports, six default views, dashboard card ids, eight alert rules with thresholds and evidence, alert lifecycle, CSV escaping with formula-injection protection
+- [x] Migration 0011: SavedView, Alert (one row per issue). Alert rules and backup settings kept as settings (D-118). New dependencies: exceljs (offline .xlsx) and the official Tauri notification plugin (Rust shell compiles)
+- [x] Syllabus → Topic explorer: every topic with status, checklist %, difficulty, priority, revision state, next revision, retention, resources, MCQs, Mains, hours, last studied, weak; show / hide, drag to reorder, resize columns; sort (Shift for more); group; 13 filters; paged
+- [x] Saved views: six built-in (edit, restore), save, save as new, delete custom, default view; each also carries a dashboard layout
+- [x] Bulk actions: manual status, priority, difficulty, start revising, move revisions, add to planner, link resource. Counts shown and audited
+- [x] Ctrl+K global search across subjects, papers, chapters / topics, resources, activities, tasks, tests, Mains answers, MCQ questions, interview questions, non-private DAF entries and notes
+- [x] Dashboard: Customise mode with drag to reorder, show / hide, wide; save per view; restore default; switch view
+- [x] Alerts: top-bar bell with count; centre with active / snoozed & dismissed / history; snooze 1 / 3 / 7 days, dismiss, show again; Settings → Alert rules (switches + thresholds + notifications)
+- [x] Exports: Settings → Exports for 10 datasets (CSV / Excel / printable PDF) with a date range; explorer export of exactly the shown rows and columns; everything export; private DAF entries never in CSVs
+- [x] Backups: automatic daily (keep 14, editable), Verify button per backup, restore preview (existing)
+- [x] Tests: 263 passing (8 new core, 12 new integration)
+- [x] Checked in the sandbox: explorer 2,995 topics → Revision focus (2 topics, its own columns and grouping) → Prelims focus (2,569) → weak only (1) → bulk priority on 2 rows ("Done for 2 of 2") → export to .xlsx read back (same 2 rows and columns, frozen header) → Ctrl+K search → alerts (3 active) → snooze → bell 2 → dashboard: hide a card, save, restore default → printable report without app chrome → backup verify ✓ → alert rules page
+- [x] Fixed during the demo: switching views kept the old view's state; group headings showed raw codes; session dates in search were UTC instead of local; two automatic backups could be created by simultaneous requests (now serialised, with a test)
+
+### Phase 10 known limitations
+
+- Dashboard drag-to-reorder and column drag / resize were built but not exercised by hand in the small preview pane. Show / hide, save and restore were checked.
+- Windows notifications and the native Save dialog only work in the packaged desktop app (Phase 11). In the browser sandbox a path box is used instead and notifications are skipped.
+- The PDF is the printable report plus Windows' "Microsoft Print to PDF". I opened the report but not the system print dialog.
+- Search returns up to 6–12 results per type.
 
 ## Phase 9 checklist
 
