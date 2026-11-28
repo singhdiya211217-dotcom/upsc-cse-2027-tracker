@@ -7,8 +7,10 @@ import { z } from 'zod';
 import { APP_VERSION, backupDirOf, type AppContext } from './app.js';
 import { createBackup, listBackups, readBackup, restoreBackup } from './backup.js';
 import { log } from './log.js';
-import { seedStructure } from './seed.js';
+import { ensureOptionalPaperLinks, seedStructure } from './seed.js';
 import * as imp from './syllabusImport.js';
+import * as ed from './syllabusEditor.js';
+import { loadSnapshot, pathOf } from './syllabusData.js';
 
 export interface TrpcContext {
   app: AppContext;
@@ -299,6 +301,7 @@ const syllabusImportRouter = t.router({
       if (check.problemCount) throw new imp.ImportError(`${check.problemCount} row(s) still need attention before finalising.`);
       const backup = await createBackup({ connectionString: ctx.app.db.connectionString, backupDir: await backupDirOf(ctx.app), reason: 'pre-import', appVersion: APP_VERSION });
       const result = await imp.finalise(ctx.app.prisma, input.source);
+      await ensureOptionalPaperLinks(ctx.app.prisma);
       log('info', 'Import finalised', { source: input.source, nodes: result.created, backup: backup.fileName });
       return { ...result, backup: backup.fileName };
     }),
@@ -324,6 +327,266 @@ const syllabusRouter = t.router({
   }),
 });
 
+// ───────────────────────── Syllabus editor & coverage (Phase 2B) ─────────────────────────
+
+const id = z.string().uuid();
+const paperCode = z.string().regex(/^(PRE|MAINS)_[A-Z0-9]+$/);
+const scopeSchema = z.object({
+  subjectKey: z.string().max(60).optional(),
+  rootId: id.optional(),
+  paperCode: paperCode.optional(),
+  stage: z.enum(['PRELIMS', 'MAINS']).optional(),
+});
+
+async function editorCall<T>(fn: () => Promise<T>): Promise<T> {
+  try {
+    return await fn();
+  } catch (err) {
+    if (err instanceof ed.EditorError) throw new TRPCError({ code: 'BAD_REQUEST', message: err.message });
+    throw err;
+  }
+}
+
+const metric = (m: { kind: 'value'; value: number; numerator: number; denominator: number } | { kind: 'no-data'; reason: string }) =>
+  m.kind === 'value' ? { kind: 'value' as const, value: m.value } : m;
+
+const editorRouter = t.router({
+  papers: procedure.query(async ({ ctx }) => {
+    const s = await loadSnapshot(ctx.app.prisma);
+    return s.papers.map((p) => ({ code: p.code, name: p.name, stage: p.stage.kind }));
+  }),
+
+  /** Coverage for every subject plus overall, per stage and per paper. */
+  overview: procedure.query(async ({ ctx }) => {
+    const s = await loadSnapshot(ctx.app.prisma);
+    const sum = (scope: Parameters<typeof s.coverage>[0]) => {
+      const c = s.coverage(scope);
+      return { completion: metric(c.completion), partial: metric(c.partial), leafCount: c.leafCount, completeCount: c.completeCount };
+    };
+    return {
+      overall: sum({}),
+      stages: { PRELIMS: sum({ stage: 'PRELIMS' }), MAINS: sum({ stage: 'MAINS' }) },
+      papers: s.papers.map((p) => ({ code: p.code, name: p.name, ...sum({ paperCode: p.code }) })),
+      subjects: s.subjects.map((sub) => ({
+        key: sub.key,
+        name: sub.name,
+        isOptional: sub.isOptional,
+        weight: sub.weight === null ? null : Number(sub.weight),
+        papers: s.subjectPapers[sub.key] ?? [],
+        nodeCount: s.nodes.filter((n) => n.subjectKey === sub.key).length,
+        ...sum({ subjectKey: sub.key }),
+      })),
+      flaggedCount: s.nodes.filter((n) => n.reviewStatus === 'FLAGGED').length,
+    };
+  }),
+
+  /** A subject's tree with per-node progress, papers and weights. */
+  subjectTree: procedure.input(z.object({ subjectKey: z.string().min(1).max(60) })).query(async ({ ctx, input }) => {
+    const s = await loadSnapshot(ctx.app.prisma);
+    const subject = s.subjects.find((x) => x.key === input.subjectKey);
+    if (!subject) throw new TRPCError({ code: 'NOT_FOUND', message: 'Unknown subject' });
+    const cov = s.coverage({ subjectKey: input.subjectKey });
+    const share = new Map(cov.rows.map((r) => [r.id, r]));
+    const nodes = s.nodes.filter((n) => n.subjectKey === input.subjectKey);
+    // Aggregate leaf shares bottom-up: subtree completion = Σ complete share / Σ share.
+    const agg = new Map<string, { total: number; complete: number; partial: number; leaves: number; done: number }>();
+    const visit = (nid: string): { total: number; complete: number; partial: number; leaves: number; done: number } => {
+      const kids = s.childrenOf.get(nid) ?? [];
+      let a = { total: 0, complete: 0, partial: 0, leaves: 0, done: 0 };
+      if (!kids.length) {
+        const r = share.get(nid);
+        if (r) a = { total: r.share, complete: r.complete ? r.share : 0, partial: r.share * (r.complete ? 1 : r.fraction ?? 0), leaves: 1, done: r.complete ? 1 : 0 };
+      } else for (const k of kids) {
+        const c = visit(k.id);
+        a = { total: a.total + c.total, complete: a.complete + c.complete, partial: a.partial + c.partial, leaves: a.leaves + c.leaves, done: a.done + c.done };
+      }
+      agg.set(nid, a);
+      return a;
+    };
+    for (const n of nodes.filter((x) => x.parentId === null)) visit(n.id);
+    const explicit = new Map<string, { code: string; excluded: boolean }[]>();
+    for (const l of s.links) if (nodes.some((n) => n.id === l.nodeId)) (explicit.get(l.nodeId) ?? explicit.set(l.nodeId, []).get(l.nodeId)!).push({ code: l.paper.code, excluded: l.excluded });
+    return {
+      subject: { key: subject.key, name: subject.name, weight: subject.weight === null ? null : Number(subject.weight), papers: s.subjectPapers[subject.key] ?? [] },
+      completion: metric(cov.completion),
+      partial: metric(cov.partial),
+      nodes: nodes.map((n) => {
+        const a = agg.get(n.id) ?? { total: 0, complete: 0, partial: 0, leaves: 0, done: 0 };
+        const leaf = s.isLeaf(n.id);
+        const c = leaf ? s.completionOf(n.id) : null;
+        return {
+          id: n.id,
+          parentId: n.parentId,
+          kind: n.kind,
+          title: n.title,
+          originalTitle: n.originalTitle,
+          priority: n.priority,
+          difficulty: n.difficulty,
+          reviewStatus: n.reviewStatus,
+          sourceKind: n.sourceKind,
+          sourcePage: n.sourcePage,
+          weight: n.weight === null ? null : Number(n.weight),
+          leaf,
+          leafCount: a.leaves,
+          doneCount: a.done,
+          completion: a.total > 0 ? (a.complete / a.total) * 100 : null,
+          partial: a.total > 0 ? (a.partial / a.total) * 100 : null,
+          status: leaf ? s.statusOf(n.id) : null,
+          checklist: c ? { done: c.done, applicable: c.applicable, mandatoryDone: c.mandatoryDone, mandatoryApplicable: c.mandatoryApplicable } : null,
+          papers: [...(s.papersByNode.get(n.id) ?? [])],
+          explicitPapers: explicit.get(n.id) ?? [],
+          linked: s.groupOf.has(n.id),
+        };
+      }),
+    };
+  }),
+
+  /** Everything about one topic for the detail panel. */
+  topic: procedure.input(z.object({ id })).query(async ({ ctx, input }) => {
+    const s = await loadSnapshot(ctx.app.prisma);
+    const n = s.nodeById.get(input.id);
+    if (!n) throw new TRPCError({ code: 'NOT_FOUND', message: 'Topic not found' });
+    const leaf = s.isLeaf(n.id);
+    const p = s.progressByNode.get(n.id);
+    const group = s.groupOf.get(n.id);
+    const linked = group ? [...s.groupOf.entries()].filter(([nid, g]) => g === group && nid !== n.id).map(([nid]) => ({ id: nid, path: pathOf(s, nid), subject: s.nodeById.get(nid)?.subjectKey })) : [];
+    // Where each effective paper comes from.
+    const ancestors: typeof n[] = [];
+    for (let cur = n.parentId ? s.nodeById.get(n.parentId) : undefined; cur; cur = cur.parentId ? s.nodeById.get(cur.parentId) : undefined) ancestors.unshift(cur);
+    const chain = [...ancestors, n];
+    const origin = (code: string) => {
+      let from = (s.subjectPapers[n.subjectKey] ?? []).includes(code) ? 'subject' : null;
+      for (const a of chain) {
+        const l = s.links.find((x) => x.nodeId === a.id && x.paper.code === code);
+        if (l) from = l.excluded ? null : a.id === n.id ? 'here' : `inherited:${a.title}`;
+      }
+      return from;
+    };
+    return {
+      id: n.id,
+      subjectKey: n.subjectKey,
+      path: pathOf(s, n.id),
+      title: n.title,
+      originalTitle: n.originalTitle,
+      description: n.description,
+      notes: n.notes,
+      priority: n.priority,
+      difficulty: n.difficulty,
+      kind: n.kind,
+      reviewStatus: n.reviewStatus,
+      source: { kind: n.sourceKind, file: n.sourceFile, page: n.sourcePage, ref: n.sourceRef, text: n.sourceText },
+      weight: n.weight === null ? null : Number(n.weight),
+      leaf,
+      childCount: (s.childrenOf.get(n.id) ?? []).length,
+      papers: s.papers.map((pp) => {
+        const here = s.links.find((l) => l.nodeId === n.id && l.paper.code === pp.code);
+        return { code: pp.code, name: pp.name, effective: (s.papersByNode.get(n.id) ?? new Set()).has(pp.code), override: here ? (here.excluded ? 'exclude' : 'add') : null, origin: origin(pp.code) };
+      }),
+      checklist: leaf ? s.checklistOf(n.id) : [],
+      completion: leaf ? s.completionOf(n.id) : null,
+      status: leaf ? s.statusOf(n.id) : null,
+      manualStatus: p?.manualStatus ?? null,
+      override: p?.manualComplete ?? null,
+      overrideReason: p?.overrideReason ?? null,
+      firstStudiedAt: p?.firstStudiedAt?.toISOString() ?? null,
+      linked,
+    };
+  }),
+
+  /** Coverage with a full drill-down: every included topic, its share, and its state. */
+  coverage: procedure.input(scopeSchema).query(async ({ ctx, input }) => {
+    const s = await loadSnapshot(ctx.app.prisma);
+    const c = s.coverage(input);
+    const titleOf = (nid: string) => s.nodeById.get(nid)?.title ?? '?';
+    return {
+      completion: c.completion,
+      partial: c.partial,
+      leafCount: c.leafCount,
+      completeCount: c.completeCount,
+      completeShare: c.completeWeight,
+      rows: c.rows
+        .map((r) => ({
+          id: r.id,
+          subject: s.subjects.find((x) => x.key === r.subjectKey)?.name ?? r.subjectKey,
+          path: pathOf(s, r.id).slice(0, -1).join(' › '),
+          title: titleOf(r.id),
+          sharePct: r.share * 100,
+          complete: r.complete,
+          fractionPct: r.fraction === null ? null : r.fraction * 100,
+          linked: r.linkedIds.map(titleOf),
+        }))
+        .sort((a, b) => Number(b.complete) - Number(a.complete) || b.sharePct - a.sharePct),
+    };
+  }),
+
+  search: procedure.input(z.object({ q: z.string().min(2).max(100) })).query(async ({ ctx, input }) => {
+    const nodes = await ctx.app.prisma.syllabusNode.findMany({
+      where: { deletedAt: null, title: { contains: input.q, mode: 'insensitive' } },
+      take: 40,
+      include: { subject: true },
+      orderBy: { sortOrder: 'asc' },
+    });
+    return nodes.map((n) => ({ id: n.id, title: n.title, subject: n.subject.name, subjectKey: n.subject.key }));
+  }),
+
+  trash: procedure.query(({ ctx }) => ed.trash(ctx.app.prisma)),
+  checklistTemplate: procedure.query(async ({ ctx }) => {
+    const tpl = await ctx.app.prisma.checklistTemplate.findFirst({ where: { isDefault: true }, include: { items: { where: { retiredAt: null }, orderBy: { sortOrder: 'asc' } } } });
+    return tpl?.items.map((i) => ({ id: i.id, label: i.label, mandatory: i.mandatory, appliesTo: i.appliesTo })) ?? [];
+  }),
+
+  // ── mutations ──
+  create: procedure
+    .input(z.object({ subjectKey: z.string().min(1).max(60), parentId: id.nullable(), title: z.string().min(1).max(500), index: z.number().int().min(0).optional(), asGroup: z.boolean().optional() }))
+    .mutation(({ ctx, input }) => editorCall(() => ed.createNode(ctx.app.prisma, input))),
+  update: procedure
+    .input(z.object({
+      id,
+      title: z.string().min(1).max(500).optional(),
+      description: z.string().max(5000).nullable().optional(),
+      notes: z.string().max(20000).nullable().optional(),
+      priority: z.enum(['LOW', 'MEDIUM', 'HIGH', 'CRITICAL']).nullable().optional(),
+      difficulty: z.number().int().min(1).max(5).nullable().optional(),
+    }))
+    .mutation(({ ctx, input }) => editorCall(() => ed.updateNode(ctx.app.prisma, input))),
+  move: procedure
+    .input(z.object({ id, parentId: id.nullable(), index: z.number().int().min(0), subjectKey: z.string().max(60).optional() }))
+    .mutation(({ ctx, input }) => editorCall(() => ed.moveNode(ctx.app.prisma, input))),
+  delete: procedure.input(z.object({ id })).mutation(({ ctx, input }) => editorCall(() => ed.deleteNode(ctx.app.prisma, input.id))),
+  restore: procedure.input(z.object({ id })).mutation(({ ctx, input }) => editorCall(() => ed.restoreNode(ctx.app.prisma, input.id))),
+  setSubjectPapers: procedure
+    .input(z.object({ subjectKey: z.string().min(1).max(60), papers: z.array(paperCode).max(20) }))
+    .mutation(({ ctx, input }) => editorCall(() => ed.setSubjectPapers(ctx.app.prisma, input.subjectKey, input.papers))),
+  setNodePaper: procedure
+    .input(z.object({ id, paper: paperCode, mode: z.enum(['add', 'exclude', 'inherit']) }))
+    .mutation(({ ctx, input }) => editorCall(() => ed.setNodePaper(ctx.app.prisma, input.id, input.paper, input.mode))),
+  link: procedure.input(z.object({ ids: z.array(id).min(2).max(10) })).mutation(({ ctx, input }) => editorCall(() => ed.linkTopics(ctx.app.prisma, input.ids))),
+  unlink: procedure.input(z.object({ id })).mutation(({ ctx, input }) => editorCall(() => ed.unlinkTopic(ctx.app.prisma, input.id))),
+  setWeight: procedure
+    .input(z.object({ target: z.enum(['subject', 'node']), id: z.string().min(1).max(60), weight: z.number().min(0).max(1e6).nullable() }))
+    .mutation(({ ctx, input }) => editorCall(() => ed.setWeight(ctx.app.prisma, input))),
+  upsertTemplateItem: procedure
+    .input(z.object({ id: id.optional(), label: z.string().min(1).max(200), mandatory: z.boolean(), appliesTo: z.enum(['ALL', 'PRELIMS', 'MAINS']) }))
+    .mutation(({ ctx, input }) => editorCall(() => ed.upsertTemplateItem(ctx.app.prisma, input))),
+  retireTemplateItem: procedure.input(z.object({ id })).mutation(({ ctx, input }) => editorCall(() => ed.retireTemplateItem(ctx.app.prisma, input.id))),
+  reorderTemplateItems: procedure.input(z.object({ ids: z.array(id).max(100) })).mutation(({ ctx, input }) => editorCall(() => ed.reorderTemplateItems(ctx.app.prisma, input.ids))),
+  tick: procedure
+    .input(z.object({ nodeId: id, itemId: z.string().min(1).max(60), done: z.boolean() }))
+    .mutation(({ ctx, input }) => editorCall(() => ed.tick(ctx.app.prisma, input))),
+  addTopicItem: procedure
+    .input(z.object({ nodeId: id, label: z.string().min(1).max(200), mandatory: z.boolean(), appliesTo: z.enum(['ALL', 'PRELIMS', 'MAINS']) }))
+    .mutation(({ ctx, input }) => editorCall(() => ed.addTopicItem(ctx.app.prisma, input))),
+  setTopicItemHidden: procedure
+    .input(z.object({ nodeId: id, itemId: z.string().min(1).max(60), hidden: z.boolean() }))
+    .mutation(({ ctx, input }) => editorCall(() => ed.setTopicItemHidden(ctx.app.prisma, input))),
+  setManualStatus: procedure
+    .input(z.object({ nodeId: id, status: z.enum(['NEEDS_REVISION', 'WEAK', 'ON_HOLD']).nullable() }))
+    .mutation(({ ctx, input }) => editorCall(() => ed.setManualStatus(ctx.app.prisma, input.nodeId, input.status))),
+  setOverride: procedure
+    .input(z.object({ nodeId: id, complete: z.boolean().nullable(), reason: z.string().max(500).nullable() }))
+    .mutation(({ ctx, input }) => editorCall(() => ed.setOverride(ctx.app.prisma, input))),
+});
+
 const auditRouter = t.router({
   recent: procedure.input(z.object({ limit: z.number().int().min(1).max(200).default(50) })).query(({ ctx, input }) =>
     ctx.app.prisma.auditLog.findMany({ orderBy: { at: 'desc' }, take: input.limit }),
@@ -347,6 +610,7 @@ export const appRouter = t.router({
   audit: auditRouter,
   syllabusImport: syllabusImportRouter,
   syllabus: syllabusRouter,
+  editor: editorRouter,
 });
 
 export type AppRouter = typeof appRouter;

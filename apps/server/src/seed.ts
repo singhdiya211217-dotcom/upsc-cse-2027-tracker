@@ -51,17 +51,90 @@ const SUBJECTS: { key: string; name: string; isOptional?: boolean }[] = [
   { key: 'history-optional', name: 'History Optional', isOptional: true },
 ];
 
-// Master prompt §5 example checklist; mandatory flags are editable in Phase 2B.
-const DEFAULT_CHECKLIST: { label: string; mandatory: boolean }[] = [
-  { label: 'Read standard book', mandatory: true },
-  { label: 'Read coaching notes', mandatory: false },
-  { label: 'Make notes', mandatory: true },
-  { label: 'Understand concept', mandatory: true },
-  { label: 'Complete PYQs', mandatory: true },
-  { label: 'Complete MCQ practice', mandatory: false },
-  { label: 'Write a Mains answer', mandatory: false },
-  { label: 'Complete first revision', mandatory: false },
+// Master prompt §5 checklist with your mandatory/stage choices (DECISIONS D-044, D-045). Editable in Settings.
+type Scope = 'ALL' | 'PRELIMS' | 'MAINS';
+const DEFAULT_CHECKLIST: { label: string; mandatory: boolean; appliesTo: Scope }[] = [
+  { label: 'Read standard book', mandatory: true, appliesTo: 'ALL' },
+  { label: 'Read coaching notes', mandatory: false, appliesTo: 'ALL' },
+  { label: 'Make notes', mandatory: true, appliesTo: 'ALL' },
+  { label: 'Understand concept', mandatory: true, appliesTo: 'ALL' },
+  { label: 'Complete PYQs', mandatory: true, appliesTo: 'ALL' },
+  { label: 'Complete MCQ practice', mandatory: true, appliesTo: 'PRELIMS' },
+  { label: 'Write a Mains answer', mandatory: true, appliesTo: 'MAINS' },
+  { label: 'Complete first revision', mandatory: false, appliesTo: 'ALL' },
 ];
+
+/** Default subject → paper mapping (DECISIONS D-012). History Optional maps per paper node instead. */
+export const SUBJECT_PAPERS: Record<string, string[]> = {
+  history: ['PRE_GS1', 'MAINS_GS1'],
+  'indian-culture': ['PRE_GS1', 'MAINS_GS1'],
+  geography: ['PRE_GS1', 'MAINS_GS1'],
+  'indian-society': ['PRE_GS1', 'MAINS_GS1'],
+  polity: ['PRE_GS1', 'MAINS_GS2'],
+  'governance-social-justice': ['PRE_GS1', 'MAINS_GS2'],
+  'international-relations': ['PRE_GS1', 'MAINS_GS2'],
+  economy: ['PRE_GS1', 'MAINS_GS3'],
+  'science-tech': ['PRE_GS1', 'MAINS_GS3'],
+  'environment-ecology': ['PRE_GS1', 'MAINS_GS3'],
+  'internal-security': ['PRE_GS1', 'MAINS_GS3'],
+  'disaster-management': ['PRE_GS1', 'MAINS_GS3'],
+  ethics: ['MAINS_GS4'],
+  csat: ['PRE_CSAT'],
+  essay: ['MAINS_ESSAY'],
+};
+
+/**
+ * One-time seed steps for databases created before a decision existed. Each
+ * step runs once (tracked in AppSetting "seed.steps") and never overwrites a
+ * later change you made.
+ */
+async function runSeedSteps(prisma: PrismaClient) {
+  const key = 'seed.steps';
+  const row = await prisma.appSetting.findUnique({ where: { key } });
+  const done = new Set<string>(Array.isArray(row?.value) ? (row!.value as string[]) : []);
+  const mark = async (step: string) => {
+    done.add(step);
+    await prisma.appSetting.upsert({ where: { key }, update: { value: [...done] }, create: { key, value: [...done] } });
+  };
+
+  if (!done.has('checklist-v2')) {
+    const tpl = await prisma.checklistTemplate.findUnique({ where: { name: 'Default topic checklist' }, include: { items: true } });
+    if (tpl) {
+      for (const d of DEFAULT_CHECKLIST) {
+        const item = tpl.items.find((i) => i.label === d.label);
+        if (item) await prisma.checklistTemplateItem.update({ where: { id: item.id }, data: { mandatory: d.mandatory, appliesTo: d.appliesTo } });
+      }
+    }
+    await mark('checklist-v2');
+  }
+
+  if (!done.has('mapping-v1')) {
+    const papers = await prisma.paper.findMany({ where: { stage: { cycle: { isActive: true } } } });
+    const paperId = new Map(papers.map((p) => [p.code, p.id]));
+    for (const [subjectKey, codes] of Object.entries(SUBJECT_PAPERS)) {
+      const subject = await prisma.subject.findUnique({ where: { key: subjectKey }, include: { paperLinks: true } });
+      if (!subject || subject.paperLinks.length) continue;
+      for (const c of codes) {
+        const pid = paperId.get(c);
+        if (pid) await prisma.subjectPaperLink.create({ data: { subjectId: subject.id, paperId: pid } });
+      }
+    }
+    await mark('mapping-v1');
+  }
+}
+
+/** History Optional Paper I/II nodes map to Optional Paper I/II (D-012). Safe to call repeatedly. */
+export async function ensureOptionalPaperLinks(prisma: PrismaClient) {
+  const subject = await prisma.subject.findUnique({ where: { key: 'history-optional' } });
+  if (!subject) return;
+  const papers = await prisma.paper.findMany({ where: { code: { in: ['MAINS_OPT1', 'MAINS_OPT2'] }, stage: { cycle: { isActive: true } } } });
+  const byCode = new Map(papers.map((p) => [p.code, p.id]));
+  for (const [title, code] of [['Paper I', 'MAINS_OPT1'], ['Paper II', 'MAINS_OPT2']] as const) {
+    const node = await prisma.syllabusNode.findFirst({ where: { subjectId: subject.id, parentId: null, title, deletedAt: null }, include: { stageLinks: true } });
+    const pid = byCode.get(code);
+    if (node && pid && node.stageLinks.length === 0) await prisma.topicStageLink.create({ data: { nodeId: node.id, paperId: pid } });
+  }
+}
 
 const asDate = (d: string | null) => (d ? new Date(`${d}T00:00:00Z`) : null);
 
@@ -114,4 +187,6 @@ export async function seedStructure(prisma: PrismaClient): Promise<void> {
       });
     }
   });
+  await runSeedSteps(prisma);
+  await ensureOptionalPaperLinks(prisma);
 }
