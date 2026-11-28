@@ -107,8 +107,9 @@ export const MODULES: ModuleDef[] = [
   {
     key: 'analytics', label: 'Analytics', path: '/analytics', illustration: 'Kite',
     sidebar: [
-      { slug: '', label: 'Readiness', phase: '9', description: 'Prelims, Mains and Interview readiness with every component explained.' },
-      { slug: 'weaknesses', label: 'Weak areas', phase: '9', description: 'Evidence-based weak subjects, topics and recommendations.' },
+      { slug: '', label: 'Readiness' },
+      { slug: 'weaknesses', label: 'Weak areas & recommendations' },
+      { slug: 'charts', label: 'Charts' },
     ],
   },
   {
@@ -126,6 +127,7 @@ export const MODULES: ModuleDef[] = [
       { slug: 'coaching', label: 'Coaching' },
       { slug: 'revision', label: 'Revision' },
       { slug: 'prelims', label: 'Prelims' },
+      { slug: 'readiness', label: 'Readiness' },
       { slug: 'activity', label: 'Change history' },
     ],
   },

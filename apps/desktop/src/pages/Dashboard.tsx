@@ -17,13 +17,39 @@ function formatDate(d: string) {
   return new Date(`${d}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
-/** Cards whose data does not exist yet. They say so plainly and name the phase. */
-const WAITING: { title: string; phase: string; illus: IllustrationName; text: string }[] = [
-  { title: 'Prelims readiness', phase: '9', illus: 'Rangoli', text: 'Insufficient data.' },
-  { title: 'Mains readiness', phase: '9', illus: 'PeacockFeather', text: 'Insufficient data.' },
-  { title: 'Interview readiness', phase: '9', illus: 'Diya', text: 'Insufficient data.' },
-  { title: 'Weak subjects', phase: '9', illus: 'BookStack', text: 'Needs practice and revision records.' },
-];
+const READY_ILLUS: Record<string, IllustrationName> = { PRELIMS: 'Rangoli', MAINS: 'PeacockFeather', INTERVIEW: 'Diya' };
+const READY_TEXT = { INSUFFICIENT: 'Insufficient data', PROVISIONAL: 'Provisional', READY: 'Based on enough evidence' } as const;
+
+/** The three readiness scores and weak subjects (Phase 9). Each opens its calculation. */
+function ReadinessKpis() {
+  const trpc = useTRPC();
+  const q = useQuery(trpc.analytics.glance.queryOptions());
+  if (q.isPending) return <Spinner label="Working out readiness…" />;
+  if (q.isError) return <Notice tone="error">{errorMessage(q.error)}</Notice>;
+  const g = q.data;
+  return (
+    <div className="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-4">
+      {(['PRELIMS', 'MAINS', 'INTERVIEW'] as const).map((s) => {
+        const x = g[s];
+        return (
+          <Link key={s} to="/analytics">
+            <Card className="flex h-full flex-col items-center gap-1 py-5 text-center hover:bg-surface-2">
+              <Illustration name={READY_ILLUS[s]!} size={44} />
+              <CardTitle className="text-sm">{s === 'PRELIMS' ? 'Prelims' : s === 'MAINS' ? 'Mains' : 'Interview'} readiness</CardTitle>
+              <p className="font-display text-3xl font-bold">{x.score === null ? '—' : Math.round(x.score)}</p>
+              <Badge tone={x.status === 'READY' ? 'success' : x.status === 'PROVISIONAL' ? 'warning' : 'muted'}>{READY_TEXT[x.status]}</Badge>
+              <p className="text-[11px] text-ink-muted">{Math.round(x.coveredWeight * 100)}% of the weight has evidence</p>
+            </Card>
+          </Link>
+        );
+      })}
+      <Card>
+        <div className="flex items-baseline justify-between"><CardTitle>Weak subjects</CardTitle><Link to="/analytics/weaknesses" className="text-xs font-semibold text-primary underline">Details</Link></div>
+        {g.weakSubjects.length === 0 ? <p className="mt-2 text-sm text-ink-muted">None from the current records.</p> : <ul className="mt-2 space-y-1 text-sm">{g.weakSubjects.map((w) => <li key={w.key} className="flex items-center justify-between gap-2"><Link to={`/syllabus/subject/${w.key}`} className="truncate hover:underline">{w.subject}</Link><Badge tone={w.level === 'WEAK' ? 'warning' : 'muted'}>{w.level === 'WEAK' ? 'weak' : 'watch'}</Badge></li>)}</ul>}
+      </Card>
+    </div>
+  );
+}
 
 /** Real overall / Prelims / Mains coverage with drill-down (Phase 2B). */
 function SyllabusCoverageCard() {
@@ -271,20 +297,10 @@ export function Dashboard() {
         </Card>
       </div>
 
+      <ReadinessKpis />
       <TodayAndWeek />
       <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3"><DueRevisionsCard /><TestsCard /><MainsCard /><InterviewCard /></div>
 
-      <h2 className="mb-3 mt-8 font-display text-lg font-semibold">Waiting for data</h2>
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        {WAITING.map((w) => (
-          <Card key={w.title} className="flex flex-col items-center gap-2 py-6 text-center">
-            <Illustration name={w.illus} size={56} />
-            <CardTitle className="text-sm">{w.title}</CardTitle>
-            <p className="text-xs text-ink-muted">{w.text}</p>
-            <Badge>Phase {w.phase}</Badge>
-          </Card>
-        ))}
-      </div>
     </div>
   );
 }

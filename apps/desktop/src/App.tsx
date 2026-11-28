@@ -9,7 +9,9 @@ import { makeTrpcClient, TRPCProvider, useTRPC } from './lib/trpc';
 import { MODULES } from './modules';
 import { ComingSoon } from './pages/ComingSoon';
 import { Dashboard } from './pages/Dashboard';
-import { ActivitySettings, AppearanceSettings, BackupSettings, CoachingSettings, ExamCycleSettings, RegionSettings, RevisionSettings, PrelimsSettings, TargetsSettings } from './pages/settings';
+import { ActivitySettings, AppearanceSettings, BackupSettings, CoachingSettings, ExamCycleSettings, RegionSettings, RevisionSettings, PrelimsSettings, ReadinessSettings, TargetsSettings } from './pages/settings';
+import { ReadinessPage, WeakPage } from './pages/analytics/Readiness';
+import { ChartsPage } from './pages/analytics/Charts';
 import { SetsPage } from './pages/prelims/Sets';
 import { SetEditorRoute } from './pages/prelims/SetEditor';
 import { QuestionBank } from './pages/prelims/Bank';
@@ -86,6 +88,10 @@ const BUILT: Record<string, ReactNode> = {
   'interview/questions': <QuestionsPage />,
   'interview/notes': <NotesPage />,
   'interview/mocks': <MocksPage />,
+  'analytics/': <ReadinessPage />,
+  'analytics/weaknesses': <WeakPage />,
+  'analytics/charts': <ChartsPage />,
+  'settings/readiness': <ReadinessSettings />,
 };
 
 function ThemeSync() {

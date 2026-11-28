@@ -7,3 +7,4 @@ export { TargetsSettings } from './Targets';
 export { CoachingSettings } from './Coaching';
 export { RevisionSettings } from './Revision';
 export { PrelimsSettings } from './Prelims';
+export { ReadinessSettings } from './Readiness';
