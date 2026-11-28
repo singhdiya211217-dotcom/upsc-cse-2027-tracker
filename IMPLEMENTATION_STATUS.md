@@ -10,8 +10,8 @@ _Last updated: 2026-11-28_
 | 2B — Syllabus editor, mapping, weights, checklists, completion | ✅ Approved 2026-11-28 |
 | 3 — Resources | ✅ Approved 2026-11-28 |
 | 4 — Timer, activity log, planner, calendar | ✅ Approved 2026-11-28 |
-| 5 — Revision & retention | **Delivered — awaiting your review and approval** |
-| 6 — Prelims practice & tests | Next (plan to be presented) |
+| 5 — Revision & retention | ✅ Approved 2026-11-28 |
+| 6 — Prelims practice & tests | Planned (D-074…D-081) — awaiting go-ahead |
 | 7–11 | Not started |
 
 ## Phase 5 checklist

@@ -22,7 +22,72 @@ Every phase follows this cycle: **inspect → plan → ask → recommend → sho
 
 ---
 
-## Phase 5 — Revision and retention (✅ delivered 2026-11-28 — awaiting your review; decisions D-064…D-073)
+## Phase 6 — Prelims practice and tests (decisions D-074…D-081; awaiting go-ahead)
+
+### Objective
+
+Record every MCQ practice session, PYQ and mock test you actually take, from your coaching material and UPSC papers. Score each test with its own marking scheme. See accuracy, net score and weak topics, and drill down from any number to the questions and attempts behind it. The app never invents questions or results.
+
+### Scope
+
+1. **Practice sets** (Prelims Practice → MCQs & PYQs)
+   - A practice set is one sitting: a date, a source (coaching, PYQ year, book, other), its time and the topics it covered.
+   - Each set can be recorded either way (D-074):
+     - **Summary:** correct, incorrect and skipped counts per topic.
+     - **Question by question:** each question with subject, paper, topic, source, difficulty, type, correct answer, your answer, result (Correct / Incorrect / Skipped), mistake type and confidence (D-077). Time is kept per set, not per question.
+   - PYQs carry their year and paper. Practising one again records a new attempt, and earlier attempts are kept.
+2. **Question records** (D-075: text, options and explanation are optional — paste them for mistakes you want to re-attempt)
+   - Kept in a personal question bank, linked to syllabus topics, with every attempt over time.
+   - Repeated mistakes: the same question answered wrong more than once, or the same mistake type recurring in a topic.
+3. **Tests and mocks** (Prelims Practice → Tests & mocks)
+   - Types: sectional, full-length GS-I, CSAT and custom.
+   - Each test stores its name, date, source, marking scheme, maximum marks, question count, time allowed and taken, correct / incorrect / skipped, and marks.
+   - Subject-wise performance is entered as counts per subject, or derived from questions when you enter them one by one.
+   - Upcoming tests can be scheduled. They appear on the Calendar, in Today and on the Dashboard ("Upcoming mock tests"), and become a result once you record them.
+4. **Marking schemes** (D-076: UPSC GS-I +2 / −2⁄3 / 0 over 100 Qs = 200; CSAT +2.5 / −5⁄6 / 0 over 80 Qs = 200, qualifying at 33%)
+   - Named schemes: marks for a correct answer, negative marks for a wrong one, marks for unanswered.
+   - Every test picks its scheme and can override it. Changing a scheme later never rescores old tests silently: each test stores the values it was scored with.
+   - Net score = correct × plus − incorrect × minus + unanswered × blank. Accuracy ignores negative marking and skipped questions.
+   - CSAT also shows its qualifying status against your threshold.
+5. **Analytics** (Prelims Practice → Analytics)
+   - Accuracy, net score and the correct / incorrect / skipped ratio.
+   - Accuracy by subject, topic, difficulty, source and PYQ year, plus trends by week and by test. Repeated mistakes and weak topics (below 50% with at least 10 attempts, both editable, D-078).
+   - Every number opens the list of attempts behind it.
+   - Difficulty is a filter only; it never changes a score.
+6. **Connections**
+   - Time spent can go into your study hours as an MCQ practice or Mock test session, added automatically when you record a set with minutes, unless you timed it with the timer (D-079).
+   - Topic-level MCQ results are **offered** as retention checks for topics that have a revision track: one click, never automatic (D-080).
+   - The subject page's "MCQ accuracy" card and the Dashboard's "Upcoming mock tests" card become live.
+
+### Data model (migration 0007)
+
+- **MarkingScheme**: name, plus, minus, blank, default flag.
+- **PracticeSet**: kind (practice / test), test type, name, date, source, PYQ year, paper, scheme snapshot (plus / minus / blank), max marks, question count, minutes allowed / taken, status (scheduled / done), linked study session, notes.
+- **PracticeTally**: set, subject or topic, correct / incorrect / skipped. Used for summary entry and subject-wise results.
+- **Question**: subject, paper, topic, source, PYQ year, difficulty, type, correct option, optional text, options and explanation (D-075), question type from UPSC-style presets you can extend (D-081), notes.
+- **QuestionAttempt**: question, set, your answer, result, seconds, attempted on, mistake type and confidence (D-077).
+- Every edit is audited. Deleting a set keeps nothing hidden: its attempts go with it, after a confirm.
+
+### Calculation rules (`packages/core`, tested)
+
+- Accuracy = correct ÷ (correct + incorrect) × 100. Skipped questions are excluded, and 0 attempted shows "Insufficient data".
+- Net score = Σ by the test's stored scheme. % of max = net ÷ max × 100 (can be negative).
+- Results come from questions when entered one by one, otherwise from tallies. Counts must add up to the question count, and anything else is flagged, never guessed.
+- Weak topic = accuracy below the threshold with at least the minimum number of attempts (D-078).
+- Trends use Monday–Sunday weeks in IST.
+
+### Tests
+
+- Core: accuracy (skipped excluded, no data), net score with fractional negatives (e.g. −0.66), the count consistency check, the weak rule, aggregation from questions versus tallies.
+- Integration: question-by-question and summary sets, a scheme change not rescoring old tests, a PYQ re-attempt keeping history, a scheduled test becoming done, time counted once in hours, and drill-down returning exactly the attempts behind a number.
+
+### Exit criterion
+
+Attempts and tests persist, marking is correct, and analytics drill down to the records.
+
+---
+
+## Phase 5 — Revision and retention (✅ approved 2026-11-28; decisions D-064…D-073)
 
 ### Objective
 
