@@ -22,6 +22,81 @@ Every phase follows this cycle: **inspect → plan → ask → recommend → sho
 
 ---
 
+## Phase 2B — Syllabus editor, mapping, weights, checklists, completion (proposed; awaiting approval)
+
+### Objective
+
+Make the finalised syllabus a living, editable structure, and make **coverage numbers real and explainable**. Every percentage can be opened to show the topics, weights, numerator and denominator behind it.
+
+### Scope
+
+1. **Syllabus tree editor** (Syllabus → Syllabus tree)
+   - Add, rename, edit description/notes/priority/difficulty, and delete. Delete is soft and goes to a recoverable Trash; progress is kept.
+   - Drag-and-drop (dnd-kit) to reorder and to move under another parent within the subject. "Move to…" for other subjects.
+   - Expand/collapse and search. A filter for "flagged on import" so the leftovers from 2A can be cleaned up.
+   - Ids never change on rename or move, so history and progress stay attached. Every change is audited.
+2. **Stage mapping** (Syllabus → Stage mapping)
+   - Links from a node to papers (Prelims GS-I, CSAT, Essay, GS I–IV, Optional I/II).
+   - The default rule D-012 is applied on first use; you can override it at any level (see Q1).
+   - The view shows each node's effective papers, where they come from (inherited or set here), and bulk change for a selection.
+   - **One topic, one progress record**, however many papers it maps to.
+3. **Equivalence links:** link a GS topic and a History Optional topic as "the same topic" (D-016), and unlink them. Linked topics are counted once in overall coverage (see Q4).
+4. **Weights** (Syllabus → Weights)
+   - Weights can be set at subject, chapter and topic level, and are normalised within each parent.
+   - Suggested defaults are shown (see Q3). You can edit or reset them; no official UPSC importance is invented.
+5. **Checklists** (Syllabus → Checklists)
+   - Edit the template: items, mandatory flags, order, and which stage an item applies to (see Q2).
+   - Per-topic additions and removals. Ticking items with dates.
+   - Partial progress (all items) is shown separately from binary completion (mandatory items).
+6. **Completion engine** (`packages/core`, pure and unit-tested):
+   - topic completion, from mandatory items or an audited manual override
+   - checklist fraction
+   - weighted syllabus completion: overall, per subject, per paper and per stage
+   - shared-topic de-duplication
+   - empty-data handling ("No topics yet", never 0 %)
+7. **Topic status**
+   - Not Started, In Progress and Completed are derived from the checklist.
+   - Needs Revision, Weak and On Hold are set manually and show on top of the derived status.
+   - Manual "mark complete / not complete" needs a short reason and is audited.
+   - Study time never completes a topic.
+8. **Subject pages** (Syllabus → Subjects → a subject)
+   - Totals and the completed / in-progress / not-started split. Weighted completion with a **"how is this calculated?"** drill-down. Partial checklist progress.
+   - An expandable, filterable, sortable chapter/topic table (TanStack Table).
+   - Hours, MCQ and Mains columns say which phase fills them (4, 6, 7). No fake numbers.
+9. **Dashboard:** the Syllabus card shows real overall coverage with its drill-down.
+10. **History Optional pages:** the same progress and checklists per unit and subtopic.
+
+### Data model changes (migration 0003)
+
+- `SyllabusNode`: `weight` (nullable = use default) and `path` (for fast subtree queries).
+- `TopicStageLink`: `inherited` vs `explicit` semantics, plus an `excluded` flag so a child can opt out of an inherited paper.
+- `TopicChecklistItem`: created lazily, only when you tick or customise. The template applies to every leaf topic without writing about 25k rows.
+- `ChecklistTemplateItem`: `appliesTo` (all / prelims / mains).
+- `NodeEquivalence`: shared-progress semantics, depending on Q4.
+
+### Calculation rules (to be documented in SPEC.md and tested)
+
+| Metric | Rule |
+|---|---|
+| Completion unit | Leaf topics: nodes without children. Groups and chapters derive from their leaves. |
+| Leaf complete | All mandatory checklist items that apply to the leaf's stages are ticked, **or** a manual override says so |
+| Syllabus completion | Σ(effective leaf weight × complete) / Σ(effective leaf weight). The effective weight is the product of normalised weights down the path. |
+| Partial progress | The same formula with the checklist fraction instead of 0/1 |
+| Stage / paper coverage | The same formula restricted to leaves mapped to that stage/paper |
+| Shared topics | An equivalence group counts once overall |
+
+### Tests
+
+- Core formulas: weights normalisation, missing weights, empty subjects, overrides, shared topics, stage filters, deleted and moved nodes.
+- Server integration: move/reorder/delete/restore keep progress; inheritance and overrides; checklist ticks; audit entries.
+- UI checks in the sandbox: drag-and-drop, drill-down numbers match the records.
+
+### Exit criterion
+
+The syllabus is editable, mapping and weights work, checklists drive completion, and every coverage number opens to its underlying topics and formula.
+
+---
+
 ## Phase 2A — Syllabus ingestion & import review (✅ delivered 2026-11-28 — awaiting your review)
 
 ### Objective
