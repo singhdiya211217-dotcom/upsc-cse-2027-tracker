@@ -151,6 +151,10 @@ model SyllabusNode {
   sourcePage     Int?
   /// e.g. "Paper II · Unit 9 · original line"
   sourceRef      String?
+  /// The raw source line(s) this node came from (import traceability)
+  sourceText     String?
+  /// Import item this node was created from, if any
+  importItem     ImportItem?
   reviewStatus   ReviewStatus         @default(APPROVED)
   deletedAt      DateTime?            @db.Timestamptz(3)
   stageLinks     TopicStageLink[]
@@ -270,6 +274,74 @@ model TopicProgress {
   firstStudiedAt   DateTime?    @db.Timestamptz(3)
   createdAt        DateTime     @default(now()) @db.Timestamptz(3)
   updatedAt        DateTime     @updatedAt @db.Timestamptz(3)
+}
+
+// ───────────────────────── Syllabus import (Phase 2A) ─────────────────────────
+
+/// One per source document. Re-loading a newer import file updates items in place.
+model ImportBatch {
+  id            String       @id @default(uuid()) @db.Uuid
+  source        SourceKind   @unique
+  sourceFile    String
+  parserVersion String
+  /// SHA-256 of the import file last loaded
+  fileChecksum  String
+  stats         Json
+  loadedAt      DateTime     @db.Timestamptz(3)
+  finalizedAt   DateTime?    @db.Timestamptz(3)
+  items         ImportItem[]
+  createdAt     DateTime     @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime     @updatedAt @db.Timestamptz(3)
+}
+
+enum ImportDecision {
+  PENDING
+  APPROVED
+  FLAGGED
+  REJECTED
+}
+
+/// A proposed syllabus row awaiting review. The parser's proposal and your
+/// decisions are stored side by side, so re-parsing never overwrites decisions.
+model ImportItem {
+  id              String         @id @default(uuid()) @db.Uuid
+  batchId         String         @db.Uuid
+  batch           ImportBatch    @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  /// Stable parser key (same source position → same key)
+  key             String
+  subjectKey      String
+  parentKey       String?
+  kind            NodeKind
+  proposedTitle   String
+  originalTitle   String?
+  sourceFile      String
+  sourcePage      Int?
+  sourceRef       String
+  rawText         String
+  sortOrder       Float
+  /// Parser flags: [{ code, detail }]
+  flags           Json
+  decision        ImportDecision @default(PENDING)
+  editedTitle     String?
+  editedParentKey String?
+  /// Set when this row was merged into another row (it is then hidden)
+  mergedIntoKey   String?
+  /// Created by you with "Split"
+  isUserCreated   Boolean        @default(false)
+  splitFromKey    String?
+  rejectReason    String?
+  note            String?
+  /// The latest import file no longer contains this row
+  staleSince      DateTime?      @db.Timestamptz(3)
+  decidedAt       DateTime?      @db.Timestamptz(3)
+  nodeId          String?        @unique @db.Uuid
+  node            SyllabusNode?  @relation(fields: [nodeId], references: [id], onDelete: SetNull)
+  createdAt       DateTime       @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime       @updatedAt @db.Timestamptz(3)
+
+  @@unique([batchId, key])
+  @@index([batchId, parentKey])
+  @@index([batchId, decision])
 }
 
 // ───────────────────────── Audit ─────────────────────────

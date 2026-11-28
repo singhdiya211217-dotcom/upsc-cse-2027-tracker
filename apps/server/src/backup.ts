@@ -17,7 +17,7 @@ export const BACKUP_FORMAT = 'upsc-tracker-backup';
 export const BACKUP_VERSION = 1;
 const EXT = '.upscbak.json.gz';
 
-export type BackupReason = 'manual' | 'pre-migration' | 'pre-restore' | 'scheduled';
+export type BackupReason = 'manual' | 'pre-migration' | 'pre-restore' | 'pre-import' | 'scheduled';
 
 export interface BackupFile {
   format: typeof BACKUP_FORMAT;

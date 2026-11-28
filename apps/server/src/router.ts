@@ -8,6 +8,7 @@ import { APP_VERSION, backupDirOf, type AppContext } from './app.js';
 import { createBackup, listBackups, readBackup, restoreBackup } from './backup.js';
 import { log } from './log.js';
 import { seedStructure } from './seed.js';
+import * as imp from './syllabusImport.js';
 
 export interface TrpcContext {
   app: AppContext;
@@ -247,6 +248,68 @@ const backupRouter = t.router({
   }),
 });
 
+const sourceKey = z.enum(['COMPILATION', 'HISTORY_OPTIONAL', 'OFFICIAL']);
+const rowKey = z.string().regex(/^[0-9a-f]{16}$/);
+
+/** Map import-domain errors to user-facing BAD_REQUEST errors. */
+async function importCall<T>(fn: () => Promise<T>): Promise<T> {
+  try {
+    return await fn();
+  } catch (err) {
+    if (err instanceof imp.ImportError) throw new TRPCError({ code: 'BAD_REQUEST', message: err.message });
+    throw err;
+  }
+}
+
+const syllabusImportRouter = t.router({
+  status: procedure.query(({ ctx }) => imp.status(ctx.app.prisma, imp.defaultImportDir())),
+  load: procedure.input(z.object({ source: sourceKey })).mutation(({ ctx, input }) =>
+    importCall(() => imp.loadSource(ctx.app.prisma, imp.defaultImportDir(), input.source)),
+  ),
+  subjects: procedure.input(z.object({ source: sourceKey })).query(({ ctx, input }) => importCall(() => imp.subjects(ctx.app.prisma, input.source))),
+  rows: procedure
+    .input(z.object({ source: sourceKey, subjectKey: z.string().min(1).max(60) }))
+    .query(({ ctx, input }) => importCall(() => imp.subjectRows(ctx.app.prisma, input.source, input.subjectKey))),
+  approve: procedure.input(z.object({ source: sourceKey, keys: z.array(rowKey).min(1).max(5000) })).mutation(({ ctx, input }) =>
+    importCall(() => imp.approve(ctx.app.prisma, input.source, input.keys)),
+  ),
+  approveClean: procedure
+    .input(z.object({ source: sourceKey, subjectKey: z.string().min(1).max(60), rootKey: rowKey.nullable() }))
+    .mutation(({ ctx, input }) => importCall(() => imp.approveClean(ctx.app.prisma, input.source, input.subjectKey, input.rootKey))),
+  flag: procedure.input(z.object({ source: sourceKey, key: rowKey, note: z.string().max(1000).nullable() })).mutation(({ ctx, input }) =>
+    importCall(() => imp.flag(ctx.app.prisma, input.source, input.key, input.note)),
+  ),
+  rename: procedure.input(z.object({ source: sourceKey, key: rowKey, title: z.string().min(1).max(1000) })).mutation(({ ctx, input }) =>
+    importCall(() => imp.rename(ctx.app.prisma, input.source, input.key, input.title)),
+  ),
+  reject: procedure
+    .input(z.object({ source: sourceKey, key: rowKey, reason: z.string().trim().min(1, 'Give a short reason').max(500), withChildren: z.boolean() }))
+    .mutation(({ ctx, input }) => importCall(() => imp.reject(ctx.app.prisma, input.source, input.key, input.reason, input.withChildren))),
+  indent: procedure.input(z.object({ source: sourceKey, key: rowKey })).mutation(({ ctx, input }) => importCall(() => imp.indent(ctx.app.prisma, input.source, input.key))),
+  outdent: procedure.input(z.object({ source: sourceKey, key: rowKey })).mutation(({ ctx, input }) => importCall(() => imp.outdent(ctx.app.prisma, input.source, input.key))),
+  mergeNext: procedure.input(z.object({ source: sourceKey, key: rowKey })).mutation(({ ctx, input }) => importCall(() => imp.mergeNext(ctx.app.prisma, input.source, input.key))),
+  split: procedure
+    .input(z.object({ source: sourceKey, key: rowKey, parts: z.array(z.string().max(1000)).min(2).max(30) }))
+    .mutation(({ ctx, input }) => importCall(() => imp.split(ctx.app.prisma, input.source, input.key, input.parts))),
+  undo: procedure.input(z.object({ source: sourceKey, key: rowKey })).mutation(({ ctx, input }) => importCall(() => imp.undo(ctx.app.prisma, input.source, input.key))),
+  finaliseCheck: procedure.input(z.object({ source: sourceKey })).query(({ ctx, input }) => importCall(() => imp.finaliseCheck(ctx.app.prisma, input.source))),
+  finalise: procedure.input(z.object({ source: sourceKey })).mutation(({ ctx, input }) =>
+    importCall(async () => {
+      const check = await imp.finaliseCheck(ctx.app.prisma, input.source);
+      if (check.problemCount) throw new imp.ImportError(`${check.problemCount} row(s) still need attention before finalising.`);
+      const backup = await createBackup({ connectionString: ctx.app.db.connectionString, backupDir: await backupDirOf(ctx.app), reason: 'pre-import', appVersion: APP_VERSION });
+      const result = await imp.finalise(ctx.app.prisma, input.source);
+      log('info', 'Import finalised', { source: input.source, nodes: result.created, backup: backup.fileName });
+      return { ...result, backup: backup.fileName };
+    }),
+  ),
+  sourceLines: procedure
+    .input(z.object({ source: sourceKey, page: z.number().int().min(1).max(2000) }))
+    .query(({ input }) => imp.sourceLines(imp.defaultImportDir(), input.source, input.page)),
+  pdfStatus: procedure.query(({ ctx }) => imp.sourcePdfStatus(ctx.app.paths.dataDir)),
+  installPdfs: procedure.mutation(({ ctx }) => imp.installSourcePdfs(ctx.app.paths.dataDir)),
+});
+
 const auditRouter = t.router({
   recent: procedure.input(z.object({ limit: z.number().int().min(1).max(200).default(50) })).query(({ ctx, input }) =>
     ctx.app.prisma.auditLog.findMany({ orderBy: { at: 'desc' }, take: input.limit }),
@@ -268,6 +331,7 @@ export const appRouter = t.router({
   exam: examRouter,
   backup: backupRouter,
   audit: auditRouter,
+  syllabusImport: syllabusImportRouter,
 });
 
 export type AppRouter = typeof appRouter;

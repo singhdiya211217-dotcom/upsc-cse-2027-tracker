@@ -1,5 +1,8 @@
 import { createHTTPServer } from '@trpc/server/adapters/standalone';
 import { timingSafeEqual } from 'node:crypto';
+import { createReadStream, existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { IMPORT_FILES, sourcesDir } from './syllabusImport.js';
 import type { Server } from 'node:http';
 import type { AppContext } from './app.js';
 import { log } from './log.js';
@@ -41,6 +44,21 @@ export function startHttp(app: AppContext, opts: { port: number; token: string }
       if (!tokenMatches(Array.isArray(token) ? token[0] : token, opts.token)) {
         res.statusCode = 401;
         res.end();
+        return;
+      }
+      // Source PDFs for the import page viewer (token-protected, whitelisted names only).
+      if (req.method === 'GET' && req.url?.startsWith('/files/source/')) {
+        const source = decodeURIComponent(req.url.slice('/files/source/'.length).split('?')[0] ?? '');
+        const entry = (IMPORT_FILES as Record<string, { pdf: string }>)[source];
+        const path = entry ? join(sourcesDir(app.paths.dataDir), entry.pdf) : null;
+        if (!path || !existsSync(path)) {
+          res.statusCode = 404;
+          res.end();
+          return;
+        }
+        res.setHeader('Content-Type', 'application/pdf');
+        res.setHeader('Cache-Control', 'no-store');
+        createReadStream(path).pipe(res);
         return;
       }
       next();
