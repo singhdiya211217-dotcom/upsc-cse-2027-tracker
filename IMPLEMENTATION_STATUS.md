@@ -13,8 +13,8 @@ _Last updated: 2026-11-28_
 | 5 — Revision & retention | ✅ Approved 2026-11-28 |
 | 6 — Prelims practice & tests | ✅ Approved 2026-11-28 |
 | 7 — Mains & History Optional | ✅ Approved 2026-11-28 |
-| 8 — Interview preparation | **Delivered — awaiting your review and approval** |
-| 9 — Analytics, readiness & recommendations | Next (plan to be presented) |
+| 8 — Interview preparation | ✅ Approved 2026-11-28 |
+| 9 — Analytics, readiness & recommendations | Planned (D-101…D-108) — awaiting go-ahead |
 | 10–11 | Not started |
 
 ## Phase 8 checklist

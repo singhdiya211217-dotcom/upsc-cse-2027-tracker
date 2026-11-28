@@ -103,4 +103,12 @@ Approved decisions are not re-asked. To change one, add a new entry that superse
 | D-098 | 2026-11-28 | Current-affairs issue notes use **structured fields**: background, viewpoints, way forward, your balanced view, sources and date |  |
 | D-099 | 2026-11-28 | New **Interview prep** activity type; a mock's duration is added to study hours automatically unless timed with the timer | Counted once. |
 | D-100 | 2026-11-28 | Mock improvement actions are **to-dos** that can be **sent to Today** | Same as D-086. |
+| D-101 | 2026-11-28 | Default readiness weights are **practice-led**: Prelims coverage 30 · MCQ 30 · mocks 25 · retention 15; Mains coverage 25 · answers 25 · papers 20 · self-eval 15 · retention 15; Interview mocks 35 · DAF 30 · knowledge 20 · communication 15 (editable) | A suggestion, not an official UPSC weighting. |
+| D-102 | 2026-11-28 | Practice components score **performance only** (accuracy / average % of max); volume is handled by evidence minimums | Keeps each number explainable. |
+| D-103 | 2026-11-28 | **Standard** evidence minimums: MCQs ≥ 100 attempted (90 days) · Prelims mocks ≥ 2 · Mains answers ≥ 10 marked · papers ≥ 2 · self-eval ≥ 10 rated answers · retention ≥ 10 tracked topics · interview mocks ≥ 2 · DAF ≥ 5 entries · questions ≥ 20 (editable) |  |
+| D-104 | 2026-11-28 | Readiness history is a **daily snapshot** (on app open or refresh); trends start from the first snapshot, nothing back-filled | Past scores never change when old records are edited. |
+| D-105 | 2026-11-28 | Recommendations can be **added to Today** or **dismissed for 7 days**; a dismissed one returns only if its evidence persists |  |
+| D-106 | 2026-11-28 | A subject / chapter is **weak** with **2+ different signals**, **watch** with one |  |
+| D-107 | 2026-11-28 | A readiness number is shown only when **≥ 50% of the weight** has enough evidence (Provisional until all components do); below that, "Insufficient data" |  |
+| D-108 | 2026-11-28 | Charts and heatmaps live in **Analytics → Charts**; the Dashboard adds the three readiness KPIs and weak subjects |  |
 | D-030 | 2026-11-28 | Fonts bundled offline: Mukta and Baloo 2 (Ek Type), Poppins (Indian Type Foundry), Yatra One | Indian type foundries suit the requested direction. |

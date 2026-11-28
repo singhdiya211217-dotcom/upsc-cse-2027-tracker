@@ -22,7 +22,69 @@ Every phase follows this cycle: **inspect → plan → ask → recommend → sho
 
 ---
 
-## Phase 8 — Interview preparation (✅ delivered 2026-11-28 — awaiting your review; decisions D-093…D-100)
+## Phase 9 — Analytics, readiness and recommendations (decisions D-101…D-108; awaiting go-ahead)
+
+### Objective
+
+Turn everything recorded in Phases 2–8 into three separate, explainable readiness scores (Prelims, Mains, Interview), evidence-based weak areas and recommendations, and the charts and heatmaps from the spec. Every number opens its components, formula and records. Missing evidence shows "Insufficient data" or "Provisional", never a made-up figure. Syllabus completion is not readiness.
+
+### Scope
+
+1. **Three readiness scores** (Analytics → Readiness), never combined into one.
+   - **Prelims:** weighted syllabus coverage (Prelims-mapped), MCQ practice, sectional / full mocks (GS-I; CSAT qualifying shown separately), retention and revision.
+   - **Mains:** weighted syllabus coverage (Mains-mapped), answer writing, self-evaluation, sectional / full papers, retention and revision.
+   - **Interview:** DAF completion, mock performance, knowledge preparation (questions ready, notes), communication and response evaluation.
+   - Each component is 0–100 with its own formula, evidence count and minimum evidence (standard minimums, editable, D-103). Weights are editable, documented and normalised. The defaults are practice-led (D-101): Prelims coverage 30 · MCQ 30 · mocks 25 · retention 15; Mains coverage 25 · answers 25 · papers 20 · self-evaluation 15 · retention 15; Interview mocks 35 · DAF 30 · knowledge 20 · communication 15. These are my suggestion, not official UPSC weights.
+   - Practice components score performance only (accuracy, average % of max). Volume is handled by the evidence minimums (D-102).
+   - The score's status is one of: **Insufficient data** (less than 50% of the weight has enough evidence, so no number is shown), **Provisional** (50% or more, with the missing components listed and their weight never filled in), or **Based on enough evidence** (D-107).
+   - Clicking a score shows every component, its weight, value, numerator and denominator, and its records.
+2. **Score history:** one snapshot per stage per day, taken when the app opens or you refresh. Trends start from the first snapshot and nothing is back-filled (D-104). Trends for Prelims and Mains readiness, with Interview shown as a KPI until a trend exists.
+3. **Weak areas** (Analytics → Weak areas)
+   - Weak subjects, papers, chapters and topics from evidence signals: low MCQ accuracy (D-078), repeated mistakes, poor retention (D-070), overdue revisions, low coverage, weak Mains dimensions, low paper / mock performance, and too little practice. A subject or chapter is **weak** with 2 or more different signals and **watch** with one (D-106).
+   - Each weak item lists the signals behind it, with links.
+4. **Recommendations:** one click adds a recommendation to Today; "not now" hides it for 7 days, and it returns only if the evidence is still there (D-105).
+   - Each one comes from a named rule with its evidence: revise a topic (overdue or weak retention), practise MCQs on a weak topic, revisit a resource linked to a weak topic, write another answer for a weak dimension or paper, schedule a retention check, or give more time to a subject below its share of hours.
+   - No recommendation is shown without its evidence.
+5. **Charts** (Analytics → Charts; the Dashboard adds the three readiness KPIs and weak subjects, D-108)
+   - Subject-wise completion bars, weekly study-hours trend, Prelims and Mains readiness trends, planned versus actual hours, time by subject, MCQ accuracy trend, revision completion trend, a chapter-wise progress heatmap, a monthly consistency heatmap, and mock-test score progression.
+   - Filters: this week, this month, last month, all time, custom range, subject, paper and stage.
+   - Charts read the database only. Empty data shows an empty state, not a fake curve.
+6. **Traceability:** every chart point, KPI and score opens the records behind it (sessions, attempts, answers, revisions, topics), reusing the drill-downs from Phases 2B–8.
+
+### Data model (migration 0010)
+
+- **ReadinessWeights** (per stage, per component; defaults D-101) and **EvidenceRules** (minimums, D-103).
+- **ReadinessSnapshot** (date, stage, score, status, components JSON; one per stage per day, D-104).
+- **RecommendationState** (rule + target key, dismissed until / added to plan), so dismissals and actions persist.
+
+### Calculation rules (`packages/core`, tested)
+
+- Component values (0–100):
+  - Coverage = the existing weighted completion for the stage (shared topics counted once).
+  - MCQ = accuracy over the window.
+  - Mocks / papers = average % of max.
+  - Answer writing = average normalised %.
+  - Self-evaluation = mean dimension rating ÷ 5 × 100.
+  - Retention = mean latest retention of tracked topics, combined with revisions done on time (60-day window).
+  - DAF = prepared %.
+  - Interview mocks = mean overall ÷ 5 × 100 (or marks %).
+  - Knowledge = questions ready %.
+  - Communication = communication / clarity / structure ÷ 5 × 100.
+- Score = Σ(weight × value) ÷ Σ(weight of components with enough evidence). The status and the missing weight are shown alongside.
+- Weak-subject and recommendation rules are pure functions over the same inputs, each returning its evidence.
+
+### Tests
+
+- Core: each component with no data, below minimum and enough data; normalised weights; status transitions; weak-subject rule; every recommendation rule, with and without evidence.
+- Integration: scores built from a realistic sandbox history; drill-down returning exactly the component inputs; snapshots and trend; a dismissed recommendation staying dismissed; chart endpoints returning only recorded data.
+
+### Exit criterion
+
+Scores are explainable, insufficient data is handled honestly, and metrics trace to records.
+
+---
+
+## Phase 8 — Interview preparation (✅ approved 2026-11-28; decisions D-093…D-100)
 
 ### Objective
 
