@@ -139,23 +139,25 @@ function SubjectHours({ subject }: { subject: string }) {
   );
 }
 
-/** MCQ accuracy for one subject (Phase 6); Mains joins in Phase 7. */
+/** MCQ accuracy (Phase 6) and Mains answers (Phase 7) for one subject. */
 function SubjectMcq({ subjectKey }: { subjectKey: string }) {
   const trpc = useTRPC();
   const subjects = useQuery(trpc.exam.subjects.queryOptions());
   const sid = subjects.data?.find((s) => s.key === subjectKey)?.id;
   const q = useQuery({ ...trpc.practice.subjectSummary.queryOptions({ subjectId: sid ?? '00000000-0000-0000-0000-000000000000' }), enabled: !!sid });
+  const m = useQuery({ ...trpc.mains.subjectSummary.queryOptions({ subjectId: sid ?? '00000000-0000-0000-0000-000000000000' }), enabled: !!sid });
+  const mainsLine = m.data ? (m.data.answers === 0 ? 'No Mains answers yet.' : `Mains: ${m.data.answers} answer${m.data.answers > 1 ? 's' : ''}${m.data.averagePercent === null ? '' : ` · average ${Math.round(m.data.averagePercent * 10) / 10}%`}`) : '';
   return (
     <Card className="p-4">
       <div className="flex items-baseline justify-between">
-        <p className="text-xs font-semibold uppercase tracking-wide text-ink-muted">MCQ accuracy</p>
+        <p className="text-xs font-semibold uppercase tracking-wide text-ink-muted">MCQ accuracy · Mains</p>
         <Link to="/prelims/analytics" className="text-xs text-primary underline">Analytics</Link>
       </div>
-      {!q.data ? <p className="mt-2 text-sm text-ink-muted">…</p> : q.data.records === 0 ? <p className="mt-2 text-sm text-ink-muted">No attempts recorded yet. Mains answers join in Phase 7.</p> : (
+      {!q.data ? <p className="mt-2 text-sm text-ink-muted">…</p> : q.data.records === 0 ? <><p className="mt-2 text-sm text-ink-muted">No MCQ attempts recorded yet.</p><p className="text-xs text-ink-muted">{mainsLine}</p></> : (
         <>
           <p className="mt-1 font-display text-2xl font-bold">{metricText(q.data.accuracy as Metric)}</p>
           <p className="text-xs text-ink-muted">{q.data.counts.correct} of {q.data.counts.correct + q.data.counts.incorrect} attempted · {q.data.counts.skipped} skipped{q.data.weakTopics ? ` · ${q.data.weakTopics} weak topic${q.data.weakTopics > 1 ? 's' : ''}` : ''}</p>
-          <p className="text-xs text-ink-muted">Mains answers join in Phase 7.</p>
+          <p className="text-xs text-ink-muted">{mainsLine}</p>
         </>
       )}
     </Card>

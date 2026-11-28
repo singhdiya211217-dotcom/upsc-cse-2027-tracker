@@ -81,8 +81,10 @@ export const MODULES: ModuleDef[] = [
   {
     key: 'mains', label: 'Mains Answer Writing', path: '/mains', illustration: 'PeacockFeather',
     sidebar: [
-      { slug: '', label: 'Answers', phase: '7', description: 'Answers, essays and test papers with nine-dimension self-evaluation.' },
-      { slug: 'tests', label: 'Test papers', phase: '7', description: 'Sectional and full-length Mains papers, normalised scores.' },
+      { slug: '', label: 'Answers' },
+      { slug: 'tests', label: 'Test papers' },
+      { slug: 'actions', label: 'Improvement actions' },
+      { slug: 'analytics', label: 'Analytics' },
     ],
   },
   {

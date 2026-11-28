@@ -107,12 +107,16 @@ function AddTask({ date, m }: { date: string; m: ReturnType<typeof usePlannerMut
 function TodayTests() {
   const trpc = useTRPC();
   const q = useQuery(trpc.practice.glance.queryOptions());
-  const todays = (q.data?.upcoming ?? []).filter((u) => u.date === q.data?.today);
+  const m = useQuery(trpc.mains.glance.queryOptions());
+  const todays = [
+    ...(q.data?.upcoming ?? []).filter((u) => u.date === q.data?.today).map((u) => ({ id: u.id, name: u.name, href: `/prelims/set/${u.id}` })),
+    ...(m.data?.upcoming ?? []).filter((u) => u.date === m.data?.today).map((u) => ({ id: u.id, name: u.name, href: `/mains/paper/${u.id}` })),
+  ];
   if (todays.length === 0) return null;
   return (
     <Card className="border-accent/50">
       <CardTitle>Test today</CardTitle>
-      <ul className="mt-1 text-sm">{todays.map((t) => <li key={t.id} className="flex items-center justify-between py-1"><span className="font-semibold">{t.name}</span><Link to={`/prelims/set/${t.id}`} className="text-xs font-semibold text-primary underline">record result</Link></li>)}</ul>
+      <ul className="mt-1 text-sm">{todays.map((t) => <li key={t.id} className="flex items-center justify-between py-1"><span className="font-semibold">{t.name}</span><Link to={t.href} className="text-xs font-semibold text-primary underline">record result</Link></li>)}</ul>
     </Card>
   );
 }

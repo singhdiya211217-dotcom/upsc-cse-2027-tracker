@@ -10,6 +10,36 @@ import { cn, errorMessage } from '../../lib/cn';
 import { STATUS_LABEL, STATUS_TONE } from '../../lib/format';
 import { useTRPC } from '../../lib/trpc';
 
+/** Per-unit dashboard (D-088): progress, resources, revision, answers and tests. */
+function UnitDashboard({ paper }: { paper: 'I' | 'II' }) {
+  const trpc = useTRPC();
+  const q = useQuery(trpc.mains.optionalUnits.queryOptions({ paper }));
+  if (!q.data || q.data.units.length === 0) return null;
+  const { units, tests } = q.data;
+  return (
+    <Card className="mb-4">
+      <div className="flex flex-wrap items-baseline gap-3">
+        <p className="font-display font-semibold">Units at a glance</p>
+        <span className="text-xs text-ink-muted">Test papers for Optional {paper}: {tests && tests.count ? <>{tests.count} recorded · average {tests.averagePercent === null ? '—' : `${Math.round(tests.averagePercent * 10) / 10}%`} of paper{tests.last ? <> · last <Link to={`/mains/paper/${tests.last.id}`} className="underline">{tests.last.name}</Link></> : null}</> : 'none recorded yet'}</span>
+        <Link to="/mains/answer/new" className="ml-auto text-xs font-semibold text-primary underline">Record an answer</Link>
+      </div>
+      <table className="mt-2 w-full text-sm">
+        <thead className="text-left text-xs uppercase tracking-wide text-ink-muted"><tr><th className="py-1">Unit</th><th>Topics done</th><th>Resources</th><th>Revision</th><th>Answers</th><th>Avg %</th></tr></thead>
+        <tbody>{units.map((u) => (
+          <tr key={u.id} className="border-t border-line/60 tabular-nums">
+            <td className="py-1.5 font-semibold">{u.title}</td>
+            <td>{u.complete}/{u.leaves}</td>
+            <td>{u.resources || '—'}</td>
+            <td>{u.tracks ? <>{u.tracks} track{u.tracks > 1 ? 's' : ''}{u.revisionsDue ? <span className="text-warning"> · {u.revisionsDue} due</span> : ''}</> : '—'}</td>
+            <td>{u.answers || '—'}</td>
+            <td className="font-semibold">{u.averagePercent === null ? '—' : `${Math.round(u.averagePercent * 10) / 10}%`}</td>
+          </tr>
+        ))}</tbody>
+      </table>
+    </Card>
+  );
+}
+
 /** History Optional Paper I / II — units, subtopics, progress and checklists. */
 export function OptionalPaper({ paper }: { paper: 'I' | 'II' }) {
   const trpc = useTRPC();
@@ -46,6 +76,7 @@ export function OptionalPaper({ paper }: { paper: 'I' | 'II' }) {
         title={`History Optional · Paper ${paper}`}
         subtitle={paperNode ? `${units.length} units · ${paperNode.leafCount} topics · Optional Paper ${paper} · from the NEXT IAS syllabus (typos corrected, printed wording kept)` : 'Not imported yet'}
       />
+      {paperNode && <UnitDashboard paper={paper} />}
       {!paperNode ? (
         <Card className="flex flex-col items-center gap-3 py-10 text-center">
           <Lotus size={96} />
@@ -68,7 +99,6 @@ export function OptionalPaper({ paper }: { paper: 'I' | 'II' }) {
         </div>
       )}
       {explain && paperNode && <CoverageExplain scope={{ rootId: paperNode.id }} title={`History Optional Paper ${paper} coverage`} onClose={() => setExplain(false)} />}
-      <p className="mt-3 text-xs text-ink-muted">Resources, answers and tests per unit arrive in later phases.</p>
     </div>
   );
 }

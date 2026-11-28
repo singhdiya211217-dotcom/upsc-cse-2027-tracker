@@ -60,6 +60,27 @@ function SyllabusCoverageCard() {
   );
 }
 
+/** Mains answer writing this week (Phase 7). */
+function MainsCard() {
+  const trpc = useTRPC();
+  const q = useQuery(trpc.mains.glance.queryOptions());
+  if (q.isPending) return <Spinner />;
+  if (q.isError) return <Notice tone="error">{errorMessage(q.error)}</Notice>;
+  const g = q.data;
+  return (
+    <Card>
+      <div className="flex items-baseline justify-between">
+        <CardTitle>Mains answers</CardTitle>
+        <Link to="/mains/analytics" className="text-xs font-semibold text-primary underline">Analytics</Link>
+      </div>
+      <p className="mt-2 text-sm">This week: <strong>{g.thisWeek.answers}</strong> answer{g.thisWeek.answers === 1 ? '' : 's'}{g.thisWeek.averagePercent !== null ? <> · average <strong>{Math.round(g.thisWeek.averagePercent * 10) / 10}%</strong></> : ''}</p>
+      {g.openActions > 0 && <p className="text-sm"><Link to="/mains/actions" className="text-primary underline">{g.openActions} open improvement action{g.openActions > 1 ? 's' : ''}</Link></p>}
+      <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-ink-muted">Upcoming papers</p>
+      {g.upcoming.length === 0 ? <p className="text-sm text-ink-muted">None scheduled. <Link to="/mains/paper/new?schedule=1" className="text-primary underline">Schedule one</Link></p> : <ul className="text-sm">{g.upcoming.map((u) => <li key={u.id}><Link to={`/mains/paper/${u.id}`} className="hover:underline">{u.name}</Link> <span className="text-xs text-ink-muted">· {u.date === g.today ? 'today' : u.date}</span></li>)}</ul>}
+    </Card>
+  );
+}
+
 /** Upcoming and recent tests (Phase 6). */
 function TestsCard() {
   const trpc = useTRPC();
@@ -227,7 +248,7 @@ export function Dashboard() {
       </div>
 
       <TodayAndWeek />
-      <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3"><DueRevisionsCard /><TestsCard /></div>
+      <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3"><DueRevisionsCard /><TestsCard /><MainsCard /></div>
 
       <h2 className="mb-3 mt-8 font-display text-lg font-semibold">Waiting for data</h2>
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
