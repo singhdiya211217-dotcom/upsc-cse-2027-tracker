@@ -22,7 +22,7 @@ Every phase follows this cycle: **inspect → plan → ask → recommend → sho
 
 ---
 
-## Phase 3 — Resources and learning material (proposed; awaiting approval)
+## Phase 3 — Resources and learning material (decisions D-051…D-055; awaiting go-ahead)
 
 ### Objective
 
@@ -42,14 +42,14 @@ Track every book, PDF, coaching note set, newspaper, magazine, practice book, vi
    - Chapters: done ÷ total chapters. Sections: done ÷ total sections.
    - Pages: pages read ÷ total pages. Pages are logged as ranges and overlaps are counted once.
    - Videos: lectures done ÷ total, plus minutes watched ÷ total minutes.
-   - Each resource shows every applicable metric separately. Its headline % uses the **primary unit** you pick (see Q5).
+   - Each resource shows every applicable metric separately. Its headline % uses the **primary unit** you pick (D-055).
 4. **Video lecture tracker** (Resources → Video lectures): a course is a list of lectures, each with title, topic, duration, completed and date.
 5. **Periodicals** (newspaper, magazines): issues as units, by date or month, marked read. See Q4.
 6. **Resource ↔ syllabus links**
    - A resource can link to many topics, or a single chapter/section can link to specific topics.
    - The **topic panel** gains a "Resources" section: linked resources, their progress, and quick links.
    - "Which topics have no resource yet?" view per subject.
-7. **Checklist connection** (see Q3): when every linked unit for a topic is done, the topic panel suggests ticking "Read standard book" or "Read coaching notes".
+7. **Checklist connection** (D-053): when every linked unit for a topic is done, the topic panel suggests ticking "Read standard book" or "Read coaching notes".
 8. **Resource dashboard** (Resources → Overview)
    - Totals by status and type. Pending chapters and pages.
    - Average completion. Topic coverage by resources (topics with at least one linked resource ÷ all topics), with drill-down.
@@ -57,7 +57,7 @@ Track every book, PDF, coaching note set, newspaper, magazine, practice book, vi
 
 ### Data model (migration 0004)
 
-- `Resource`: type, name, author, publisher, institute, edition, status, start/completion dates, primary unit, notes, file path (see Q1).
+- `Resource`: type, name, author, publisher, institute, edition, status, start/completion dates, primary unit, notes, file path linked on disk (D-051).
 - `ResourceSubject`: resource × subject.
 - `ResourceUnit` (tree): kind (CHAPTER / SECTION / LECTURE / ISSUE), title, pageStart, pageEnd, durationMin, issueDate, doneAt, sortOrder.
 - `ResourcePageRange`: from, to, readOn. Pages are counted as the union of ranges.

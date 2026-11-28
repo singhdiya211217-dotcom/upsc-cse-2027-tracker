@@ -53,4 +53,9 @@ Approved decisions are not re-asked. To change one, add a new entry that superse
 | D-048 | 2026-11-28 | Start-up recovery also ends **orphaned PostgreSQL worker processes** (this app's postgres.exe whose parent has died) that hold shared memory after a hard crash | Found while testing; a live server's workers are never touched. |
 | D-049 | 2026-11-28 | Per-topic checklist rows are created lazily (only when you tick, hide or add); template edits apply to every topic at once | Avoids ~25k pre-created rows. |
 | D-050 | 2026-11-28 | A linked pair is represented by its GS topic in overall coverage (History Optional member folded in) | D-047 detail. |
+| D-051 | 2026-11-28 | Resource files are **linked by location on disk** (opened in the default app); not copied into the app or backups | Backups stay small; the file must stay where it is. |
+| D-052 | 2026-11-28 | Coaching institute left blank for now; set later in Settings | No coaching content is invented. |
+| D-053 | 2026-11-28 | When all units linked to a topic are done, the topic panel **suggests** ticking "Read standard book" / "Read coaching notes"; you confirm with one click | Nothing is ticked automatically. |
+| D-054 | 2026-11-28 | Newspapers and magazines are tracked as **issues** (daily / monthly) marked read | |
+| D-055 | 2026-11-28 | A resource's headline % uses the **primary unit you choose** (chapters, sections, pages, lectures or issues); other measures are shown alongside | Units are never mixed in one denominator. |
 | D-030 | 2026-11-28 | Fonts bundled offline: Mukta and Baloo 2 (Ek Type), Poppins (Indian Type Foundry), Yatra One | Indian type foundries suit the requested direction. |
