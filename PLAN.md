@@ -22,6 +22,71 @@ Every phase follows this cycle: **inspect → plan → ask → recommend → sho
 
 ---
 
+## Phase 3 — Resources and learning material (proposed; awaiting approval)
+
+### Objective
+
+Track every book, PDF, coaching note set, newspaper, magazine, practice book, video course and deck you study from: what each covers in the syllabus, and how far through it you are. Pages, sections and chapters are never mixed in one percentage.
+
+### Scope
+
+1. **Resource library** (Resources → Library)
+   - All 12 types from the master spec: standard book, PDF, coaching notes, newspaper, current-affairs magazine, MCQ material, Mains answer-writing material, revision material, mock tests, flashcards, self-made notes, video lectures.
+   - Fields: name, type, author/publisher, coaching institute, edition/year, subjects, status (Not started / In progress / Completed / Paused / Dropped), start and completion dates, notes.
+   - Filters (type, subject, status) and search.
+2. **Structure you enter yourself** (no invented chapter lists)
+   - Chapters, then optional sections, then page ranges.
+   - Bulk entry by pasting a chapter list (one per line, optional page ranges like `Ch 3 Parliament | 120-158`), or "N chapters / N pages" when you only know the size.
+   - Edit, reorder and delete.
+3. **Progress, one denominator per unit type**
+   - Chapters: done ÷ total chapters. Sections: done ÷ total sections.
+   - Pages: pages read ÷ total pages. Pages are logged as ranges and overlaps are counted once.
+   - Videos: lectures done ÷ total, plus minutes watched ÷ total minutes.
+   - Each resource shows every applicable metric separately. Its headline % uses the **primary unit** you pick (see Q5).
+4. **Video lecture tracker** (Resources → Video lectures): a course is a list of lectures, each with title, topic, duration, completed and date.
+5. **Periodicals** (newspaper, magazines): issues as units, by date or month, marked read. See Q4.
+6. **Resource ↔ syllabus links**
+   - A resource can link to many topics, or a single chapter/section can link to specific topics.
+   - The **topic panel** gains a "Resources" section: linked resources, their progress, and quick links.
+   - "Which topics have no resource yet?" view per subject.
+7. **Checklist connection** (see Q3): when every linked unit for a topic is done, the topic panel suggests ticking "Read standard book" or "Read coaching notes".
+8. **Resource dashboard** (Resources → Overview)
+   - Totals by status and type. Pending chapters and pages.
+   - Average completion. Topic coverage by resources (topics with at least one linked resource ÷ all topics), with drill-down.
+9. **Coaching institute:** one institute in Settings, used as the default for coaching-type resources. Its content is entered by you, never invented.
+
+### Data model (migration 0004)
+
+- `Resource`: type, name, author, publisher, institute, edition, status, start/completion dates, primary unit, notes, file path (see Q1).
+- `ResourceSubject`: resource × subject.
+- `ResourceUnit` (tree): kind (CHAPTER / SECTION / LECTURE / ISSUE), title, pageStart, pageEnd, durationMin, issueDate, doneAt, sortOrder.
+- `ResourcePageRange`: from, to, readOn. Pages are counted as the union of ranges.
+- `ResourceTopicLink`: resource or unit × syllabus node.
+- `Profile.coachingInstitute`.
+- Every change is audited, and resources are included in backups automatically.
+
+### Calculation rules (`packages/core`, tested)
+
+| Metric | Rule |
+|---|---|
+| Chapter / section / lecture / issue completion | done ÷ total of **that unit kind only** |
+| Page completion | \|union of read ranges ∩ [1, totalPages]\| ÷ totalPages |
+| Video time | Σ duration of done lectures ÷ Σ duration |
+| Resource headline % | the primary unit's completion. No units means "No structure yet", never 0 %. |
+| Topic resource coverage | topics with ≥ 1 linked resource ÷ all leaf topics, per subject and overall |
+
+### Tests
+
+- Core: page-range union, mixed units never combined, empty structures, video minutes.
+- Server: create/edit/delete resources and units, bulk paste parsing, links and unlinks, topic panel resources, audit, backups include resources.
+- UI checks in the sandbox: add a book with pasted chapters, log pages, link chapters to topics, see the suggestion in the topic panel.
+
+### Exit criterion
+
+Resources can be created, structured, linked to topics, progressed by chapter, section, page or lecture, and queried from both the resource and the topic side.
+
+---
+
 ## Phase 2B — Syllabus editor, mapping, weights, checklists, completion (✅ delivered 2026-11-28 — awaiting your review)
 
 ### Objective
