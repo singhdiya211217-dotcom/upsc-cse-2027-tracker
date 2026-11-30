@@ -6,6 +6,7 @@
  * Shutdown: SIGINT/SIGTERM, or stdin closing (the shell exited) → graceful stop.
  */
 import { bootApp, shutdownApp } from './app.js';
+import { autoImport } from './autoImport.js';
 import { parseArgs, resolvePaths } from './config.js';
 import { startHttp } from './http.js';
 import { initLog, log } from './log.js';
@@ -17,6 +18,8 @@ async function main() {
   log('info', 'Starting sidecar', { pid: process.pid });
 
   const app = await bootApp(paths);
+  // A failed import must not stop the app; Import review still works by hand.
+  await autoImport(app).catch((err) => log('error', 'Automatic syllabus import failed', { error: String(err) }));
   const { server, port } = await startHttp(app, { port: args.port, token: args.token });
 
   let stopping = false;

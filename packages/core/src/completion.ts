@@ -22,7 +22,7 @@ export interface TopicCompletion {
   complete: boolean;
   /** Why: checklist, override, or no mandatory items apply */
   basis: 'checklist' | 'override' | 'no-mandatory-items';
-  /** done / applicable items; null when no items apply */
+  /** mandatory done / mandatory applicable (all items when none are mandatory); null when no items apply */
   fraction: number | null;
   applicable: number;
   done: number;
@@ -43,7 +43,7 @@ export function topicCompletion(entries: ChecklistEntry[], stages: ReadonlySet<S
   const fromChecklist = mand.length > 0 && mandDone === mand.length;
   const complete = manualComplete ?? fromChecklist;
   const basis = manualComplete !== null ? 'override' : mand.length === 0 ? 'no-mandatory-items' : 'checklist';
-  const fraction = app.length ? done / app.length : null;
+  const fraction = manualComplete ? 1 : mand.length ? mandDone / mand.length : app.length ? done / app.length : null;
   const derivedStatus: DerivedStatus = complete ? 'COMPLETED' : done > 0 ? 'IN_PROGRESS' : 'NOT_STARTED';
   return { complete, basis, fraction, applicable: app.length, done, mandatoryApplicable: mand.length, mandatoryDone: mandDone, derivedStatus };
 }

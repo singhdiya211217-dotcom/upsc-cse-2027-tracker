@@ -1,4 +1,4 @@
-import { DASHBOARD_CARDS, DEFAULT_VIEWS, formatMinutes } from '@upsc/core';
+import { DASHBOARD_CARDS, formatMinutes } from '@upsc/core';
 import { DndContext, PointerSensor, useDraggable, useDroppable, useSensor, useSensors, type DragEndEvent } from '@dnd-kit/core';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
@@ -62,7 +62,7 @@ function SyllabusCoverageCard() {
   const o = q.data;
   const row = (label: string, m: Metric, p: Metric, scope: Scope) => (
     <button className="block w-full text-left" onClick={() => setExplain({ scope, title: label })}>
-      <div className="flex justify-between text-xs"><span className="text-ink-muted">{label}</span><span className="font-semibold">{metricText(m)}</span></div>
+      <div className="flex justify-between text-xs"><span className="text-ink-muted">{label}</span><span className="font-semibold">{metricText(p)}</span></div>
       <ProgressBar value={metricValue(m)} partial={metricValue(p)} label={label} />
     </button>
   );
@@ -239,6 +239,8 @@ function TodayAndWeek() {
 
 type CardLayout = { id: string; visible: boolean; wide: boolean };
 
+const CUSTOM = 'Custom';
+
 /** D-110: the default view's dashboard layout; empty = every card in the built-in order. */
 function resolveLayout(saved: CardLayout[]): CardLayout[] {
   if (!saved.length) return DASHBOARD_CARDS.map((c) => ({ id: c.id, visible: true, wide: false }));
@@ -246,13 +248,19 @@ function resolveLayout(saved: CardLayout[]): CardLayout[] {
   return [...known, ...DASHBOARD_CARDS.filter((d) => !known.some((k) => k.id === d.id)).map((d) => ({ id: d.id, visible: false, wide: false }))];
 }
 
-function DraggableCard({ id, editing, children, wide, group }: { id: string; editing: boolean; children: React.ReactNode; wide: boolean; group: boolean }) {
+function DraggableCard({ id, wide, controls, children }: { id: string; wide: boolean; controls: React.ReactNode; children: React.ReactNode }) {
+  const editing = !!controls;
   const drag = useDraggable({ id, disabled: !editing });
   const drop = useDroppable({ id });
   return (
-    <div ref={drop.setNodeRef} className={cn(group || wide ? 'md:col-span-3' : '', drop.isOver && editing && 'rounded-theme ring-2 ring-primary/50')}>
+    <div ref={drop.setNodeRef} className={cn(wide && 'md:col-span-3', drop.isOver && editing && 'rounded-theme ring-2 ring-primary/50')}>
       <div ref={drag.setNodeRef} className={cn(drag.isDragging && 'opacity-40')}>
-        {editing && <div {...drag.listeners} {...drag.attributes} className="mb-1 flex cursor-grab items-center gap-1 text-xs text-ink-muted">⠿ drag to move</div>}
+        {editing && (
+          <div className="mb-1 flex flex-wrap items-center gap-2 text-xs text-ink-muted">
+            <button type="button" {...drag.listeners} {...drag.attributes} className="cursor-grab">⠿ drag to move</button>
+            {controls}
+          </div>
+        )}
         {children}
       </div>
     </div>
@@ -275,7 +283,17 @@ export function Dashboard() {
   const d = q.data;
   const view = views.data?.find((v) => v.isDefault) ?? views.data?.[0];
   const layout = draft ?? resolveLayout(view?.dashboard.cards ?? []);
-  const builtIn = DEFAULT_VIEWS.find((v) => v.name === view?.name);
+  const custom = views.data?.find((v) => v.name === CUSTOM);
+  const shown = layout.filter((c) => c.visible);
+  const hidden = layout.filter((c) => !c.visible);
+  const stopEditing = () => { setEditing(false); setDraft(null); };
+  /** Customising always edits your own "Custom" view, which starts blank. */
+  const startEditing = () => {
+    setDraft(custom?.dashboard.cards.length ? resolveLayout(custom.dashboard.cards) : DASHBOARD_CARDS.map((c) => ({ id: c.id, visible: false, wide: false })));
+    setEditing(true);
+  };
+  const saveCustom = () =>
+    save.mutate({ id: custom?.id ?? null, name: CUSTOM, dashboard: { cards: layout } }, { onSuccess: (r) => setDefault.mutate({ id: r.id }, { onSuccess: stopEditing }) });
 
   const render: Record<string, React.ReactNode> = {
     countdowns: (
@@ -324,16 +342,27 @@ export function Dashboard() {
     ),
   };
 
-  const onDragEnd = (e: DragEndEvent) => {
-    if (!e.over || e.active.id === e.over.id) return;
+  const move = (id: string, over: string) => {
     const cur = [...layout];
-    const from = cur.findIndex((c) => c.id === e.active.id);
-    const to = cur.findIndex((c) => c.id === e.over!.id);
+    const from = cur.findIndex((c) => c.id === id);
+    const to = cur.findIndex((c) => c.id === over);
     const [m] = cur.splice(from, 1);
     cur.splice(to, 0, m!);
     setDraft(cur);
   };
+  const onDragEnd = (e: DragEndEvent) => {
+    if (e.over && e.active.id !== e.over.id) move(String(e.active.id), String(e.over.id));
+  };
   const upd = (id: string, p: Partial<CardLayout>) => setDraft(layout.map((c) => (c.id === id ? { ...c, ...p } : c)));
+  const meta = (id: string) => DASHBOARD_CARDS.find((x) => x.id === id)!;
+  const controls = (c: CardLayout, i: number) => (
+    <>
+      <Button size="sm" variant="ghost" disabled={i === 0} onClick={() => move(c.id, shown[i - 1]!.id)} aria-label={`Move ${meta(c.id).label} up`}>↑ Up</Button>
+      <Button size="sm" variant="ghost" disabled={i === shown.length - 1} onClick={() => move(c.id, shown[i + 1]!.id)} aria-label={`Move ${meta(c.id).label} down`}>↓ Down</Button>
+      {!meta(c.id).group && <label className="flex items-center gap-1"><input type="checkbox" checked={c.wide} onChange={(e) => upd(c.id, { wide: e.target.checked })} /> wide</label>}
+      <Button size="sm" variant="ghost" onClick={() => upd(c.id, { visible: false })} aria-label={`Remove ${meta(c.id).label}`}>✕ Remove</Button>
+    </>
+  );
 
   return (
     <div>
@@ -342,42 +371,33 @@ export function Dashboard() {
         subtitle={`${d.cycleName ?? 'No active exam cycle'} · Today is ${formatDate(d.today)} (${d.timezone})`}
         actions={
           <div className="flex flex-wrap items-center gap-2">
-            <select aria-label="Dashboard view" className="h-8 rounded-theme border border-line bg-surface px-2 text-xs" value={view?.id ?? ''} onChange={(e) => { setDraft(null); setDefault.mutate({ id: e.target.value }); }} disabled={editing}>
+            <select aria-label="Dashboard view" className="h-8 rounded-theme border border-line bg-surface px-2 text-xs" value={editing ? (custom?.id ?? '') : (view?.id ?? '')} onChange={(e) => { setDraft(null); if (e.target.value) setDefault.mutate({ id: e.target.value }); else startEditing(); }} disabled={editing}>
               {views.data?.map((v) => <option key={v.id} value={v.id}>{v.name}</option>)}
+              {!custom && <option value="">{CUSTOM}</option>}
             </select>
             {editing ? (
               <>
-                <Button size="sm" onClick={() => view && save.mutate({ id: view.id, name: view.name, dashboard: { cards: layout } }, { onSuccess: () => { setEditing(false); setDraft(null); } })}>Save layout</Button>
-                <Button size="sm" variant="ghost" onClick={() => setDraft(resolveLayout(builtIn?.dashboard.cards ?? []))}>Restore default</Button>
-                <Button size="sm" variant="ghost" onClick={() => { setEditing(false); setDraft(null); }}>Cancel</Button>
+                <Button size="sm" onClick={saveCustom} disabled={save.isPending}>Save layout</Button>
+                <Button size="sm" variant="ghost" onClick={() => setDraft(layout.map((c) => ({ ...c, visible: false })))}>Clear all</Button>
+                <Button size="sm" variant="ghost" onClick={stopEditing}>Cancel</Button>
               </>
-            ) : <Button size="sm" variant="secondary" onClick={() => setEditing(true)}>Customise</Button>}
+            ) : <Button size="sm" variant="secondary" onClick={startEditing}>Customise</Button>}
           </div>
         }
       />
       {editing && (
         <Card className="mb-4">
-          <p className="text-sm">Drag cards to reorder. Hidden cards stay off this view's dashboard; wide cards span the full row.</p>
-          <div className="mt-2 flex flex-wrap gap-2 text-xs">
-            {layout.map((c) => {
-              const meta = DASHBOARD_CARDS.find((x) => x.id === c.id)!;
-              return (
-                <span key={c.id} className={cn('flex items-center gap-2 rounded-full border px-3 py-1', c.visible ? 'border-primary/50' : 'border-line text-ink-muted')}>
-                  <label className="flex items-center gap-1"><input type="checkbox" checked={c.visible} onChange={(e) => upd(c.id, { visible: e.target.checked })} /> {meta.label}</label>
-                  {!meta.group && c.visible && <label className="flex items-center gap-1"><input type="checkbox" checked={c.wide} onChange={(e) => upd(c.id, { wide: e.target.checked })} /> wide</label>}
-                </span>
-              );
-            })}
+          <p className="text-sm">Editing your Custom view. Add widgets below, then move them with Up / Down or by dragging. Preset views stay unchanged.</p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {hidden.map((c) => <Button key={c.id} size="sm" variant="secondary" onClick={() => setDraft([...layout.filter((x) => x.id !== c.id), { ...c, visible: true }])}>+ {meta(c.id).label}</Button>)}
           </div>
           {save.isError && <Notice tone="error">{errorMessage(save.error)}</Notice>}
         </Card>
       )}
+      {shown.length === 0 && <p className="text-sm text-ink-muted">No widgets yet. {editing ? 'Add one above.' : 'Press Customise to add some.'}</p>}
       <DndContext sensors={sensors} onDragEnd={onDragEnd}>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-          {layout.filter((c) => c.visible).map((c) => {
-            const meta = DASHBOARD_CARDS.find((x) => x.id === c.id)!;
-            return <DraggableCard key={c.id} id={c.id} editing={editing} wide={c.wide} group={meta.group}>{render[c.id]}</DraggableCard>;
-          })}
+          {shown.map((c, i) => <DraggableCard key={c.id} id={c.id} wide={c.wide || meta(c.id).group} controls={editing ? controls(c, i) : null}>{render[c.id]}</DraggableCard>)}
         </div>
       </DndContext>
     </div>

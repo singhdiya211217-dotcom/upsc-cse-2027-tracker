@@ -31,13 +31,14 @@ describe('topic completion (D-044, D-045)', () => {
     const r = topicCompletion(items(['book', 'notes', 'concept', 'pyq']), NONE, null);
     expect(r.complete).toBe(true);
     expect(r.applicable).toBe(6); // 8 minus the two stage items
-    expect(r.fraction).toBeCloseTo(4 / 6);
+    expect(r.fraction).toBe(1); // optional items don't count
   });
 
   it('reports partial progress separately and derives the status', () => {
     const r = topicCompletion(items(['coaching']), BOTH, null);
     expect(r.complete).toBe(false);
-    expect(r.fraction).toBeCloseTo(1 / 8);
+    expect(r.fraction).toBe(0); // only an optional item is ticked
+    expect(topicCompletion(items(['book', 'notes', 'coaching']), NONE, null).fraction).toBeCloseTo(2 / 4);
     expect(r.derivedStatus).toBe('IN_PROGRESS');
     expect(topicCompletion(items(), BOTH, null).derivedStatus).toBe('NOT_STARTED');
   });

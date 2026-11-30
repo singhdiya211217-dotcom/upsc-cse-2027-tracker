@@ -11,6 +11,17 @@ export const OFFICIAL_URL = 'https://www.upsc.gov.in/uploads/2026/05/Civil-Servi
 const SOURCE_FILE = 'Civil-Services-Preliminary-Examination-2026-Notice-E.pdf';
 const LABEL = 'Official CSE 2026 notification — re-verify against the CSE 2027 notification';
 
+const GAP_LABEL = 'GS topic missing from the compilation; wording from a third-party copy — verify on upsc.gov.in';
+export const OFFICIAL_GAPS: [subjectKey: string, paper: string, title: string][] = [
+  ['international-relations', 'Prelims GS Paper I', 'Current events of national and international importance'],
+  ['international-relations', 'Mains GS-II', "Effect of policies and politics of developed and developing countries on India's interests"],
+  ['history', 'Mains GS-I', 'World History: Industrial Revolution'],
+  ['economy', 'Mains GS-III', 'e-Technology in the aid of farmers'],
+  ['science-tech', 'Mains GS-III', 'Achievements of Indians in science and technology; indigenisation and development of new technology'],
+  ['science-tech', 'Mains GS-III', 'Awareness in the fields of IT, computers and robotics'],
+  ['internal-security', 'Mains GS-III', 'Role of external state and non-state actors in internal security challenges'],
+];
+
 /** Lines strictly between the first line matching `start` and the next matching `end`. */
 function between(lines: SourceLine[], start: RegExp, end: RegExp): SourceLine[] {
   const i = lines.findIndex((l) => start.test(l.text));
@@ -80,6 +91,11 @@ export function parseOfficial(doc: ExtractedDoc): ImportFile {
     sourceRef: `Mains Paper V (GS-IV) · ${LABEL}`,
     rawText: caseLine.text,
   });
+
+  // ── GS topics the compilation leaves out ─────────────────
+  for (const [subjectKey, paper, title] of OFFICIAL_GAPS) {
+    add({ subjectKey, parentKey: null, kind: 'CHAPTER', title, originalTitle: null, sourcePage: null, sourceRef: `${paper} · ${GAP_LABEL}`, rawText: title });
+  }
 
   applyCommonFlags(items, new Set());
   const stats = {

@@ -19,7 +19,7 @@ function Kpi({ label, metric, partial, sub, onExplain }: { label: string; metric
   return (
     <Card className="p-4">
       <p className="text-xs font-semibold uppercase tracking-wide text-ink-muted">{label}</p>
-      <p className="mt-1 font-display text-2xl font-bold">{metricText(metric)}</p>
+      <p className="mt-1 font-display text-2xl font-bold">{metricText(partial ?? metric)}</p>
       <ProgressBar className="mt-2" value={metricValue(metric)} partial={partial ? metricValue(partial) : null} label={label} />
       <div className="mt-1 flex items-center justify-between text-xs text-ink-muted">
         <span>{sub}</span>

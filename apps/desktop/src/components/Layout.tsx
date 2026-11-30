@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { cn } from '../lib/cn';
 import { MODULES } from '../modules';
@@ -6,7 +7,10 @@ import { TimerBar } from './TimerBar';
 import { AlertBell, SearchButton } from './SearchAndAlerts';
 import { Badge } from './ui';
 
+const PRIMARY = ['dashboard', 'syllabus', 'planner', 'resources', 'tracker', 'calendar', 'settings'];
+
 export function Layout() {
+  const [showAll, setShowAll] = useState(false);
   const { pathname } = useLocation();
   const mod = MODULES.find((m) => pathname === m.path || pathname.startsWith(m.path + '/')) ?? MODULES[0]!;
 
@@ -17,8 +21,9 @@ export function Layout() {
           <Diya size={30} />
           <span className="font-display text-lg font-bold leading-none">UPSC 2027</span>
         </div>
-        <nav aria-label="Modules" className="no-scrollbar flex min-w-0 flex-1 overflow-x-auto">
-          {MODULES.map((m) => (
+        <nav aria-label="Modules" className="flex min-w-0 flex-1 flex-wrap items-center">
+          {/* The open tab stays visible even when it is one of the collapsed ones. */}
+          {MODULES.filter((m) => showAll || PRIMARY.includes(m.key) || m === mod).map((m) => (
             <NavLink
               key={m.key}
               to={m.path}
@@ -32,6 +37,9 @@ export function Layout() {
               {m.label}
             </NavLink>
           ))}
+          <button type="button" onClick={() => setShowAll((v) => !v)} aria-expanded={showAll} className="ml-2 shrink-0 rounded-full bg-surface-2 px-3 py-1 text-xs font-semibold text-ink-muted hover:text-ink">
+            {showAll ? 'Show fewer tabs' : 'Show all tabs'}
+          </button>
         </nav>
         <SearchButton />
         <AlertBell />
