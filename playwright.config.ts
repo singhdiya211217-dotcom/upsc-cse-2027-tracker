@@ -5,6 +5,7 @@
  */
 import { defineConfig } from '@playwright/test';
 import { rmSync } from 'node:fs';
+import { resolve } from 'node:path';
 
 // The config is loaded by the runner and by each worker: only the runner (no E2E_RUN yet)
 // clears old runs and picks this run's folder; workers inherit it through the environment.
@@ -33,6 +34,8 @@ export default defineConfig({
     {
       command: `npm -w @upsc/server exec -- tsx src/main.ts --port 47821 --token dev-token --data-dir ../../${run}/data --backup-dir ../../${run}/backups`,
       url: 'http://127.0.0.1:47821/system.health',
+      // These tests start from an empty syllabus, so the automatic import is given no files.
+      env: { UPSC_IMPORT_DIR: resolve(run, 'no-import') },
       timeout: 180_000,
       reuseExistingServer: false,
       stdout: 'ignore',

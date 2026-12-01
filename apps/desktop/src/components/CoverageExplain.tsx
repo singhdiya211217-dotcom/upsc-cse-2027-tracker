@@ -55,7 +55,7 @@ export function CoverageExplain({ scope, title, onClose }: { scope: Scope; title
                 <li>A topic is complete when every applicable mandatory checklist item is ticked, or you overrode it with a reason.</li>
                 <li>Each topic's share comes from the weights (by default every topic counts equally). Shares add up to 100%.</li>
                 <li>Linked GS ↔ History Optional topics count once, complete when either is complete.</li>
-                <li>Partial progress gives credit for every ticked item; it is shown separately and never changes coverage.</li>
+                <li>Progress bars show partial progress: the share of mandatory items ticked, averaged over topics. It never changes coverage.</li>
               </ul>
             </div>
             <div className="flex flex-wrap items-center gap-2">

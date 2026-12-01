@@ -70,7 +70,7 @@ test('a planned task can be added and completed', async () => {
   await main(page).getByRole('button', { name: 'Add task' }).click();
   const done = main(page).getByLabel('E2E read Laxmikanth ch. 7 done');
   await expect(done).toBeVisible();
-  await done.check();
+  await done.click(); // the box ticks once the save returns
   await expect(done).toBeChecked();
 });
 
@@ -92,7 +92,7 @@ test('a Prelims practice set records accuracy and the GS-I net score', async () 
 test('a Mains answer is normalised to a percentage', async () => {
   await open(page, '/mains/answer/new');
   await main(page).getByLabel('Paper').selectOption({ index: 1 });
-  await main(page).getByLabel('Question').fill('E2E: Discuss the doctrine of basic structure.');
+  await main(page).getByLabel('Question', { exact: true }).fill('E2E: Discuss the doctrine of basic structure.');
   await main(page).getByLabel('Max marks').fill('10');
   await main(page).getByLabel('Marks obtained').fill('6');
   await main(page).getByRole('button', { name: /^Save/ }).first().click();
@@ -115,6 +115,8 @@ test('the topic explorer exports exactly the rows on screen', async () => {
 test('back up, verify and restore round-trip', async () => {
   await open(page, '/settings/backup');
   await main(page).getByRole('button', { name: 'Back up now' }).click();
+  // Wait for the new backup to be listed, or "first" is still the older daily one.
+  await expect(main(page).getByText('Manual', { exact: true }).first()).toBeVisible();
   await expect(main(page).getByRole('button', { name: 'Verify' }).first()).toBeVisible();
   await main(page).getByRole('button', { name: 'Verify' }).first().click();
   await expect(main(page).getByText('✓ readable, checksum OK').first()).toBeVisible();
@@ -132,7 +134,7 @@ test('back up, verify and restore round-trip', async () => {
 test('Check my data passes and Help is searchable', async () => {
   await open(page, '/settings/data');
   await main(page).getByRole('button', { name: 'Check my data' }).click();
-  await expect(main(page).getByRole('status')).toContainText(/All \d+ checks passed|0 problems/, { timeout: 60_000 });
+  await expect(main(page).getByText(/All \d+ checks passed|0 problems/)).toBeVisible({ timeout: 60_000 });
   await expect(main(page).getByText(/version 1\.0\.0/)).toBeVisible();
 
   await open(page, '/settings/help');

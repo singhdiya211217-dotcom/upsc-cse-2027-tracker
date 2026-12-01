@@ -15,8 +15,8 @@ Tip: press **Ctrl+K** anywhere to search topics, resources, tests, answers, ques
 
 The command centre shows countdowns, readiness, this week's hours against target, revisions due, upcoming tests, Mains and interview summaries, coverage and the last backup.
 
-- **Customise** (top right) — drag cards to reorder, untick to hide, tick *wide* for a double-width card, then **Save layout**. **Restore default** undoes your changes.
-- The **view** menu switches between saved views; each view has its own dashboard layout.
+- **Customise** (top right) edits your own **Custom** view, which starts blank: add widgets, move them with **Up / Down** or by dragging, tick *wide*, remove, then **Save layout**.
+- The **view** menu switches between the built-in views and Custom. Built-in views stay unchanged.
 
 ## Syllabus
 

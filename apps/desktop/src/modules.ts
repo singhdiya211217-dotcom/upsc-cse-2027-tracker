@@ -31,9 +31,9 @@ export const MODULES: ModuleDef[] = [
     key: 'syllabus', label: 'Syllabus', path: '/syllabus', illustration: 'BookStack',
     sidebar: [
       { slug: '', label: 'Subjects' },
+      { slug: 'tree', label: 'Syllabus tree' },
       { slug: 'explorer', label: 'Topic explorer' },
       { slug: 'import', label: 'Import review' },
-      { slug: 'tree', label: 'Syllabus tree' },
       { slug: 'mapping', label: 'Stage mapping' },
       { slug: 'weights', label: 'Weights' },
       { slug: 'checklists', label: 'Checklists' },
