@@ -2,7 +2,6 @@ import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CoverageExplain } from '../../components/CoverageExplain';
-import { Lotus } from '../../components/illustrations';
 import { ProgressBar } from '../../components/Progress';
 import { TopicPanel } from '../../components/TopicPanel';
 import { Badge, Card, Notice, PageHeader, Spinner } from '../../components/ui';
@@ -81,7 +80,7 @@ export function OptionalPaper({ paper }: { paper: 'I' | 'II' }) {
       {paperNode && <UnitDashboard paper={paper} />}
       {!paperNode ? (
         <Card className="flex flex-col items-center gap-3 py-10 text-center">
-          <Lotus size={96} />
+
           <p className="max-w-md text-ink-muted">Paper {paper} appears here once the History Optional source is reviewed and finalised.</p>
           <Link to="/syllabus/import" className="font-semibold text-primary underline">Go to Import review</Link>
         </Card>

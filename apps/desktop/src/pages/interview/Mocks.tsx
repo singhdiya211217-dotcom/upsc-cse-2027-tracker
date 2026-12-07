@@ -3,7 +3,6 @@ import { MOCK_DIMENSIONS } from '@upsc/core';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { Illustration } from '../../components/illustrations';
 import { Badge, Button, Card, CardTitle, Field, Input, Notice, PageHeader, Spinner } from '../../components/ui';
 import { cn, errorMessage } from '../../lib/cn';
 import { metricText } from '../../lib/format';
@@ -78,7 +77,7 @@ export function MocksPage() {
       <PageHeader title="Mock interviews" subtitle="Each mock with eight-dimension ratings (labelled with who rated), questions asked, feedback and actions." actions={<div className="flex gap-2"><Link to="/interview/mock/new?schedule=1"><Button size="sm" variant="secondary">Schedule a mock</Button></Link><Link to="/interview/mock/new"><Button size="sm">Record a mock</Button></Link></div>} />
       {sched.length > 0 && <Card><CardTitle>Upcoming</CardTitle><ul className="mt-1">{sched.map((m) => <li key={m.id} className="flex items-center gap-3 border-b border-line/60 py-2 text-sm"><span className="w-28 tabular-nums">{fmtDay(m.date)}</span><span className="flex-1 font-semibold">{m.panel ?? 'Mock interview'}</span>{m.date < today && <Badge tone="warning">date passed</Badge>}<Link to={`/interview/mock/${m.id}`}><Button size="sm" variant="secondary">Record</Button></Link></li>)}</ul></Card>}
       {done.length === 0 ? (
-        <Card className="flex flex-col items-center gap-2 py-8 text-center"><Illustration name="ChaiCup" size={64} /><p className="font-semibold">No mocks recorded yet</p><p className="max-w-md text-sm text-ink-muted">Record a mock interview — with a coaching panel, a mentor, or one you recorded yourself.</p></Card>
+        <Card className="flex flex-col items-center gap-2 py-8 text-center"><p className="font-semibold">No mocks recorded yet</p><p className="max-w-md text-sm text-ink-muted">Record a mock interview — with a coaching panel, a mentor, or one you recorded yourself.</p></Card>
       ) : (
         <Card>
           <table className="w-full text-sm">

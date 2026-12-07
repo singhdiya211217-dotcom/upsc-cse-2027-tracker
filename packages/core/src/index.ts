@@ -12,3 +12,4 @@ export * from './interview.js';
 export * from './readiness.js';
 export * from './alerts.js';
 export * from './explorer.js';
+export * from './dashboard.js';

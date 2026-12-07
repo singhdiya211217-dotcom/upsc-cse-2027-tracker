@@ -1,5 +1,5 @@
 /**
- * Syllabus → Subjects: overall / stage coverage and one card per subject.
+ * Syllabus → Subjects: overall / stage coverage and one row per subject.
  * Syllabus → Subjects → <subject>: totals, drill-down and topic tables.
  */
 import { useQuery } from '@tanstack/react-query';
@@ -7,6 +7,8 @@ import { createColumnHelper, createSortedRowModel, rowSortingFeature, sortFn_alp
 import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { CoverageExplain, type Scope } from '../components/CoverageExplain';
+import { Divider } from '../components/Art';
+import { Icon, ICONS, SUBJECT_ICON } from '../components/Icon';
 import { ProgressBar } from '../components/Progress';
 import { TopicPanel } from '../components/TopicPanel';
 import { Badge, Button, Card, CardTitle, Notice, PageHeader, Spinner } from '../components/ui';
@@ -15,17 +17,20 @@ import { metricText, metricValue, PAPER_SHORT, STATUS_LABEL, STATUS_TONE, type M
 import { fmtDuration, useToday } from '../lib/time';
 import { useTRPC } from '../lib/trpc';
 
-function Kpi({ label, metric, partial, sub, onExplain }: { label: string; metric: Metric; partial?: Metric; sub?: string; onExplain?: () => void }) {
+function Kpi({ icon, label, metric, partial, sub, onExplain }: { icon?: string; label: string; metric: Metric; partial?: Metric; sub?: string; onExplain?: () => void }) {
   return (
-    <Card className="p-4">
+    <div className={cn('flex gap-4', !icon && 'frame rounded-theme border border-line bg-surface p-4')}>
+      {icon && <Icon d={icon} size={40} className="deco-art mt-4 shrink-0 text-accent-ink" />}
+      <div className="min-w-0 flex-1">
       <p className="text-xs font-semibold uppercase tracking-wide text-ink-muted">{label}</p>
-      <p className="mt-1 font-display text-2xl font-bold">{metricText(partial ?? metric)}</p>
+      <p className="mt-1 font-display text-5xl text-primary">{metricText(partial ?? metric)}</p>
       <ProgressBar className="mt-2" value={metricValue(metric)} partial={partial ? metricValue(partial) : null} label={label} />
       <div className="mt-1 flex items-center justify-between text-xs text-ink-muted">
         <span>{sub}</span>
         {onExplain && <button className="font-semibold text-primary underline" onClick={onExplain}>How is this calculated?</button>}
       </div>
-    </Card>
+      </div>
+    </div>
   );
 }
 
@@ -42,26 +47,29 @@ export function SyllabusSubjects() {
       {o.overall.leafCount === 0 && (
         <Notice>No topics yet. Review and finalise the extracted syllabus in <Link to="/syllabus/import" className="font-semibold underline">Import review</Link>.</Notice>
       )}
-      <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-3">
-        <Kpi label="Overall coverage" metric={o.overall.completion} partial={o.overall.partial} sub={`${o.overall.completeCount} of ${o.overall.leafCount} topics`} onExplain={() => setExplain({ scope: {}, title: 'Overall coverage' })} />
-        <Kpi label="Prelims coverage" metric={o.stages.PRELIMS.completion} partial={o.stages.PRELIMS.partial} sub={`${o.stages.PRELIMS.completeCount} of ${o.stages.PRELIMS.leafCount} topics`} onExplain={() => setExplain({ scope: { stage: 'PRELIMS' }, title: 'Prelims coverage' })} />
-        <Kpi label="Mains coverage" metric={o.stages.MAINS.completion} partial={o.stages.MAINS.partial} sub={`${o.stages.MAINS.completeCount} of ${o.stages.MAINS.leafCount} topics`} onExplain={() => setExplain({ scope: { stage: 'MAINS' }, title: 'Mains coverage' })} />
-      </div>
+      <Card className="mt-3 grid grid-cols-1 gap-8 md:grid-cols-3">
+        <Kpi icon={ICONS.target} label="Overall coverage" metric={o.overall.completion} partial={o.overall.partial} sub={`${o.overall.completeCount} of ${o.overall.leafCount} topics`} onExplain={() => setExplain({ scope: {}, title: 'Overall coverage' })} />
+        <Kpi icon={ICONS.book} label="Prelims coverage" metric={o.stages.PRELIMS.completion} partial={o.stages.PRELIMS.partial} sub={`${o.stages.PRELIMS.completeCount} of ${o.stages.PRELIMS.leafCount} topics`} onExplain={() => setExplain({ scope: { stage: 'PRELIMS' }, title: 'Prelims coverage' })} />
+        <Kpi icon={ICONS.feather} label="Mains coverage" metric={o.stages.MAINS.completion} partial={o.stages.MAINS.partial} sub={`${o.stages.MAINS.completeCount} of ${o.stages.MAINS.leafCount} topics`} onExplain={() => setExplain({ scope: { stage: 'MAINS' }, title: 'Mains coverage' })} />
+      </Card>
       <p className="mt-2 text-xs text-ink-muted">Coverage is not readiness. Readiness also needs practice, tests and revision (Phase 9).</p>
-      <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
+      <Divider />
+      <ul className="mt-4 border-t border-line">
         {o.subjects.map((s) => (
-          <Link key={s.key} to={`/syllabus/subject/${s.key}`} className="block">
-            <Card className="p-4 transition-shadow hover:ring-2 hover:ring-primary/30">
-              <div className="flex items-center justify-between gap-2">
-                <p className="font-display font-semibold">{s.name}</p>
-                <div className="flex gap-1">{s.papers.map((p) => <Badge key={p}>{PAPER_SHORT[p] ?? p}</Badge>)}{s.isOptional && <Badge tone="accent">Optional</Badge>}</div>
+          <li key={s.key} className="border-b border-line">
+            <Link to={`/syllabus/subject/${s.key}`} className="grid grid-cols-[2.5rem_minmax(0,2fr)_minmax(0,1fr)_minmax(0,2fr)_1rem] items-center gap-6 px-3 py-3 hover:bg-surface">
+              <span className="text-accent-ink"><Icon d={SUBJECT_ICON[s.key] ?? ICONS.book} size={32} className="deco-art" /></span>
+              <p className="font-display text-xl text-primary">{s.name}</p>
+              <div className="flex flex-wrap gap-1">{s.papers.map((p) => <Badge key={p}>{PAPER_SHORT[p] ?? p}</Badge>)}{s.isOptional && <Badge tone="accent">Optional</Badge>}</div>
+              <div>
+                <ProgressBar value={metricValue(s.completion)} partial={metricValue(s.partial)} label={`${s.name} coverage`} />
+                <p className="text-xs text-ink-muted">{s.leafCount ? `${s.completeCount} of ${s.leafCount} topics complete` : 'No topics yet'}</p>
               </div>
-              <ProgressBar className="mt-3" value={metricValue(s.completion)} partial={metricValue(s.partial)} label={`${s.name} coverage`} />
-              <p className="mt-1 text-xs text-ink-muted">{s.leafCount ? `${s.completeCount} of ${s.leafCount} topics complete` : 'No topics yet'}</p>
-            </Card>
-          </Link>
+              <span aria-hidden="true" className="text-ink-muted">›</span>
+            </Link>
+          </li>
         ))}
-      </div>
+      </ul>
       {o.flaggedCount > 0 && <p className="mt-3 text-sm text-ink-muted">{o.flaggedCount} topics were flagged during import. Find them with “flagged on import” in <Link to="/syllabus/tree" className="underline">Syllabus tree</Link>.</p>}
       {explain && <CoverageExplain scope={explain.scope} title={explain.title} onClose={() => setExplain(null)} />}
     </div>

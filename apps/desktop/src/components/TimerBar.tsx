@@ -94,7 +94,7 @@ export function TimerBar() {
   if (!cur) {
     return (
       <>
-      <Link to="/tracker" className="shrink-0 rounded-full border border-line bg-surface-2 px-3 py-1.5 text-xs font-semibold hover:brightness-95" title="Start the study timer">
+      <Link to="/tracker" className="shrink-0 rounded-full border border-primary/60 px-4 py-1.5 text-sm font-semibold text-primary hover:bg-primary/5" title="Start the study timer">
         ▶ Start timer
       </Link>
       {record}

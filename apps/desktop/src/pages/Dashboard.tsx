@@ -1,14 +1,16 @@
-import { DASHBOARD_CARDS, formatMinutes } from '@upsc/core';
+import { DASHBOARD_CARDS, examPhase, formatMinutes, quoteAt } from '@upsc/core';
 import { DndContext, PointerSensor, useDraggable, useDroppable, useSensor, useSensors, type DragEndEvent } from '@dnd-kit/core';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Bhavan, Branch, Divider } from '../components/Art';
+import { Icon, ICONS } from '../components/Icon';
 import { CoverageExplain, type Scope } from '../components/CoverageExplain';
-import { Illustration, type IllustrationName } from '../components/illustrations';
 import { ProgressBar } from '../components/Progress';
 import { metricText, metricValue, type Metric } from '../lib/format';
+import { useAreas } from '../lib/areas';
 import { fmtDuration } from '../lib/time';
-import { Badge, Button, Card, CardTitle, Notice, PageHeader, Spinner } from '../components/ui';
+import { Badge, Button, Card, CardTitle, Notice, Spinner } from '../components/ui';
 import { cn, errorMessage } from '../lib/cn';
 import { useTRPC } from '../lib/trpc';
 
@@ -18,7 +20,6 @@ function formatDate(d: string) {
   return new Date(`${d}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
-const READY_ILLUS: Record<string, IllustrationName> = { PRELIMS: 'Rangoli', MAINS: 'PeacockFeather', INTERVIEW: 'Diya' };
 const READY_TEXT = { INSUFFICIENT: 'Insufficient data', PROVISIONAL: 'Provisional', READY: 'Based on enough evidence' } as const;
 
 /** The three readiness scores and weak subjects (Phase 9). Each opens its calculation. */
@@ -35,7 +36,7 @@ function ReadinessKpis() {
         return (
           <Link key={s} to="/analytics">
             <Card className="flex h-full flex-col items-center gap-1 py-5 text-center hover:bg-surface-2">
-              <Illustration name={READY_ILLUS[s]!} size={44} />
+
               <CardTitle className="text-sm">{s === 'PRELIMS' ? 'Prelims' : s === 'MAINS' ? 'Mains' : 'Interview'} readiness</CardTitle>
               <p className="font-display text-3xl font-bold">{x.score === null ? '—' : Math.round(x.score)}</p>
               <Badge tone={x.status === 'READY' ? 'success' : x.status === 'PROVISIONAL' ? 'warning' : 'muted'}>{READY_TEXT[x.status]}</Badge>
@@ -237,13 +238,156 @@ function TodayAndWeek() {
   );
 }
 
+/** Rotating quotes. Pauses while pointed at or focused, so it can be read. */
+function Quotes({ cycle }: { cycle: string | null }) {
+  const [i, setI] = useState(() => Math.floor(Math.random() * 60));
+  const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    if (paused) return;
+    const t = setTimeout(() => setI((x) => x + 1), 20_000);
+    return () => clearTimeout(t);
+  }, [i, paused]);
+  const q = quoteAt(i);
+  return (
+    <section aria-label="Quote" className="relative grid grid-cols-1 items-center border-b border-line lg:grid-cols-2" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
+      <Branch className="deco-rich pointer-events-none absolute -right-10 -top-5 h-36" />
+      <figure className="flex min-h-56 flex-col justify-center py-5">
+        <h1 className="text-sm font-semibold uppercase tracking-[0.35em] text-ink-muted">UPSC {cycle ?? 'CSE'}</h1>
+        <blockquote className={cn('mt-3 font-display leading-tight text-primary', q.text.length > 90 ? 'text-3xl' : 'text-[clamp(2.5rem,4.2vw,4rem)]')}>{q.text}</blockquote>
+        <figcaption className="mt-3 border-t-2 border-accent-ink pt-2 font-display text-lg italic text-accent-ink">{q.by}</figcaption>
+        <button type="button" className="mt-2 self-start text-xs font-semibold text-ink-muted underline" onClick={() => setI((x) => x + 1)}>Next quote</button>
+      </figure>
+      <Bhavan className="deco-art h-64 w-full self-end" />
+    </section>
+  );
+}
+
+/** One figure in the band under the quote; the whole column is a link to its records. */
+function Stat({ to, icon, value, label, sub, bar }: { to: string; icon: string; value: string; label: string; sub?: string; bar?: number | null }) {
+  return (
+    <Link to={to} className="flex gap-3 px-4 py-4 hover:bg-surface/60">
+      <Icon d={icon} size={34} className="deco-art mt-1 shrink-0 text-accent-ink" />
+      <div className="min-w-0 flex-1">
+        <p className="font-display text-4xl text-primary">{value}</p>
+        <p className="font-display text-lg text-ink">{label}</p>
+        {sub && <p className="text-xs text-ink-muted">{sub}</p>}
+        {bar !== undefined && <div className="mt-2 h-2 max-w-56 rounded-full bg-surface-2"><div className="h-2 rounded-full bg-primary" style={{ width: `${Math.min(100, bar ?? 0)}%` }} /></div>}
+      </div>
+    </Link>
+  );
+}
+
+function Panel({ icon, title, aside, className, children }: { icon: string; title: string; aside?: React.ReactNode; className?: string; children: React.ReactNode }) {
+  return (
+    <Card className={className}>
+      <div className="mb-3 flex items-center gap-3 border-b border-line pb-2">
+        <Icon d={icon} size={28} className="deco-art text-accent-ink" />
+        <h2 className="flex-1 font-display text-2xl text-primary">{title}</h2>
+        <span className="text-sm text-ink-muted">{aside}</span>
+      </div>
+      {children}
+    </Card>
+  );
+}
+
+type Countdown = { kind: 'PRELIMS' | 'MAINS' | 'INTERVIEW'; date: string | null; daysLeft: number | null };
+
+const PAPER_ROWS = [
+  ['I', 'MAINS_GS1', 'GS I – History, Culture, Society'],
+  ['II', 'MAINS_GS2', 'GS II – Polity, Governance, IR'],
+  ['III', 'MAINS_GS3', 'GS III – Economy, S&T, Security'],
+  ['IV', 'MAINS_GS4', 'GS IV – Ethics, Integrity'],
+  ['—', 'PRE_CSAT', 'CSAT'],
+] as const;
+
+/** Everything above the optional widgets: quote, five figures, plan, paper progress and milestones. */
+function Overview({ cycle, countdowns }: { cycle: string | null; countdowns: Countdown[] }) {
+  const trpc = useTRPC();
+  const qc = useQueryClient();
+  const syllabus = useQuery(trpc.editor.overview.queryOptions());
+  const planner = useQuery(trpc.planner.glance.queryOptions());
+  const revision = useQuery(trpc.revision.glance.queryOptions());
+  const setStatus = useMutation(trpc.planner.setTaskStatus.mutationOptions({ onSuccess: () => qc.invalidateQueries() }));
+  const done = syllabus.data ? metricValue(syllabus.data.overall.partial as Metric) : null;
+  const prelims = countdowns.find((c) => c.kind === 'PRELIMS');
+  const week = planner.data?.week;
+  const tasks = planner.data ? [...planner.data.today.tasks, ...planner.data.today.carriedTasks] : [];
+  const counted = tasks.filter((t) => t.status !== 'SKIPPED');
+  const papers = syllabus.data
+    ? [
+        ...PAPER_ROWS.map(([n, code, label]) => ({ n, label, p: syllabus.data.papers.find((x) => x.code === code)?.partial })),
+        ...syllabus.data.subjects.filter((s) => s.isOptional).map((s) => ({ n: '✦', label: `Optional – ${s.name.replace(' Optional', '')}`, p: s.partial })),
+      ]
+    : [];
+  const nextKind = countdowns.find((c) => c.daysLeft !== null && c.daysLeft >= 0)?.kind;
+  return (
+    <>
+      <Quotes cycle={cycle} />
+      <section aria-label="At a glance" className="grid grid-cols-2 divide-x divide-line md:grid-cols-5">
+        <Stat to="/settings" icon={ICONS.calendar} value={prelims?.daysLeft == null ? '—' : String(Math.max(0, prelims.daysLeft))} label={prelims?.daysLeft == null ? 'Set your Prelims date' : 'Days to Prelims'} sub={prelims?.date ? formatDate(prelims.date) : undefined} />
+        <Stat to="/syllabus" icon={ICONS.book} value={done === null ? '—' : `${Math.round(done)}%`} label="Syllabus Completed" bar={done} />
+        <Stat to="/tracker/hours" icon={ICONS.clock} value={week ? `${(week.actualSeconds / 3600).toFixed(1)} h` : '—'} label="Study This Week" sub={week ? `Target: ${formatMinutes(week.targetMinutes)}` : undefined} />
+        <Stat to="/revision" icon={ICONS.refresh} value={revision.data ? String(revision.data.today + revision.data.overdue) : '—'} label="Pending Revisions" />
+        <Stat to="/settings" icon={ICONS.sprout} value={examPhase(countdowns)?.split(' ')[0] ?? '—'} label="Current Phase" sub={examPhase(countdowns) ? undefined : 'Set your exam dates'} />
+      </section>
+      <div className="mt-2 grid grid-cols-1 gap-4 lg:grid-cols-2 xl:grid-cols-[4fr_5fr_3fr]">
+        <Panel icon={ICONS.calendar} title="Today's Plan" aside={`${counted.filter((t) => t.status === 'DONE').length} / ${counted.length} done`}>
+          {planner.isError && <Notice tone="error">{errorMessage(planner.error)}</Notice>}
+          {setStatus.isError && <Notice tone="error">{errorMessage(setStatus.error)}</Notice>}
+          {planner.data && tasks.length === 0 && <p className="text-sm text-ink-muted">Nothing planned for today. <Link to="/planner" className="font-semibold text-primary underline">Plan your day</Link></p>}
+          <ul className="space-y-2">
+            {tasks.map((t) => (
+              <li key={t.id} className="flex items-center gap-3 font-display text-lg">
+                <input type="checkbox" className="h-4 w-4 accent-[var(--c-primary)]" checked={t.status === 'DONE'} disabled={t.status === 'SKIPPED'} onChange={(e) => setStatus.mutate({ id: t.id, status: e.target.checked ? 'DONE' : 'PLANNED' })} aria-label={`${t.title} done`} />
+                <span className={cn('flex-1', t.status !== 'PLANNED' && 'text-ink-muted line-through')}>{t.title}</span>
+                <span className="text-sm text-ink-muted">{t.estimateMin ? formatMinutes(t.estimateMin) : ''}</span>
+              </li>
+            ))}
+          </ul>
+        </Panel>
+        <Panel icon={ICONS.book} title="Syllabus Progress" aside={done === null ? null : `Overall: ${Math.round(done)}%`}>
+          {syllabus.isError && <Notice tone="error">{errorMessage(syllabus.error)}</Notice>}
+          <ul className="divide-y divide-line">
+            {papers.map((r) => {
+              const v = r.p ? metricValue(r.p as Metric) : null;
+              return (
+                <li key={r.label} className="grid grid-cols-[1.5rem_minmax(0,3fr)_minmax(0,2fr)_2.5rem] items-center gap-3 py-2 text-sm">
+                  <span className="font-display text-ink-muted">{r.n}</span>
+                  <span className="truncate font-display text-base" title={r.label}>{r.label}</span>
+                  <span className="h-2 rounded-full bg-surface-2"><span className="block h-2 rounded-full bg-success" style={{ width: `${v ?? 0}%` }} /></span>
+                  <span className="text-right tabular-nums text-ink-muted">{v === null ? '—' : `${Math.round(v)}%`}</span>
+                </li>
+              );
+            })}
+          </ul>
+        </Panel>
+        <Panel icon={ICONS.flag} title="Key Milestones" className="lg:col-span-2 xl:col-span-1">
+          <ol className="ml-2 border-l border-line">
+            {countdowns.map((c) => (
+              <li key={c.kind} className="relative pb-4 pl-5">
+                <span className={cn('absolute -left-[7px] top-2 h-3 w-3 rounded-full border-2 border-primary', c.kind === nextKind ? 'bg-primary' : 'bg-surface')} />
+                <p className="font-display text-lg text-primary">{STAGE_LABEL[c.kind]}</p>
+                <p className="text-sm text-ink-muted">{c.date ? formatDate(c.date) : <Link to="/settings" className="underline">Set the date</Link>}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="flex items-center gap-3 font-display text-lg text-primary"><Icon d={ICONS.dome} size={30} className="deco-art text-accent-ink" /> Final Selection</p>
+        </Panel>
+      </div>
+      <Divider />
+    </>
+  );
+}
+
 type CardLayout = { id: string; visible: boolean; wide: boolean };
 
+/** The saved view that holds the dashboard layout. */
 const CUSTOM = 'Custom';
+/** Widgets belonging to a tab that can be switched off. */
+const CARD_AREA: Record<string, string> = { revisions: 'revision', interview: 'interview' };
 
-/** D-110: the default view's dashboard layout; empty = every card in the built-in order. */
+/** Saved cards in their order, then every other card as hidden. Nothing saved = no extra widgets. */
 function resolveLayout(saved: CardLayout[]): CardLayout[] {
-  if (!saved.length) return DASHBOARD_CARDS.map((c) => ({ id: c.id, visible: true, wide: false }));
   const known = saved.filter((c) => DASHBOARD_CARDS.some((d) => d.id === c.id));
   return [...known, ...DASHBOARD_CARDS.filter((d) => !known.some((k) => k.id === d.id)).map((d) => ({ id: d.id, visible: false, wide: false }))];
 }
@@ -273,27 +417,21 @@ export function Dashboard() {
   const q = useQuery(trpc.dashboard.summary.queryOptions());
   const views = useQuery(trpc.customise.views.queryOptions());
   const save = useMutation(trpc.customise.saveView.mutationOptions({ onSuccess: () => qc.invalidateQueries({ queryKey: trpc.customise.views.queryKey() }) }));
-  const setDefault = useMutation(trpc.customise.setDefaultView.mutationOptions({ onSuccess: () => qc.invalidateQueries({ queryKey: trpc.customise.views.queryKey() }) }));
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState<CardLayout[] | null>(null);
+  const [areas] = useAreas();
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 5 } }));
 
   if (q.isPending || views.isPending) return <Spinner />;
   if (q.isError) return <Notice tone="error">Could not load the dashboard: {errorMessage(q.error)}</Notice>;
   const d = q.data;
-  const view = views.data?.find((v) => v.isDefault) ?? views.data?.[0];
-  const layout = draft ?? resolveLayout(view?.dashboard.cards ?? []);
   const custom = views.data?.find((v) => v.name === CUSTOM);
+  const layout = draft ?? resolveLayout(custom?.dashboard.cards ?? []);
   const shown = layout.filter((c) => c.visible);
-  const hidden = layout.filter((c) => !c.visible);
+  const hidden = layout.filter((c) => !c.visible && (!CARD_AREA[c.id] || areas.includes(CARD_AREA[c.id]!)));
   const stopEditing = () => { setEditing(false); setDraft(null); };
-  /** Customising always edits your own "Custom" view, which starts blank. */
-  const startEditing = () => {
-    setDraft(custom?.dashboard.cards.length ? resolveLayout(custom.dashboard.cards) : DASHBOARD_CARDS.map((c) => ({ id: c.id, visible: false, wide: false })));
-    setEditing(true);
-  };
-  const saveCustom = () =>
-    save.mutate({ id: custom?.id ?? null, name: CUSTOM, dashboard: { cards: layout } }, { onSuccess: (r) => setDefault.mutate({ id: r.id }, { onSuccess: stopEditing }) });
+  const startEditing = () => { setDraft(layout); setEditing(true); };
+  const saveLayout = () => save.mutate({ id: custom?.id ?? null, name: CUSTOM, dashboard: { cards: layout } }, { onSuccess: stopEditing });
 
   const render: Record<string, React.ReactNode> = {
     countdowns: (
@@ -366,35 +504,32 @@ export function Dashboard() {
 
   return (
     <div>
-      <PageHeader
-        title="Command centre"
-        subtitle={`${d.cycleName ?? 'No active exam cycle'} · Today is ${formatDate(d.today)} (${d.timezone})`}
-        actions={
-          <div className="flex flex-wrap items-center gap-2">
-            <select aria-label="Dashboard view" className="h-8 rounded-theme border border-line bg-surface px-2 text-xs" value={editing ? (custom?.id ?? '') : (view?.id ?? '')} onChange={(e) => { setDraft(null); if (e.target.value) setDefault.mutate({ id: e.target.value }); else startEditing(); }} disabled={editing}>
-              {views.data?.map((v) => <option key={v.id} value={v.id}>{v.name}</option>)}
-              {!custom && <option value="">{CUSTOM}</option>}
-            </select>
-            {editing ? (
-              <>
-                <Button size="sm" onClick={saveCustom} disabled={save.isPending}>Save layout</Button>
-                <Button size="sm" variant="ghost" onClick={() => setDraft(layout.map((c) => ({ ...c, visible: false })))}>Clear all</Button>
-                <Button size="sm" variant="ghost" onClick={stopEditing}>Cancel</Button>
-              </>
-            ) : <Button size="sm" variant="secondary" onClick={startEditing}>Customise</Button>}
-          </div>
-        }
-      />
+      <Overview cycle={d.cycleName} countdowns={d.countdowns} />
+      <div className="mb-4 mt-6 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 className="font-display text-3xl text-primary">More widgets</h2>
+          <p className="text-sm text-ink-muted">{formatDate(d.today)} ({d.timezone})</p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          {editing ? (
+            <>
+              <Button size="sm" onClick={saveLayout} disabled={save.isPending}>Save layout</Button>
+              <Button size="sm" variant="ghost" onClick={() => setDraft(layout.map((c) => ({ ...c, visible: false })))}>Clear all</Button>
+              <Button size="sm" variant="ghost" onClick={stopEditing}>Cancel</Button>
+            </>
+          ) : <Button size="sm" variant="secondary" onClick={startEditing}>Customise</Button>}
+        </div>
+      </div>
       {editing && (
         <Card className="mb-4">
-          <p className="text-sm">Editing your Custom view. Add widgets below, then move them with Up / Down or by dragging. Preset views stay unchanged.</p>
+          <p className="text-sm">Add widgets below, then move them with Up / Down or by dragging.</p>
           <div className="mt-2 flex flex-wrap gap-2">
             {hidden.map((c) => <Button key={c.id} size="sm" variant="secondary" onClick={() => setDraft([...layout.filter((x) => x.id !== c.id), { ...c, visible: true }])}>+ {meta(c.id).label}</Button>)}
           </div>
           {save.isError && <Notice tone="error">{errorMessage(save.error)}</Notice>}
         </Card>
       )}
-      {shown.length === 0 && <p className="text-sm text-ink-muted">No widgets yet. {editing ? 'Add one above.' : 'Press Customise to add some.'}</p>}
+      {shown.length === 0 && <p className="text-sm text-ink-muted">No widgets yet. {editing ? 'Add one above.' : 'Press Customise to add readiness, tests, coverage and more.'}</p>}
       <DndContext sensors={sensors} onDragEnd={onDragEnd}>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {shown.map((c, i) => <DraggableCard key={c.id} id={c.id} wide={c.wide || meta(c.id).group} controls={editing ? controls(c, i) : null}>{render[c.id]}</DraggableCard>)}

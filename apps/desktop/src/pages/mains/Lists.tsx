@@ -2,7 +2,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { Illustration } from '../../components/illustrations';
 import { Badge, Button, Card, CardTitle, Field, Input, Notice, PageHeader, Spinner } from '../../components/ui';
 import { cn, errorMessage } from '../../lib/cn';
 import { PAPER_SHORT } from '../../lib/format';
@@ -53,7 +52,7 @@ export function AnswersPage() {
       </div>
       {q.isPending ? <Spinner /> : q.isError ? <Notice tone="error">{errorMessage(q.error)}</Notice> : q.data.length === 0 ? (
         <Card className="flex flex-col items-center gap-2 py-8 text-center">
-          <Illustration name="PeacockFeather" size={64} />
+
           <p className="font-semibold">No answers yet</p>
           <p className="max-w-md text-sm text-ink-muted">Record an answer you wrote — type it or link a scan of your handwritten copy — and rate it on the nine dimensions.</p>
         </Card>

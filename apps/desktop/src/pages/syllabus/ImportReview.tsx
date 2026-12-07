@@ -397,7 +397,7 @@ export function ImportReview() {
           const c = s.counts;
           const done = c ? c.total - c.pending : 0;
           return (
-            <button key={s.source} role="tab" aria-selected={source === s.source} onClick={() => setSource(s.source as Source)} className={cn('rounded-theme border bg-surface p-4 text-left shadow-card', source === s.source ? 'border-primary ring-2 ring-primary/30' : 'border-line')}>
+            <button key={s.source} role="tab" aria-selected={source === s.source} onClick={() => setSource(s.source as Source)} className={cn('rounded-theme border bg-surface p-4 text-left', source === s.source ? 'border-primary ring-2 ring-primary/30' : 'border-line')}>
               <p className="font-display font-semibold">{s.label}</p>
               {c ? (
                 <>

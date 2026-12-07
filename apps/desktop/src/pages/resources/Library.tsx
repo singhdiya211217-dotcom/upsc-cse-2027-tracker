@@ -2,7 +2,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { BookStack } from '../../components/illustrations';
 import { ProgressBar } from '../../components/Progress';
 import { Badge, Button, Card, Field, Input, Notice, PageHeader, Spinner } from '../../components/ui';
 import { cn, errorMessage } from '../../lib/cn';
@@ -101,7 +100,7 @@ export function Library({ only }: { only?: ResourceType }) {
 
       {list.isPending ? <Spinner /> : list.isError ? <Notice tone="error">{errorMessage(list.error)}</Notice> : list.data.length === 0 ? (
         <Card className="flex flex-col items-center gap-3 py-10 text-center">
-          <BookStack size={96} />
+
           <p className="text-ink-muted">{filters.deleted ? 'No deleted resources.' : 'No resources yet. Add your first book, notes or course.'}</p>
         </Card>
       ) : (

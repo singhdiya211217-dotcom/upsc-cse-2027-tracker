@@ -2,7 +2,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Illustration } from '../../components/illustrations';
 import { RevisionRow } from '../../components/Revision';
 import { Badge, Button, Card, CardTitle, Notice, PageHeader, Spinner } from '../../components/ui';
 import { cn, errorMessage } from '../../lib/cn';
@@ -42,7 +41,7 @@ export function RevisionDue() {
       />
       {nothing && d.ready.total === 0 && (
         <Card className="flex flex-col items-center gap-2 py-8 text-center">
-          <Illustration name="Lotus" size={64} />
+
           <p className="font-semibold">No revisions yet</p>
           <p className="max-w-md text-sm text-ink-muted">When a topic’s “Read standard book” and “Understand concept” are both ticked, it appears here to start revising. You can also start a track from any topic’s page in Syllabus.</p>
         </Card>

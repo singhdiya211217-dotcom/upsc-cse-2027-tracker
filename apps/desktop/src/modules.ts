@@ -1,8 +1,6 @@
-import type { IllustrationName } from './components/illustrations';
-
 /**
- * Navigation map: 13 primary modules (top bar), each with its own contextual
- * sidebar. `phase` marks where a page is built. Unbuilt pages render an honest
+ * Navigation map: 13 modules (top bar), each with its own sub-pages (buttons
+ * above the page). `phase` marks where a page is built. Unbuilt pages render an honest
  * "arrives in Phase N" screen with no fake controls.
  */
 export interface SidebarItem {
@@ -12,42 +10,46 @@ export interface SidebarItem {
   phase?: string;
   /** What the page will do (shown on the placeholder) */
   description?: string;
+  /** Tucked behind the "Advanced" button */
+  advanced?: boolean;
 }
 
 export interface ModuleDef {
   key: string;
   label: string;
   path: string;
-  illustration: IllustrationName;
   sidebar: SidebarItem[];
 }
 
+/** Left out of the top bar unless switched on in Settings → Appearance. Their pages and data stay. */
+export const OPTIONAL_AREAS = ['resources', 'revision', 'optional', 'interview'];
+
 export const MODULES: ModuleDef[] = [
   {
-    key: 'dashboard', label: 'Dashboard', path: '/dashboard', illustration: 'Diya',
+    key: 'dashboard', label: 'Dashboard', path: '/dashboard',
     sidebar: [{ slug: '', label: 'Command centre' }],
   },
   {
-    key: 'syllabus', label: 'Syllabus', path: '/syllabus', illustration: 'BookStack',
+    key: 'syllabus', label: 'Syllabus', path: '/syllabus',
     sidebar: [
       { slug: '', label: 'Subjects' },
       { slug: 'tree', label: 'Syllabus tree' },
-      { slug: 'explorer', label: 'Topic explorer' },
-      { slug: 'import', label: 'Import review' },
-      { slug: 'mapping', label: 'Stage mapping' },
-      { slug: 'weights', label: 'Weights' },
-      { slug: 'checklists', label: 'Checklists' },
+      { slug: 'explorer', advanced: true, label: 'Topic explorer' },
+      { slug: 'import', advanced: true, label: 'Import review' },
+      { slug: 'mapping', advanced: true, label: 'Stage mapping' },
+      { slug: 'weights', advanced: true, label: 'Weights' },
+      { slug: 'checklists', advanced: true, label: 'Checklists' },
     ],
   },
   {
-    key: 'planner', label: 'Study Planner', path: '/planner', illustration: 'Kite',
+    key: 'planner', label: 'Study Planner', path: '/planner',
     sidebar: [
       { slug: '', label: 'Today' },
       { slug: 'week', label: 'This week' },
     ],
   },
   {
-    key: 'resources', label: 'Resources', path: '/resources', illustration: 'BookStack',
+    key: 'resources', label: 'Resources', path: '/resources',
     sidebar: [
       { slug: '', label: 'Overview' },
       { slug: 'library', label: 'Library' },
@@ -55,7 +57,7 @@ export const MODULES: ModuleDef[] = [
     ],
   },
   {
-    key: 'tracker', label: 'Study Tracker', path: '/tracker', illustration: 'ChaiCup',
+    key: 'tracker', label: 'Study Tracker', path: '/tracker',
     sidebar: [
       { slug: '', label: 'Timer' },
       { slug: 'log', label: 'Activity log' },
@@ -63,7 +65,7 @@ export const MODULES: ModuleDef[] = [
     ],
   },
   {
-    key: 'revision', label: 'Revision', path: '/revision', illustration: 'Lotus',
+    key: 'revision', label: 'Revision', path: '/revision',
     sidebar: [
       { slug: '', label: 'Due & overdue' },
       { slug: 'status', label: 'Subject status' },
@@ -71,7 +73,7 @@ export const MODULES: ModuleDef[] = [
     ],
   },
   {
-    key: 'prelims', label: 'Prelims Practice', path: '/prelims', illustration: 'Rangoli',
+    key: 'prelims', label: 'Practice', path: '/prelims',
     sidebar: [
       { slug: '', label: 'MCQs & PYQs' },
       { slug: 'tests', label: 'Tests & mocks' },
@@ -80,7 +82,7 @@ export const MODULES: ModuleDef[] = [
     ],
   },
   {
-    key: 'mains', label: 'Mains Answer Writing', path: '/mains', illustration: 'PeacockFeather',
+    key: 'mains', label: 'Mains', path: '/mains',
     sidebar: [
       { slug: '', label: 'Answers' },
       { slug: 'tests', label: 'Test papers' },
@@ -89,14 +91,14 @@ export const MODULES: ModuleDef[] = [
     ],
   },
   {
-    key: 'optional', label: 'History Optional', path: '/optional', illustration: 'Lotus',
+    key: 'optional', label: 'History Optional', path: '/optional',
     sidebar: [
       { slug: '', label: 'Paper I' },
       { slug: 'paper-2', label: 'Paper II' },
     ],
   },
   {
-    key: 'interview', label: 'Interview', path: '/interview', illustration: 'ChaiCup',
+    key: 'interview', label: 'Interview', path: '/interview',
     sidebar: [
       { slug: '', label: 'Overview' },
       { slug: 'daf', label: 'DAF' },
@@ -106,7 +108,7 @@ export const MODULES: ModuleDef[] = [
     ],
   },
   {
-    key: 'analytics', label: 'Analytics', path: '/analytics', illustration: 'Kite',
+    key: 'analytics', label: 'Analytics', path: '/analytics',
     sidebar: [
       { slug: '', label: 'Readiness' },
       { slug: 'weaknesses', label: 'Weak areas & recommendations' },
@@ -114,26 +116,26 @@ export const MODULES: ModuleDef[] = [
     ],
   },
   {
-    key: 'calendar', label: 'Calendar', path: '/calendar', illustration: 'Rangoli',
+    key: 'calendar', label: 'Calendar', path: '/calendar',
     sidebar: [{ slug: '', label: 'Calendar' }],
   },
   {
-    key: 'settings', label: 'Settings', path: '/settings', illustration: 'Diya',
+    key: 'settings', label: 'Settings', path: '/settings',
     sidebar: [
       { slug: '', label: 'Exam cycle' },
       { slug: 'targets', label: 'Study targets' },
-      { slug: 'region', label: 'Region & time' },
+      { slug: 'region', advanced: true, label: 'Region & time' },
       { slug: 'backup', label: 'Backup & restore' },
       { slug: 'appearance', label: 'Appearance' },
-      { slug: 'coaching', label: 'Coaching' },
-      { slug: 'revision', label: 'Revision' },
-      { slug: 'prelims', label: 'Prelims' },
-      { slug: 'readiness', label: 'Readiness' },
-      { slug: 'alerts', label: 'Alert rules' },
-      { slug: 'exports', label: 'Exports' },
-      { slug: 'activity', label: 'Change history' },
-      { slug: 'data', label: 'Data & about' },
-      { slug: 'help', label: 'Help & user guide' },
+      { slug: 'coaching', advanced: true, label: 'Coaching' },
+      { slug: 'revision', advanced: true, label: 'Revision' },
+      { slug: 'prelims', advanced: true, label: 'Prelims' },
+      { slug: 'readiness', advanced: true, label: 'Readiness' },
+      { slug: 'alerts', advanced: true, label: 'Alert rules' },
+      { slug: 'exports', advanced: true, label: 'Exports' },
+      { slug: 'activity', advanced: true, label: 'Change history' },
+      { slug: 'data', advanced: true, label: 'Data & about' },
+      { slug: 'help', advanced: true, label: 'Help & user guide' },
     ],
   },
 ];
