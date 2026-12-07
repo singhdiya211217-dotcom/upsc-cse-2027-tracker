@@ -2,7 +2,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ChaiCup } from '../../components/illustrations';
 import { LinkFields, linksPayload, type Links } from '../../components/LinkFields';
 import { StopDialog, useLiveSeconds, useTimer } from '../../components/TimerBar';
 import { Button, Card, CardTitle, Input, Notice, PageHeader } from '../../components/ui';
@@ -44,7 +43,7 @@ export function TimerPage() {
       ) : (
         <Card className="flex flex-col gap-3">
           <div className="flex items-center gap-3">
-            <ChaiCup size={56} />
+
             <div>
               <CardTitle>Start studying</CardTitle>
               <p className="text-sm text-ink-muted">Pick what you're doing (all optional) and press start. You can also start from a task in Study Planner → Today.</p>

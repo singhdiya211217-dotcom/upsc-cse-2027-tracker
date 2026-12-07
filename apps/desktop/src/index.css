@@ -3,10 +3,9 @@
 @import '@fontsource/mukta/400.css';
 @import '@fontsource/mukta/600.css';
 @import '@fontsource/mukta/700.css';
-@import '@fontsource-variable/baloo-2';
-@import '@fontsource/yatra-one';
-@import '@fontsource/poppins/400.css';
-@import '@fontsource/poppins/600.css';
+@import '@fontsource/newsreader/400.css';
+@import '@fontsource/newsreader/400-italic.css';
+@import '@fontsource/newsreader/500.css';
 
 /* Map tokens into Tailwind so components write bg-surface, text-ink, etc. */
 @theme inline {
@@ -19,6 +18,7 @@
   --color-primary: var(--c-primary);
   --color-primary-ink: var(--c-primary-ink);
   --color-accent: var(--c-accent);
+  --color-accent-ink: var(--c-accent-ink);
   --color-accent-2: var(--c-accent-2);
   --color-accent-3: var(--c-accent-3);
   --color-success: var(--c-success);
@@ -27,7 +27,6 @@
   --radius-theme: var(--radius);
   --font-body: var(--font-body);
   --font-display: var(--font-display);
-  --shadow-card: var(--shadow-card);
 }
 
 html,
@@ -43,11 +42,30 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-.no-scrollbar {
-  scrollbar-width: none;
+/* The serif is set light everywhere, whatever weight a page asks for. */
+.font-display {
+  font-weight: 400;
 }
 
 :focus-visible {
   outline: 2px solid var(--c-primary);
   outline-offset: 2px;
+}
+
+/* Decoration level (Settings → Appearance). */
+:root[data-deco='calm'] .deco-art,
+:root[data-deco='calm'] .deco-rich,
+:root[data-deco='balanced'] .deco-rich {
+  display: none;
+}
+
+/* A double-ruled frame, like a printed certificate. */
+:root:not([data-deco='calm']) .frame {
+  box-shadow:
+    inset 0 0 0 4px var(--c-surface),
+    inset 0 0 0 5px var(--c-border);
+}
+
+body {
+  background-image: radial-gradient(120% 80% at 80% 0, #f8f0e2, transparent 70%);
 }

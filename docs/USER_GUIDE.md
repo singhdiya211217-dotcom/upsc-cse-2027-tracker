@@ -9,14 +9,17 @@ Your personal UPSC CSE 2027 tracker. Everything is stored on this computer and t
 3. **Syllabus → Import review** — the syllabus was extracted from your two PDFs. Go through the review once and accept, edit or reject items; then finalise. Nothing is added to your syllabus until you accept it.
 4. **Settings → Backup & restore** — check the backup folder (Documents\UPSC-Backups by default) and leave daily automatic backups on.
 
+The tabs are along the top, and **Settings** is the person icon at the top right; each tab's pages are the small buttons under them. **Advanced** shows the less used pages of Syllabus and Settings. Resources, Revision, History Optional and Interview are switched off: tick them under **Settings → Appearance → Extra tabs** to show them.
+
 Tip: press **Ctrl+K** anywhere to search topics, resources, tests, answers, questions and notes.
 
 ## Dashboard
 
-The command centre shows countdowns, readiness, this week's hours against target, revisions due, upcoming tests, Mains and interview summaries, coverage and the last backup.
+The Dashboard opens with a quote that changes every 20 seconds (it pauses while you point at it), then days to Prelims, syllabus completed, hours this week, pending revisions and your current phase. Below are **Today's Plan** (tick tasks there), **Syllabus Progress** by paper and **Key Milestones**.
 
-- **Customise** (top right) edits your own **Custom** view, which starts blank: add widgets, move them with **Up / Down** or by dragging, tick *wide*, remove, then **Save layout**.
-- The **view** menu switches between the built-in views and Custom. Built-in views stay unchanged.
+**Settings → Appearance → Decoration** sets how much artwork the app shows: Calm, Balanced or Rich.
+
+- **Customise** (top right): add other widgets (readiness, tests, Mains, coverage, targets, last backup…), move them with **Up / Down** or by dragging, tick *wide*, remove, then **Save layout**.
 
 ## Syllabus
 
@@ -62,7 +65,7 @@ Paper I and Paper II units with their own progress, resources, answers and test 
 - A revision more than 3 days late counts as missed; a replacement is proposed for you to accept.
 - **Retention** — recall trends. A topic is flagged weak when recall is below 60% twice in a row.
 
-## Prelims Practice
+## Practice (Prelims)
 
 - **MCQs & PYQs / Tests & mocks** — record sets either as per-topic tallies (correct / wrong / skipped) or question by question.
 - Marking schemes: GS Paper I (+2 / −⅔) and CSAT (+2.5 / −⅚, qualifying at 33%). Skipped questions never count towards accuracy.
@@ -70,7 +73,7 @@ Paper I and Paper II units with their own progress, resources, answers and test 
 - **Question bank** — every question you entered, filterable, with re-attempt drills.
 - **Analytics** — accuracy and net score by subject, topic, source and over time.
 
-## Mains Answer Writing
+## Mains
 
 - **Answers** — record each answer: paper, question, word count, time, marks (normalised to %), and a 1–5 self-evaluation on nine dimensions (content, structure, introduction and conclusion, examples, accuracy, relevance, time, diagrams, multi-dimensional analysis).
 - **Test papers** — whole papers with their answers and total.

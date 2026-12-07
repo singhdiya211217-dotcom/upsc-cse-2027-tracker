@@ -3,7 +3,6 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { RevisionRow } from '../../components/Revision';
-import { Kite } from '../../components/illustrations';
 import { LinkFields, type Links } from '../../components/LinkFields';
 import { ProgressBar } from '../../components/Progress';
 import { useTimer } from '../../components/TimerBar';
@@ -210,7 +209,7 @@ export function Today() {
       <Card>
         <CardTitle>Tasks</CardTitle>
         {sorted.length === 0 && d.carriedTasks.length === 0 ? (
-          <div className="flex items-center gap-3 py-4 text-sm text-ink-muted"><Kite size={48} /> No tasks planned for this day yet.</div>
+          <div className="flex items-center gap-3 py-4 text-sm text-ink-muted">No tasks planned for this day yet.</div>
         ) : (
           <ul className="mt-2">{(sorted as Task[]).map((t) => <TaskRow key={t.id} t={t} date={date} today={today} m={m} locked={d.locked} />)}</ul>
         )}

@@ -12,7 +12,7 @@ export function TopicPicker({ onPick, placeholder = 'Search a topic to link…',
     <div className="relative">
       <Input className="h-8" placeholder={placeholder} value={q} onChange={(e) => setQ(e.target.value)} aria-label={placeholder} />
       {q.trim().length >= 2 && res.data && (
-        <ul className="absolute z-20 mt-1 max-h-56 w-full overflow-y-auto rounded-theme border border-line bg-surface text-sm shadow-card">
+        <ul className="absolute z-20 mt-1 max-h-56 w-full overflow-y-auto rounded-theme border border-line bg-surface text-sm">
           {res.data.filter((r) => !exclude.includes(r.id)).map((r) => (
             <li key={r.id}>
               <button

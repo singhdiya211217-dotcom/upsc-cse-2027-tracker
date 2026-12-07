@@ -113,7 +113,7 @@ export function Explorer() {
         <div className="relative">
           <Button size="sm" variant="ghost" onClick={() => setShowCols(!showCols)}>Columns ({visible.length})</Button>
           {showCols && (
-            <div className="absolute z-30 mt-1 w-56 rounded-theme border border-line bg-surface p-2 shadow-card">
+            <div className="absolute z-30 mt-1 w-56 rounded-theme border border-line bg-surface p-2">
               {state.columns.map((c) => <label key={c.key} className="flex items-center gap-2 py-0.5 text-xs"><input type="checkbox" checked={c.visible} onChange={(e) => setState({ ...state, columns: state.columns.map((x) => (x.key === c.key ? { ...x, visible: e.target.checked } : x)) })} /> {label(c.key)}</label>)}
             </div>
           )}

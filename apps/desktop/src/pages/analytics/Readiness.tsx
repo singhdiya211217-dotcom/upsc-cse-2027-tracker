@@ -30,7 +30,7 @@ export function ReadinessPage() {
         {(['PRELIMS', 'MAINS', 'INTERVIEW'] as const).map((s) => {
           const x = d[s];
           return (
-            <button key={s} onClick={() => setOpen(s)} className={cn('rounded-theme border bg-surface p-4 text-left shadow-card', open === s ? 'border-primary' : 'border-line')}>
+            <button key={s} onClick={() => setOpen(s)} className={cn('rounded-theme border bg-surface p-4 text-left', open === s ? 'border-primary' : 'border-line')}>
               <p className="text-xs font-semibold uppercase tracking-wide text-ink-muted">{STAGE_LABEL[s]} readiness</p>
               <p className="mt-1 font-display text-4xl font-bold">{x.score === null ? '—' : Math.round(x.score)}{x.score !== null && <span className="text-base text-ink-muted"> / 100</span>}</p>
               <Badge tone={STATUS_TONE[x.status]}>{STATUS_TEXT[x.status]}</Badge>

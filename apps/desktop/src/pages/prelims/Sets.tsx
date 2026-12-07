@@ -1,7 +1,6 @@
 /** Prelims Practice → MCQs & PYQs (practice sets) and Tests & mocks (tests, scheduled and taken). */
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
-import { Illustration } from '../../components/illustrations';
 import { Badge, Button, Card, CardTitle, Notice, PageHeader, Spinner } from '../../components/ui';
 import { errorMessage } from '../../lib/cn';
 import { metricText } from '../../lib/format';
@@ -48,7 +47,7 @@ export function SetsPage({ kind }: { kind: 'PRACTICE' | 'TEST' }) {
       )}
       {done.length === 0 ? (
         <Card className="flex flex-col items-center gap-2 py-8 text-center">
-          <Illustration name="Rangoli" size={64} />
+
           <p className="font-semibold">{isTest ? 'No tests recorded yet' : 'No practice recorded yet'}</p>
           <p className="max-w-md text-sm text-ink-muted">{isTest ? 'Record a mock as counts per subject, or schedule your next one so it shows on the Calendar.' : 'Record a set of MCQs or PYQs you attempted — quick counts per topic, or question by question to track mistakes.'}</p>
         </Card>

@@ -3,6 +3,7 @@
  * once-a-day Windows notification, and the daily automatic backup (D-116)
  * triggered when the window opens.
  */
+import { Icon } from './Icon';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -22,7 +23,7 @@ export function SearchButton() {
   }, []);
   return (
     <>
-      <button onClick={() => setOpen(true)} className="shrink-0 rounded-full border border-line bg-surface-2 px-3 py-1.5 text-xs text-ink-muted hover:text-ink" title="Search everything (Ctrl+K)" aria-label="Search (Ctrl+K)">⌕ Search <kbd className="ml-1 rounded border border-line px-1 text-[10px]">Ctrl K</kbd></button>
+      <button onClick={() => setOpen(true)} className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-primary hover:bg-surface-2" title="Search everything (Ctrl+K)" aria-label="Search (Ctrl+K)"><Icon d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4" /></button>
       {open && <SearchPalette onClose={() => setOpen(false)} />}
     </>
   );
@@ -42,7 +43,7 @@ function SearchPalette({ onClose }: { onClose: () => void }) {
   const go = (link: string) => { onClose(); nav(link); };
   return (
     <div role="dialog" aria-modal="true" aria-label="Search everything" className="fixed inset-0 z-50 flex items-start justify-center bg-black/30 pt-24" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="w-full max-w-xl overflow-hidden rounded-theme border border-line bg-surface shadow-card">
+      <div className="w-full max-w-xl overflow-hidden rounded-theme border border-line bg-surface">
         <input
           ref={input}
           value={q}
@@ -102,8 +103,8 @@ export function AlertBell() {
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const n = q.data?.active ?? 0;
   return (
-    <Link to="/alerts" className="relative shrink-0 rounded-full border border-line bg-surface-2 px-2.5 py-1.5 text-xs" title={`${n} active alert${n === 1 ? '' : 's'}`} aria-label={`Alerts: ${n} active`}>
-      🔔{n > 0 && <span className="absolute -right-1 -top-1 min-w-4 rounded-full bg-warning px-1 text-center text-[10px] font-bold text-white">{n}</span>}
+    <Link to="/alerts" className="relative grid h-9 w-9 shrink-0 place-items-center rounded-full text-primary hover:bg-surface-2" title={`${n} active alert${n === 1 ? '' : 's'}`} aria-label={`Alerts: ${n} active`}>
+      <Icon d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4" />{n > 0 && <span className="absolute right-0 top-0 min-w-4 rounded-full bg-accent-ink px-1 text-center text-[10px] font-bold text-white">{n}</span>}
     </Link>
   );
 }

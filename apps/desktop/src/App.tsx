@@ -1,7 +1,6 @@
 import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
-import { Diya } from './components/illustrations';
 import { Layout } from './components/Layout';
 import { Card, Notice } from './components/ui';
 import { getBackendStatus, type BackendStatus } from './lib/backend';
@@ -103,21 +102,11 @@ const BUILT: Record<string, ReactNode> = {
   'syllabus/explorer': <Explorer />,
 };
 
-function ThemeSync() {
-  const trpc = useTRPC();
-  const q = useQuery(trpc.settings.get.queryOptions());
-  const theme = q.data?.activeThemeId ?? 'plain';
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-  }, [theme]);
-  return null;
-}
-
 function Splash({ status }: { status: BackendStatus }) {
   return (
     <div className="flex h-full items-center justify-center bg-bg p-8">
       <Card className="flex w-full max-w-md flex-col items-center gap-4 py-10 text-center">
-        <Diya size={96} className={status.state === 'starting' ? 'animate-pulse' : ''} />
+
         {status.state === 'failed' ? (
           <>
             <h1 className="font-display text-xl font-bold">The local database could not start</h1>
@@ -126,7 +115,7 @@ function Splash({ status }: { status: BackendStatus }) {
           </>
         ) : (
           <>
-            <h1 className="font-display text-xl font-bold">Lighting the diya…</h1>
+            <h1 className="font-display text-xl font-bold">Opening your tracker…</h1>
             <p className="text-sm text-ink-muted">Starting your local database. The very first start takes about half a minute.</p>
           </>
         )}
@@ -168,7 +157,6 @@ export function App() {
     <BackendContext.Provider value={status.info}>
     <QueryClientProvider client={queryClient}>
       <TRPCProvider trpcClient={trpcClient} queryClient={queryClient}>
-        <ThemeSync />
         <HashRouter>
           <Routes>
             <Route path="/print/:dataset" element={<PrintReport />} />
